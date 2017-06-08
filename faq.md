@@ -1,3 +1,3 @@
 # Frequently asked questions
 
-[How to use aggregate](linq-aggegate)
+[How to use aggregate](Array-Aggegate)
