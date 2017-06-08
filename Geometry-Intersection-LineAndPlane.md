@@ -19,3 +19,4 @@
     areOrthogonal := inters1.AreOrthogonal
     intersectionP := inters1.P
 
+The resulting intersection point is stored in inters1.P field
