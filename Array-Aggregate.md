@@ -11,3 +11,16 @@ Aggregate can be used following way
 ### Output
 
     [1,2,3,4,5,6,7,8,9]
+
+### Pozor na závorky
+
+    # pokud je v prvním argumentu výraz, tak Aggregate funguje i bez závorek...
+    A  := [1,2,3].Aggregate( 2 * [1,2] * 2, a, b => a + [b*200]) 
+    
+    # pokud tam ale není výraz, tak dojde k chybě, protože je potřeba použít závorky, viz B...
+    Ca := [1,2]
+    C  := [1,2,3].Aggregate( Ca, ( a, b => a + [b*200] ) )  
+    
+    # se závorkami funguje...
+    Ba := [1,2]
+    B  := [1,2,3].Aggregate(Ba, ( a, b => a + [b*200] ) )
