@@ -1,84 +1,480 @@
-# Max
+## Map expression to array items
 
-    [1,5].Max()
-    [{a=1},{a=5}].Max(a=>a.a)
-    [{a=1},{a=5}].MaxBy(a=>a.a)
-    [1,5].IndexOfMax()
-    [{a=1},{a=5}].IndexOfMax(a=>a.a)
+    array.Select( item => exp. (:any) ) : array
 
-# Min
+## Maximal value
 
-    [1,5].Min()
-    [{a=1},{a=5}].Min(a=>a.a)
-    [{a=1},{a=5}].MinBy(a=>a.a)
-    [1,5].IndexOfMin()
-    [{a=1},{a=5}].IndexOfMin(a=>a.a)
+### Get maximal value
+    array.Max( [ item => exp. (:number or string) ] ) : number or string
 
-    [{a=1},{a=5}].IndexOfMin(a=>a.a)
+#### Examples
+    [ 1, 5 ].Max()
+    | 5
 
-    [10,5].OrderByAscending(a=>a)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20}].OrderByAscending(c => c.b)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20}].OrderByAscendingMore([c=>c.a, c=>c.b])
+    [ "Aa", "aa", "ab" ].Max()
+    | "aa"
 
-    [10,5].OrderByDescending(a=>a)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20}].OrderByDescending(c => c.b)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20}].OrderByDescendingMore([c=>c.a, c=>c.b])
+    [ { a = 1 }, { a = 5 } ].Max( a => a.a )
+    | 5
 
-    [10,5,2,5,8,6,3,5].Where(a=>a>5)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Where(c=>c.b>=20)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Where(c=>c.b==15)
+### Get array item with maximal value
+    array.MaxBy( item => exp. (:number or string) ) : array item
 
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Find(c=>c.b==15)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].FindOrDefault(c=>c.b==15, {a=0, b=0})
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].FindOrDefault(c=>c.b==12, {a=0, b=0})
+#### Examples
+    [ { a = 1 }, { a = 5 } ].MaxBy( a => a.a )
+    | { a = 5 }
 
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Take(1)
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Skip(1)
+### Get index of maximal value
+    array.IndexOfMax( item => exp. (:number or string) ) : number or string
 
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Reverse()
+#### Examples
+    [ 1, 5 ].IndexOfMax()
+    | 1
 
+    [ "Aa", "aa", "ab" ].IndexOfMax()
+    | 1
 
-
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Aggregate(15, c, d => c + d.b)
+    [ { a = 1 }, { a = 5 } ].IndexOfMax( a => a.a )
+    | 1
 
 
-    print [{a=1, b=50},{a=5,b=15},{a=1,b=20},{a=10,b=15}].Zip( [ 1, 2, 3, 4], (c, d => c{ b= d }))
+## Minimal value
 
-    print [{a=1, b=50},{a=5,b=15},{a=1,b=20}].CollectBy(c => c.a).Buckets.Select( bucket => bucket.Items[0] )
+### Get minimal value
+    array.Min( [ lambda exp. (:number or string) ] ) : number or string
 
-    [10,5,20].CumulativeSums
-    [10,5].Sum
-    [10,5].SumItems()
-    [{a=1, b=50},{a=5,b=15},{a=1,b=20}].SumItems(c => c.b)
+#### Examples
+    [ 1, 5 ].Min()
+    | 1
+    [ { a = 1 }, { a = 5 } ].Min( a => a.a )
+    | 1
 
+### Get array item with minimal value
+    array.MinBy( lambda exp. (:number or string) ) : number or string
+
+#### Examples
+    [ { a = 1 }, { a = 5 } ].MinBy( a => a.a )
+    | { a = 1 }
+
+### Get index of minimal value
+    array.IndexOfMin( [ item => exp. (:number or string) ] ) : number or string
+
+#### Examples
+    [ 1, 5 ].IndexOfMax()
+    | 0
+    [ { a = 1 }, { a = 5 } ].IndexOfMax( a => a.a )
+    | 0
+
+
+## Order array
+
+### By one "column"
+    array.OrderByAscending(  item => exp. (:number or string) ) : array
+    array.OrderByDescending( item => exp. (:number or string) ) : array
+
+#### Example
+    [ 10, 5 ].OrderByAscending( a => a )
+    | [5,10]
+
+    [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByAscending( c => c.b )
+    | [{a = 5, b = 15},{a = 1, b = 20},{a = 1, b = 50}]
+
+    [ { FirstName = "Michel", Surname = "Gibbon"    },  
+      { FirstName = "Kenton", Surname = "Hunnicutt" },
+      { FirstName = "Michel", Surname = "Cripe"     },
+      { FirstName = "Damion", Surname = "Damiani"   },
+      { FirstName = "Daniel", Surname = "Baylis"    }].OrderByAscending( user => user.FirstName )
+    | [
+    |   {FirstName = "Damion", Surname = "Damiani"},
+    |   {FirstName = "Daniel", Surname = "Baylis"},
+    |   {FirstName = "Kenton", Surname = "Hunnicutt"},
+    |   {FirstName = "Michel", Surname = "Gibbon"},
+    |   {FirstName = "Michel", Surname = "Cripe"}
+    | ]
+
+
+    [ 10, 5 ].OrderByDescending(a=>a)
+    | [10,5]
+
+    [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByDescending( c => c.b )
+    | [{a = 1, b = 50},{a = 1, b = 20},{a = 5, b = 15}]
+
+    [ { FirstName = "Michel", Surname = "Gibbon"    },  
+      { FirstName = "Kenton", Surname = "Hunnicutt" },
+      { FirstName = "Michel", Surname = "Cripe"     },
+      { FirstName = "Damion", Surname = "Damiani"   },
+      { FirstName = "Daniel", Surname = "Baylis"    }].OrderByDescending( user => user.FirstName )
+    | [
+    |   {FirstName = "Michel", Surname = "Gibbon"},
+    |   {FirstName = "Michel", Surname = "Cripe"},
+    |   {FirstName = "Kenton", Surname = "Hunnicutt"},
+    |   {FirstName = "Daniel", Surname = "Baylis"},
+    |   {FirstName = "Damion", Surname = "Damiani"}
+    | ]
+
+
+### By more "more column"
+    array.OrderByAscending(  [ item => exp. (:number or string), item => exp. (:number or string), ... ] ) : array
+    array.OrderByDescending( [ item => exp. (:number or string), item => exp. (:number or string), ... ] ) : array
+
+#### Example
+    [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByAscendingMore( [ c => c.a, c => c.b ] )
+    | [{a = 1, b = 20},{a = 1, b = 50},{a = 5, b = 15}]
+
+    [ { FirstName = "Michel", Surname = "Gibbon"    },  
+      { FirstName = "Kenton", Surname = "Hunnicutt" },
+      { FirstName = "Michel", Surname = "Cripe"     },
+      { FirstName = "Damion", Surname = "Damiani"   },
+      { FirstName = "Daniel", Surname = "Baylis"    }].OrderByAscendingMore( [ user => user.FirstName, user => user.Surname ] )
+    | [
+    |   {FirstName = "Damion", Surname = "Damiani"},
+    |   {FirstName = "Daniel", Surname = "Baylis"},
+    |   {FirstName = "Kenton", Surname = "Hunnicutt"},
+    |   {FirstName = "Michel", Surname = "Cripe"},
+    |   {FirstName = "Michel", Surname = "Gibbon"}
+    | ]
+
+
+    [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByDescendingMore( [ c => c.a, c => c.b ] )
+    | [{a = 5, b = 15},{a = 1, b = 50},{a = 1, b = 20}]
+
+    [ { FirstName = "Michel", Surname = "Gibbon"    },  
+      { FirstName = "Kenton", Surname = "Hunnicutt" },
+      { FirstName = "Michel", Surname = "Cripe"     },
+      { FirstName = "Damion", Surname = "Damiani"   },
+      { FirstName = "Daniel", Surname = "Baylis"    }].OrderByDescendingMore( [ user => user.FirstName, user => user.Surname ] )
+    | [
+    |   {FirstName = "Michel", Surname = "Gibbon"},
+    |   {FirstName = "Michel", Surname = "Cripe"},
+    |   {FirstName = "Kenton", Surname = "Hunnicutt"},
+    |   {FirstName = "Daniel", Surname = "Baylis"},
+    |   {FirstName = "Damion", Surname = "Damiani"}
+    | ]
+
+## Filter desired values out
+
+    array.Where( item => exp. (:bool) ) : array
+
+#### Example
+    [ 10, 5, 2, 5, 8, 6, 3, 5 ].Where( a => a > 5 )
+    | [10,8,6]
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Where( c => c.b >= 20 )
+    | [{a = 1, b = 50},{a = 1, b = 20}]
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Where( c => c.b == 15 )
+    | [{a = 5, b = 15},{a = 10, b = 15}]
+
+
+## Find first occurrence of desired value
+
+    array.Find( item => exp. (:bool) ) : array item
+    array.FindOrDefault( item => exp. (:bool), defaultValue ) : array item or defaultValue
+
+When using `Find()` function, an error occurs if the array does not contain the desired item. Instead, `FindOrDefault()` function uses the `defaultValue`.
+
+#### Examples
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Find( c => c.b == 15 )
+    | {a = 5, b = 15}
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].FindOrDefault( c => c.b == 15, { a = 0, b = 0 } )
+    | {a = 5, b = 15}
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].FindOrDefault( c => c.b == 12, { a = 0, b = 0 } )
+    | {a = 0, b = 0}
+
+
+## Take and Skip
+
+    array.Take( numberOfItems ) : array
+    array.Skip( numberOfItems ) : array
+
+#### Examples
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Take( 1 )
+    | [{a = 1, b = 50}]
+
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Skip( 1 )
+    | [
+    |   {a = 5, b = 15},
+    |   {a = 1, b = 20},
+    |   {a = 10, b = 15}
+    | ]
+
+## Reverse order
+
+    array.Reverse()
+
+#### Examples
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Reverse()
+    | [
+    |   {a = 10, b = 15},
+    |   {a = 1, b = 20},
+    |   {a = 5, b = 15},
+    |   {a = 1, b = 50}
+    | ]
+
+
+## Aggregate value
+
+#### Definition
+
+    array.Aggregate( startValueForAggregate, aggregatedValue, item => exp. (:according aggregatedValue) ) : according aggregatedValue
+
+#### Examples
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Aggregate( 15, c, d => c + d.b )
+    | 115
+
+    indices  := [ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ]
+    joinList := indices.Aggregate( [], a, b => a + b )
+    print joinList
+    | [1,2,3,4,5,6,7,8,9] 
+
+## Combine arrays (Zip)
+
+#### Definition
+
+    array1.Zip( array2, itemArray1, itemArray2 => exp. (:any) ) : array
+
+#### Example
+
+    [ { a = 1,  b = 50 },
+      { a = 5,  b = 15 },
+      { a = 1,  b = 20 },
+      { a = 10, b = 15 } ].Zip( [ 1, 2, 3, 4], c, d => c{ b = d } )
+    | [
+    |   {a = 1, b = 1},
+    |   {a = 5, b = 2},
+    |   {a = 1, b = 3},
+    |   {a = 10, b = 4}
+    | ]
+
+## Group same values (Collect, Buckets)
+
+#### Definition
+
+    array.CollectBy( item => exp. (:number,string) ) : array
+
+Function `CollectBy()` returns array of `Buckets`, see examples.
+
+#### Examples
+    [ { a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].CollectBy( c => c.a ).Buckets.Select( bucket => bucket.Items[0] )
+    | [{a = 1, b = 50},{a = 5, b = 15}]
+
+    buckets := [ { a = "A", b = 50 }, { a = "B", b = 15 }, { a = "A", b = 20 } ].CollectBy( c => c.a ).Buckets
+    buckets.Select( bucket => bucket.Items[0] )
+    | [{a = "A", b = 50},{a = "B", b = 15}]
+
+    buckets.Select( bucket => { name := bucket.Items[0].a sum := bucket.Items.SumItems( i => i.b ) } )
+    | [
+    |   {name = "A", sum = 70},
+    |   {name = "B", sum = 15}
+    | ]
+
+
+## Summations
+
+### Summation
+
+    array.Sum : number
+    array.SumItems( [ item => exp. (:number) ] ) : number
+
+#### Examples
+
+    [ 10, 5 ].Sum
+    | 15
+
+    [ 10, 5 ].SumItems()
+    | 15
+
+    [ { a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].SumItems( c => c.b )
+    | 75
+
+### Cumulative summation
+
+    array.CumulativeSums : array
+
+#### Example
+
+    [ 10, 5, 20 ].CumulativeSums
+    | [10,15,35]
+
+    [ 10, 5, 25 ].GetCumulativeSums()
+    | [10,15,40]
+
+## Array properties
+
+### Count of items
+
+    array.Count : number
+
+#### Example
+    [ 10, 5 ].Count
+    | 2
+
+
+### Empty array
+
+    array.IsEmpty : bool
+
+#### Examples
     [].IsEmpty
+    | True
+
     [10,5].IsEmpty
+    | False
 
-    [10,5].Count
 
-    [10,5].Empty
+## Check array items
+
+### All of items meets the condition
+
+    array.All( [ item => exp. (:bool) ] ) : bool
+
+#### Examples
+    [ 10, 5, 25 ].All(c => c > 15)
+    | False
+
+    [ 10, 5, 25 ].All(c => c > 0)
+    | True
+
+### Any of items meets the condition
+
+    array.Any( [ item => exp. (:bool) ] ) : bool
+
+#### Examples
+    [ 10, 5, 25 ].Any(c => c > 15)
+    | True
+
+    [ 10, 5, 25 ].Any(c => c < 0)
+    | False
 
 
     [10,5,25].GetSpacings()
     [10,5,25].GetCumulativeSums()
 
-    [10,5,25].Any(c => c > 15)
-    [10,5,25].All(c => c > 15)
 
-    [].Mul(5, [10,5,25])
-    [].MultiplyElements([10,5,25], 2.5)
+## Array operations
 
+### Multiply array by number or unit
+
+    array * numberOrUnit  : array
+    [].MultiplyElements( array , numberOrUnit ) : array
+
+#### Examples
     [10,5,25] * 2.5
+    | [25,12.5,62.5]
+
     [10,5,25] * Unit.mm
+    | [0.01,0.005,0.025]
+
+    [].MultiplyElements([10,5,25], 2.5)
+    | [25,12.5,62.5]
+
+
+### Array divide by unit
+
+    array / unit  : array
+
+#### Examples
     [10,5,25] / Unit.mm
-    5 * [10,5,25]
+    | [10000,5000,25000]
 
-    [10,5,25] + [10,5,25] * 2
+## Array merging
+
+### Basic array merging
+    arrayFirst + arraySecond  : array
+
+#### Example
+    [ 10, 50, 25 ] + [ 5, 2]
+    | [10,50,25,5,2]
+
+### 
+    arrayFirst.MergeDoubles( arrayFirst, precision ) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadaného čísla
 
 
-    [{a=1},{a=5}].ToFCS()
-    [{a=1},{a=5}].ToString()
 
-    [3,3,3,3,3,3,3,3].MaskedSpanSums([1,1,1,0,1,0,0,1,1]) 
 
     [0,2,2,3,4,4,5].MergeDoubles([1,3,4.00005], 0.005) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadaného čísla
+
+
+## Array multiplication 
+
+    numberOfDuplication * array  : array
+    [].Mul( numberOfDuplication , array )
+
+#### Examples
+    5 * [ 10, 5, 25 ]
+    | [10,5,25,10,5,25,10,5,25,10,5,25,10,5,25]
+
+    [].Mul( 5, [ 10, 5, 25 ] )
+    | [10,5,25,10,5,25,10,5,25,10,5,25,10,5,25]
+    
+    [ 1, 2, 3 ] + [ 10, 5, 25 ] * 2
+    | [1,2,3,20,10,50]
+
+    [ 1, 2, 3 ] + 2 * [ 10, 5, 25 ]
+    | [1,2,3,10,5,25,10,5,25]
+    
+
+## Spacings
+
+### Get spacings
+
+    array.GetSpacings()  : array
+
+#### Examples
+    [ 10, 5, 25 ].GetSpacings()
+    | [-5,20]
+
+    [ 10, 15, 25 ].GetSpacings()
+    | [5,10]
+
+### Masked spacings summations
+
+    spanArray.MaskedSpanSums( maskArray )  : array
+
+The `maskArray` must be one item longer then `spanArray`. And the `maskArray` must contain only digits 1 or 0.
+
+
+#### Examples
+    [ 3, 3, 3, 3, 3, 3, 3, 3 ].MaskedSpanSums( [ 1, 1, 1, 0, 1, 0, 0, 1, 1 ] )
+    | [3,3,6,9,3]
+
+
+## Other
+
+    [10,5].Empty  : array
+    | []
+
+    [{a=1},{a=5}].ToString() : string
+    | "[{a = 1}, {a = 5}]"
