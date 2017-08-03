@@ -1,9 +1,23 @@
 ## List of functions
-1. [Select](#map-expression-to-array-items)
-2. [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
-3. [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
-4. Order by [one column](#by-one-column) or [more columns](#by-more-columns)
-5. [Where](#filter-desired-values-out)
+1.  [Select](#map-expression-to-array-items)
+2.  [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
+3.  [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
+4.  Order by [one column](#by-one-column) or [more columns](#by-more-columns)
+5.  [Where](#filter-desired-values-out)
+6.  [Find](#find-first-occurrence-of-desired-value)
+7.  [Take and Skip](#take-and-skip)
+8.  [Aggregate](#aggregate-value)
+9.  [Zip](#combine-arrays-zip)
+10. [ColectBy](#group-by-same-values-collect-buckets)
+11. [Sum, SumItems](#summation) and [CumulativeSums](#cumulative-summation)
+12. [All](#all-of-items-meets-the-condition) and [Any](#any-of-items-meets-the-condition)
+13. [Array properties](#array-properties)
+14. [Array operations](#array-operations)
+15. [Array merging](#array-merging)
+16. [Array multiplication](#array-multiplication)
+17. [Spacings](#spacings)
+18. [Other](#other)
+
 
 
 ## Map expression to array items
@@ -183,7 +197,7 @@
     | ]
 
 ## Filter desired values out
-> <pre><i>array</i>.<b>Where(</b> ( item => exp. : <u>bool</u> <b>)</b> : <u>array</u></pre>
+> <pre><i>array</i>.<b>Where(</b> item => exp. : <u>bool</u> <b>)</b> : <u>array</u></pre>
 
 #### Example
     # exp 1
@@ -206,26 +220,27 @@
 
 
 ## Find first occurrence of desired value
+> <pre><i>array</i>.<b>Find(</b> item => exp. : <u>bool</u> <b>)</b> : <u>array item</u></pre>
+> <pre><i>array</i>.<b>FindOrDefault(</b> ( item => exp. : <u>bool</u>, defaultValue <b>)</b> : <u>array item or defaultValue</u></pre>
 
-    array.Find( item => exp. (:bool) ) : array item
-    array.FindOrDefault( item => exp. (:bool), defaultValue ) : array item or defaultValue
-
-When using `Find()` function, an error occurs if the array does not contain the desired item. Instead, `FindOrDefault()` function uses the `defaultValue`.
+`Find()` function throw an error if the array does not contain the desired item. Instead, `FindOrDefault()` function uses the `defaultValue`.
 
 #### Examples
-
+    # exp 1
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
       { a = 10, b = 15 } ].Find( c => c.b == 15 )
     | {a = 5, b = 15}
 
+    # exp 2
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
       { a = 10, b = 15 } ].FindOrDefault( c => c.b == 15, { a = 0, b = 0 } )
     | {a = 5, b = 15}
 
+    # exp 3
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
@@ -234,12 +249,11 @@ When using `Find()` function, an error occurs if the array does not contain the 
 
 
 ## Take and Skip
-
-    array.Take( numberOfItems ) : array
-    array.Skip( numberOfItems ) : array
+> <pre><i>array</i>.<b>Take(</b> numberOfTakenItems : <u>number</u> <b>)</b> : <u>array</u></pre>
+> <pre><i>array</i>.<b>Skip(</b> numberOfSkippedItems : <u>number</u> <b>)</b> : <u>array</u></pre>
 
 #### Examples
-
+    # exp 1 - Take
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
@@ -247,6 +261,7 @@ When using `Find()` function, an error occurs if the array does not contain the 
     | [{a = 1, b = 50}]
 
 
+    # exp 2 - Skip
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
@@ -258,10 +273,10 @@ When using `Find()` function, an error occurs if the array does not contain the 
     | ]
 
 ## Reverse order
-
-    array.Reverse()
+> <pre><i>array</i>.<b>Reverse()</b> : <u>array</u></pre>
 
 #### Examples
+    # exp 1
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
@@ -275,31 +290,27 @@ When using `Find()` function, an error occurs if the array does not contain the 
 
 
 ## Aggregate value
-
-#### Definition
-
-    array.Aggregate( startValueForAggregate, aggregatedValue, item => exp. (:according aggregatedValue) ) : according aggregatedValue
+> <pre><i>array</i>.<b>Aggregate(</b> startValueForAggregate : <u>any</u>, aggregatedValue : <u>any</u>, ( item => exp. : <u>any</u> <b>)</b> : <u>any</u></pre>
 
 #### Examples
+    # exp 1
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
       { a = 10, b = 15 } ].Aggregate( 15, c, d => c + d.b )
     | 115
 
+    # exp 2
     indices  := [ [ 1, 2, 3 ], [ 4, 5, 6 ], [ 7, 8, 9 ] ]
     joinList := indices.Aggregate( [], a, b => a + b )
     print joinList
     | [1,2,3,4,5,6,7,8,9] 
 
 ## Combine arrays (Zip)
-
-#### Definition
-
-    array1.Zip( array2, itemArray1, itemArray2 => exp. (:any) ) : array
+> <pre><i>array1</i>.<b>Zip(</b> array2: <u>array</u>, ( array1Item, array2Item => exp. : <u>any</u> <b>)</b> : <u>array</u></pre>
 
 #### Example
-
+    # exp 1
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
@@ -311,22 +322,22 @@ When using `Find()` function, an error occurs if the array does not contain the 
     |   {a = 10, b = 4}
     | ]
 
-## Group same values (Collect, Buckets)
+## Group by same values (Collect, Buckets)
+> <pre><i>array1</i>.<b>CollectBy(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array of Buckets</u></pre>
 
-#### Definition
-
-    array.CollectBy( item => exp. (:number,string) ) : array
-
-Function `CollectBy()` returns array of `Buckets`, see examples.
+Function `CollectBy()` returns a array of `Buckets`, see examples.
 
 #### Examples
+    # exp 1
     [ { a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].CollectBy( c => c.a ).Buckets.Select( bucket => bucket.Items[0] )
     | [{a = 1, b = 50},{a = 5, b = 15}]
 
+    # exp 2
     buckets := [ { a = "A", b = 50 }, { a = "B", b = 15 }, { a = "A", b = 20 } ].CollectBy( c => c.a ).Buckets
     buckets.Select( bucket => bucket.Items[0] )
     | [{a = "A", b = 50},{a = "B", b = 15}]
 
+    # exp 3
     buckets.Select( bucket => { name := bucket.Items[0].a sum := bucket.Items.SumItems( i => i.b ) } )
     | [
     |   {name = "A", sum = 70},
@@ -342,13 +353,15 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     array.SumItems( [ item => exp. (:number) ] ) : number
 
 #### Examples
-
+    # exp 1
     [ 10, 5 ].Sum
     | 15
 
+    # exp 2
     [ 10, 5 ].SumItems()
     | 15
 
+    # exp 3
     [ { a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].SumItems( c => c.b )
     | 75
 
@@ -357,34 +370,13 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     array.CumulativeSums : array
 
 #### Example
-
+    # exp 1
     [ 10, 5, 20 ].CumulativeSums
     | [10,15,35]
 
+    # exp 2
     [ 10, 5, 25 ].GetCumulativeSums()
     | [10,15,40]
-
-## Array properties
-
-### Count of items
-
-    array.Count : number
-
-#### Example
-    [ 10, 5 ].Count
-    | 2
-
-
-### Empty array
-
-    array.IsEmpty : bool
-
-#### Examples
-    [].IsEmpty
-    | True
-
-    [10,5].IsEmpty
-    | False
 
 
 ## Check array items
@@ -394,9 +386,11 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     array.All( [ item => exp. (:bool) ] ) : bool
 
 #### Examples
+    # exp 1
     [ 10, 5, 25 ].All(c => c > 15)
     | False
 
+    # exp 2
     [ 10, 5, 25 ].All(c => c > 0)
     | True
 
@@ -405,15 +399,38 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     array.Any( [ item => exp. (:bool) ] ) : bool
 
 #### Examples
+    # exp 1
     [ 10, 5, 25 ].Any(c => c > 15)
     | True
 
+    # exp 3
     [ 10, 5, 25 ].Any(c => c < 0)
     | False
 
+## Array properties
 
-    [10,5,25].GetSpacings()
-    [10,5,25].GetCumulativeSums()
+### Count of items
+
+    array.Count : number
+
+#### Example
+    # exp 1
+    [ 10, 5 ].Count
+    | 2
+
+
+### Empty array
+
+    array.IsEmpty : bool
+
+#### Examples
+    # exp 1
+    [].IsEmpty
+    | True
+
+    # exp 2
+    [10,5].IsEmpty
+    | False
 
 
 ## Array operations
@@ -424,12 +441,15 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     [].MultiplyElements( array , numberOrUnit ) : array
 
 #### Examples
+    # exp 1
     [10,5,25] * 2.5
     | [25,12.5,62.5]
 
+    # exp 2
     [10,5,25] * Unit.mm
     | [0.01,0.005,0.025]
 
+    # exp 3
     [].MultiplyElements([10,5,25], 2.5)
     | [25,12.5,62.5]
 
@@ -439,6 +459,7 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     array / unit  : array
 
 #### Examples
+    # exp 2
     [10,5,25] / Unit.mm
     | [10000,5000,25000]
 
@@ -448,15 +469,15 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     arrayFirst + arraySecond  : array
 
 #### Example
+    # exp 1
     [ 10, 50, 25 ] + [ 5, 2]
     | [10,50,25,5,2]
 
-### 
-    arrayFirst.MergeDoubles( arrayFirst, precision ) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadaného čísla
+### Merge Doubles
+    # exp 1
+    arrayFirst.MergeDoubles( arrayFirst, precision ) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadané přesnoti
 
-
-
-
+    # exp 2
     [0,2,2,3,4,4,5].MergeDoubles([1,3,4.00005], 0.005) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadaného čísla
 
 
@@ -466,15 +487,19 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     [].Mul( numberOfDuplication , array )
 
 #### Examples
+    # exp 1
     5 * [ 10, 5, 25 ]
     | [10,5,25,10,5,25,10,5,25,10,5,25,10,5,25]
 
+    # exp 2
     [].Mul( 5, [ 10, 5, 25 ] )
     | [10,5,25,10,5,25,10,5,25,10,5,25,10,5,25]
     
+    # exp 3
     [ 1, 2, 3 ] + [ 10, 5, 25 ] * 2
     | [1,2,3,20,10,50]
 
+    # exp 4
     [ 1, 2, 3 ] + 2 * [ 10, 5, 25 ]
     | [1,2,3,10,5,25,10,5,25]
     
@@ -486,9 +511,11 @@ Function `CollectBy()` returns array of `Buckets`, see examples.
     array.GetSpacings()  : array
 
 #### Examples
+    # exp 1
     [ 10, 5, 25 ].GetSpacings()
     | [-5,20]
 
+    # exp 2
     [ 10, 15, 25 ].GetSpacings()
     | [5,10]
 
@@ -500,14 +527,16 @@ The `maskArray` must be one item longer then `spanArray`. And the `maskArray` mu
 
 
 #### Examples
+    # exp 1
     [ 3, 3, 3, 3, 3, 3, 3, 3 ].MaskedSpanSums( [ 1, 1, 1, 0, 1, 0, 0, 1, 1 ] )
     | [3,3,6,9,3]
 
 
 ## Other
-
+    # exp 1
     [10,5].Empty  : array
     | []
 
+    # exp 2
     [{a=1},{a=5}].ToString() : string
     | "[{a = 1}, {a = 5}]"
