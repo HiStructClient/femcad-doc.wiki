@@ -348,9 +348,8 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 ## Summations
 
 ### Summation
-
-    array.Sum : number
-    array.SumItems( [ item => exp. (:number) ] ) : number
+> <pre><i>array</i>.<b>Sum</b> : <u>number</u></pre>
+> <pre><i>array</i>.<b>SumItems(</b> [ item => exp. : <u>number</u> ] <b>)</b> : <u>number</u></pre>
 
 #### Examples
     # exp 1
@@ -366,8 +365,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
     | 75
 
 ### Cumulative summation
-
-    array.CumulativeSums : array
+> <pre><i>array</i>.<b>CumulativeSums</b> : <u>array</u></pre>
 
 #### Example
     # exp 1
@@ -382,8 +380,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 ## Check array items
 
 ### All of items meets the condition
-
-    array.All( [ item => exp. (:bool) ] ) : bool
+> <pre><i>array</i>.<b>All(</b> item => exp. : <u>bool</u> <b>)</b> : <u>bool</u></pre>
 
 #### Examples
     # exp 1
@@ -395,8 +392,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
     | True
 
 ### Any of items meets the condition
-
-    array.Any( [ item => exp. (:bool) ] ) : bool
+> <pre><i>array</i>.<b>Any(</b> item => exp. : <u>bool</u> <b>)</b> : <u>bool</u></pre>
 
 #### Examples
     # exp 1
@@ -410,8 +406,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 ## Array properties
 
 ### Count of items
-
-    array.Count : number
+> <pre><i>array</i>.<b>Count</b> : <u>number</u></pre>
 
 #### Example
     # exp 1
@@ -420,8 +415,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 
 
 ### Empty array
-
-    array.IsEmpty : bool
+> <pre><i>array</i>.<b>IsEmpty </b> : <u>bool</u></pre>
 
 #### Examples
     # exp 1
@@ -436,9 +430,8 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 ## Array operations
 
 ### Multiply array by number or unit
-
-    array * numberOrUnit  : array
-    [].MultiplyElements( array , numberOrUnit ) : array
+> <pre>( <i>array</i> : <u>array of number</u> <b>*</b> value : <u>number or unit</u> ) : <u>array of numbers</u></pre>
+> <pre>[].<b>MultiplyElements(</b> <i>array</i> : <u>array of number</u>, value : <u>number or unit</u> ) : <u>array of numbers</u></pre>
 
 #### Examples
     # exp 1
@@ -455,8 +448,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 
 
 ### Array divide by unit
-
-    array / unit  : array
+> <pre>( <i>array</i> : <u>array of number</u> <b>/</b> value : <u>unit</u> ) : <u>array of numbers</u></pre>
 
 #### Examples
     # exp 2
@@ -466,25 +458,26 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 ## Array merging
 
 ### Basic array merging
-    arrayFirst + arraySecond  : array
+> <pre>( <i>arrayFirst</i> : <u>array of any</u> <b>+</b> <i>arraySecond</i> : <u>array of any</u> ) : <u>array of any</u></pre>
 
 #### Example
     # exp 1
     [ 10, 50, 25 ] + [ 5, 2]
     | [10,50,25,5,2]
 
-### Merge Doubles
-    # exp 1
-    arrayFirst.MergeDoubles( arrayFirst, precision ) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadané přesnoti
+### Merge without same values
+> <pre><i>arrayFirst</i>.<b>MergeDoubles(</b> <i>arraySecond</i> : <u>array of number</u>, precision : <u>number</u> ) : <u>array of numbers</u></pre>
 
-    # exp 2
-    [0,2,2,3,4,4,5].MergeDoubles([1,3,4.00005], 0.005) # spojí dvě pole, stejné hodnoty jsou vyhodnoceny na základě zadaného čísla
+Function merge same value from both array into one array. The values are compared according to the specified precision.
+
+    # exp 1
+    [0,2,2,3,4,4,5].MergeDoubles([1,3,4.00005,5.5], 0.005) 
+    | [0,1,2,2,3,4,4,5,5.5]
 
 
 ## Array multiplication 
-
-    numberOfDuplication * array  : array
-    [].Mul( numberOfDuplication , array )
+> <pre>( numberOfDuplications : <u>number</u> <b>*</b> <i>array</i> : <u>array of any</u> ) : <u>array of any</u></pre>
+> <pre>[].<b>Mul(</b> numberOfDuplications : <u>number</u>, <i>array</i> : <u>array of any</u> ) : <u>array of any</u></pre>
 
 #### Examples
     # exp 1
@@ -506,9 +499,8 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 
 ## Spacings
 
-### Get spacings
-
-    array.GetSpacings()  : array
+### Basic spacings
+> <pre><i>array</i>.<b>GetSpacings()</b> : <u>array or number</u></pre>
 
 #### Examples
     # exp 1
@@ -520,11 +512,9 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
     | [5,10]
 
 ### Masked spacings summations
-
-    spanArray.MaskedSpanSums( maskArray )  : array
+> <pre><i>spanArray</i>.<b>MaskedSpanSums(</b> maskArray <u>array of 0 and 1</u> <b>)</b> : <u>array of number</u></pre>
 
 The `maskArray` must be one item longer then `spanArray`. And the `maskArray` must contain only digits 1 or 0.
-
 
 #### Examples
     # exp 1
