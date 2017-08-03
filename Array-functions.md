@@ -1,7 +1,9 @@
 ## List of functions
 1. [Select](#map-expression-to-array-items)
 2. [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
-2. [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
+3. [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
+4. Order by [one column](#by-one-column) or [more columns](#by-more-columns)
+5. [Where](#filter-desired-values-out)
 
 
 ## Map expression to array items
@@ -13,12 +15,15 @@
 > <pre><i>array</i>.<b>Max(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number or string</u></pre>
 
 #### Examples
+    # exp 1
     [ 1, 5 ].Max()
     | 5
-***
+    
+    # exp 2
     [ "Aa", "aa", "ab" ].Max()
     | "aa"
-***
+    
+    # exp 3
     [ { a = 1 }, { a = 5 } ].Max( a => a.a )
     | 5
 
@@ -26,6 +31,7 @@
 > <pre><i>array</i>.<b>MaxBy(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array item</u></pre>
 
 #### Examples
+    # exp 1
     [ { a = 1 }, { a = 5 } ].MaxBy( a => a.a )
     | { a = 5 }
 
@@ -33,12 +39,15 @@
 > <pre><i>array</i>.<b>IndexOfMax(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number</u></pre>
 
 #### Examples
+    # exp 1
     [ 1, 5 ].IndexOfMax()
     | 1
-
+    
+    # exp 2
     [ "Aa", "aa", "ab" ].IndexOfMax()
     | 1
-
+    
+    # exp 3
     [ { a = 1 }, { a = 5 } ].IndexOfMax( a => a.a )
     | 1
 
@@ -49,8 +58,11 @@
 > <pre><i>array</i>.<b>Min(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number or string</u></pre>
 
 #### Examples
+    # exp 1
     [ 1, 5 ].Min()
     | 1
+    
+    # exp 2
     [ { a = 1 }, { a = 5 } ].Min( a => a.a )
     | 1
 
@@ -58,6 +70,7 @@
 > <pre><i>array</i>.<b>MinBy(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array item</u></pre>
 
 #### Examples
+    # exp 1
     [ { a = 1 }, { a = 5 } ].MinBy( a => a.a )
     | { a = 1 }
 
@@ -65,8 +78,11 @@
 > <pre><i>array</i>.<b>IndexOfMin(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number</u></pre>
 
 #### Examples
+    # exp 1
     [ 1, 5 ].IndexOfMax()
     | 0
+    
+    # exp 2
     [ { a = 1 }, { a = 5 } ].IndexOfMax( a => a.a )
     | 0
 
@@ -74,16 +90,19 @@
 ## Order array
 
 ### By one "column"
-    array.OrderByAscending(  item => exp. (:number or string) ) : array
-    array.OrderByDescending( item => exp. (:number or string) ) : array
+> <pre><i>array</i>.<b>OrderByAscending(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array</u></pre>
+> <pre><i>array</i>.<b>OrderByDescending(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array</u></pre>
 
 #### Example
+    # exp 1
     [ 10, 5 ].OrderByAscending( a => a )
     | [5,10]
 
+    # exp 2
     [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByAscending( c => c.b )
     | [{a = 5, b = 15},{a = 1, b = 20},{a = 1, b = 50}]
-
+    
+    # exp 3
     [ { FirstName = "Michel", Surname = "Gibbon"    },  
       { FirstName = "Kenton", Surname = "Hunnicutt" },
       { FirstName = "Michel", Surname = "Cripe"     },
@@ -98,12 +117,15 @@
     | ]
 
 
+    # exp 4
     [ 10, 5 ].OrderByDescending(a=>a)
     | [10,5]
 
+    # exp 5
     [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByDescending( c => c.b )
     | [{a = 1, b = 50},{a = 1, b = 20},{a = 5, b = 15}]
 
+    # exp 6
     [ { FirstName = "Michel", Surname = "Gibbon"    },  
       { FirstName = "Kenton", Surname = "Hunnicutt" },
       { FirstName = "Michel", Surname = "Cripe"     },
@@ -118,14 +140,16 @@
     | ]
 
 
-### By more "more column"
-    array.OrderByAscending(  [ item => exp. (:number or string), item => exp. (:number or string), ... ] ) : array
-    array.OrderByDescending( [ item => exp. (:number or string), item => exp. (:number or string), ... ] ) : array
+### By more columns
+> <pre><i>array</i>.<b>OrderByAscendingMore(</b> ( item => exp. : <u>number or string</u> )[] <b>)</b> : <u>array</u></pre>
+> <pre><i>array</i>.<b>OrderByDescendingMore(</b> ( item => exp. : <u>number or string</u> )[] <b>)</b> : <u>array</u></pre>
 
 #### Example
+    # exp 1
     [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByAscendingMore( [ c => c.a, c => c.b ] )
     | [{a = 1, b = 20},{a = 1, b = 50},{a = 5, b = 15}]
-
+    
+    # exp 2
     [ { FirstName = "Michel", Surname = "Gibbon"    },  
       { FirstName = "Kenton", Surname = "Hunnicutt" },
       { FirstName = "Michel", Surname = "Cripe"     },
@@ -139,10 +163,12 @@
     |   {FirstName = "Michel", Surname = "Gibbon"}
     | ]
 
-
+    
+    # exp 3
     [ {a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].OrderByDescendingMore( [ c => c.a, c => c.b ] )
     | [{a = 5, b = 15},{a = 1, b = 50},{a = 1, b = 20}]
-
+    
+    # exp 4
     [ { FirstName = "Michel", Surname = "Gibbon"    },  
       { FirstName = "Kenton", Surname = "Hunnicutt" },
       { FirstName = "Michel", Surname = "Cripe"     },
@@ -157,19 +183,21 @@
     | ]
 
 ## Filter desired values out
-
-    array.Where( item => exp. (:bool) ) : array
+> <pre><i>array</i>.<b>Where(</b> ( item => exp. : <u>bool</u> <b>)</b> : <u>array</u></pre>
 
 #### Example
+    # exp 1
     [ 10, 5, 2, 5, 8, 6, 3, 5 ].Where( a => a > 5 )
     | [10,8,6]
-
+    
+    # exp 2
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
       { a = 10, b = 15 } ].Where( c => c.b >= 20 )
     | [{a = 1, b = 50},{a = 1, b = 20}]
-
+    
+    # exp 3
     [ { a = 1,  b = 50 },
       { a = 5,  b = 15 },
       { a = 1,  b = 20 },
