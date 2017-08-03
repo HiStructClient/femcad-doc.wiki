@@ -1,31 +1,36 @@
-## Map expression to array items
+## List of functions
+1. [Select](#map-expression-to-array-items)
+2. [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
+2. [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
 
-    array.Select( item => exp. (:any) ) : array
+
+## Map expression to array items
+> <pre><i>array</i>.<b>Select(</b> item => exp. : <u>any</u> <b>)</b> : <u>array of any</u></pre>
 
 ## Maximal value
 
 ### Get maximal value
-    array.Max( [ item => exp. (:number or string) ] ) : number or string
+> <pre><i>array</i>.<b>Max(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number or string</u></pre>
 
 #### Examples
     [ 1, 5 ].Max()
     | 5
-
+***
     [ "Aa", "aa", "ab" ].Max()
     | "aa"
-
+***
     [ { a = 1 }, { a = 5 } ].Max( a => a.a )
     | 5
 
 ### Get array item with maximal value
-    array.MaxBy( item => exp. (:number or string) ) : array item
+> <pre><i>array</i>.<b>MaxBy(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array item</u></pre>
 
 #### Examples
     [ { a = 1 }, { a = 5 } ].MaxBy( a => a.a )
     | { a = 5 }
 
 ### Get index of maximal value
-    array.IndexOfMax( item => exp. (:number or string) ) : number or string
+> <pre><i>array</i>.<b>IndexOfMax(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number</u></pre>
 
 #### Examples
     [ 1, 5 ].IndexOfMax()
@@ -41,7 +46,7 @@
 ## Minimal value
 
 ### Get minimal value
-    array.Min( [ lambda exp. (:number or string) ] ) : number or string
+> <pre><i>array</i>.<b>Min(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number or string</u></pre>
 
 #### Examples
     [ 1, 5 ].Min()
@@ -50,14 +55,14 @@
     | 1
 
 ### Get array item with minimal value
-    array.MinBy( lambda exp. (:number or string) ) : number or string
+> <pre><i>array</i>.<b>MinBy(</b> item => exp. : <u>number or string</u> <b>)</b> : <u>array item</u></pre>
 
 #### Examples
     [ { a = 1 }, { a = 5 } ].MinBy( a => a.a )
     | { a = 1 }
 
 ### Get index of minimal value
-    array.IndexOfMin( [ item => exp. (:number or string) ] ) : number or string
+> <pre><i>array</i>.<b>IndexOfMin(</b> [ item => exp. : <u>number or string</u> ] <b>)</b> : <u>number</u></pre>
 
 #### Examples
     [ 1, 5 ].IndexOfMax()
