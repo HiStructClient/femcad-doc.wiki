@@ -1,23 +1,66 @@
 ## List of native entities
-1. Point
-2. Vertex
-3. Vector
-3. Curve
-4. Area
-5. Volume
+1. [Point](#Point-3D)
+2. [Vertex](#Vertex-3D)
+3. [Vector](#Vector-3D)
+4. [Matrix 33](#Matrix-33)
+5. [Local coordinate system](#Local-coordinate-system)
+6. [Curve](#Curve)
+7. [Area](#Area)
+8. [Volume](#Volume)
 
 ## Point 3D
-p1 := Fcs.Geometry.Point3D(0,0,1)
+> <pre>p1 := Fcs.Geometry.Point3D(0,0,1)</u></pre>
 
-* point is not displayed (unlike vertex), point is intended to be used further (not on its own)
 
-### input of point using point, multiplier and vector
-p2 := p1 * 1 * vv1
+* point is intended to be used further (not on its own, as vertex for example)
+
+#### input of point using point, multiplier and vector
+    p2 := p1 * 1 * vv1
+
 
 ## Vertex 3D
-v1 := Fcs.Geometry.Vertex3D(0,0,0)
+> <pre>v1 := Fcs.Geometry.Vertex3D(0,0,0)</u></pre>
 or
-v1 := Fcs.Geometry.Vertex3D(p1)
+> <pre>v1 := Fcs.Geometry.Vertex3D(p1)</u></pre>
 or
-vertex {v1} xyz 0 0 0
+> <pre>vertex {v1} xyz 0 0 0</u></pre>
 
+* only the third possibility above displays vertex graphically, the two above not (althought they are handeled in the same manner in further code
+
+## Vector 3D
+> <pre>vv1 := Fcs.Geometry.Vector3D(1,0,0)
+
+## Matrix 33
+> <pre>myMatrix33 := Fcs.GeometryMatrix33(vv1, vv2, vv3)
+
+## Local coordinate system
+> <pre>lcs := Fcs.Geometry.Lcs(p1, myMatrix33)
+or
+> <pre>lcs {LCS1} origin {v1} matrix 0 0 0 0 0 0 0 0 0
+#### advanced syntax
+    lcs := Fcs.Geometry.Lcs(Fcs.Geometry.Point3D(1,0,1),
+        Fcs.Geometry.Matrix33( 
+            Fcs.Geometry.Vertex3D(0,0,0),
+            GCS.Axes.Z, 
+            GCS.Axes.Y))
+#### translating coordinate system
+    lcsOne := GCS.Tx(1).Ty(2).Tz(3)
+#### rotating coordinate system
+    lcsTwo := GCS.Rx(PI/2).Ry(PI).Rz(-PI/4)
+
+## Curve
+line
+> <pre>curve {c1} vertex {v1} {v2}
+polyline without roundings
+> <pre>curve {c1} filletedpoly radiusmultiplier 0 vertexes {a1} {a2} {a3} {a4} {a1} fillets 1 1 1 1 1
+polyline with rounding
+> <pre>curve {c1} filletedpoly radiusmultiplier 1 vertexes {a1} {a2} {a3} {a4} {a1} fillets r1 r2 r3 r4 r5
+
+## Area
+> <pre>area {a1} boundary curve {c1} mapping Auto
+or
+> <pre>area {a2} boundary curve +101 +102 +103+ 104 mapping Auto
+
+## Volume
+
+> <pre>volume 1 prism {a1} {a2}
