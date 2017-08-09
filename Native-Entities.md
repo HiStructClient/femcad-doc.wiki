@@ -1,5 +1,5 @@
 ## List of native entities
-1. [Point](#Point-3D)
+1. [Point](#point-3D)
 2. [Vertex](#Vertex-3D)
 3. [Vector](#Vector-3D)
 4. [Matrix 33](#Matrix-33)
