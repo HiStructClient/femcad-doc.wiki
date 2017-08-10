@@ -14,12 +14,14 @@ Aggregate can be used following way
 
 ### Pozor na závorky
 
-    # pokud je v prvním argumentu výraz, tak Aggregate funguje i bez závorek...
+    #pokud je v prvním argumentu výraz, tak Aggregate funguje i bez závorek...
     A  := [1,2,3].Aggregate( 2 * [1,2] * 2, a, b => a + [b*200]) 
+    # nebo i
+    A1 := [1,2,3].Aggregate( [], a, b => a + [b*200]) 
     
-    # pokud tam ale není výraz, tak dojde k chybě, protože je potřeba použít závorky, viz B...
+    # pokud je prvním argumentem odkaz na proměnnou, dojde bez závorek k chybě...
     Ca := [1,2]
-    C  := [1,2,3].Aggregate( Ca, ( a, b => a + [b*200] ) )  
+    C  := [1,2,3].Aggregate( Ca, a, b => a + [b*200] )  # error
     
     # se závorkami funguje...
     Ba := [1,2]
