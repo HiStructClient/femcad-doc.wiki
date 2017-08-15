@@ -9,6 +9,7 @@ example
     b := Round(a,2)
 
 gives
+
     b := 123.46
 
 If array is to be rounded, it must be done per selection
