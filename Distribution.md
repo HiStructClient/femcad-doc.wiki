@@ -1,8 +1,7 @@
 ## Distribution
 
 Generates multiple gblocks using repetition
-> <pre> distribution <i>{name}</i> gclass {<i>gclass name</i>} lcs (<i>coordinate system</i>) transformation translation direction {<i>vector</i>}
-> <pre> repetitions count (<i>number</i>) spacings ([<i>array of numbers</i>]) specialization ithparameters {<i>class parameters updater</i>}</pre>
+> <pre> distribution <i>{name}</i> gclass {<i>gclass name</i>} lcs (<i>coordinate system</i>) transformation translation direction {<i>vector</i>} repetitions count (<i>number</i>) spacings ([<i>array of numbers</i>]) specialization ithparameters {<i>class parameters updater</i>}
 
 example
 
