@@ -1,7 +1,7 @@
 ## List of native entities
-1. [Point](#point-3D)
-2. [Vertex](#vertex-3D)
-3. [Vector](#vector-3D)
+1. [Point](#point-3d)
+2. [Vertex](#vertex-3d)
+3. [Vector](#vector-3d)
 4. [Matrix 33](#vatrix-33)
 5. [Local coordinate system](#local-coordinate-system)
 6. [Curve](#curve)
