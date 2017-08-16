@@ -33,3 +33,23 @@ public static bool IsParameterOnCurve(double parameter)
   {
    return (parameter >= 0.0 - Space.ZeroCurveParam && parameter <= 1.0 + Space.ZeroCurveParam);
   }
+
+public bool AreParametersOnCurves()
+	{
+	return IsParameterOnCurve(t1) && IsParameterOnCurve(t2);
+	}
+
+public bool AreInternalNonEndParameterOnCurve()
+	{
+		return IsInternalNonEndParameterOnCurve(t1) && IsInternalNonEndParameterOnCurve(t2);
+	}
+	
+IsParameterOnCurve(double parameter)
+  {
+   return (parameter >= 0.0 - Space.ZeroCurveParam && parameter <= 1.0 + Space.ZeroCurveParam);
+  }
+
+public static bool IsInternalNonEndParameterOnCurve(double parameter)
+	{
+		return (parameter >= 0.0 + Space.ZeroCurveParam && parameter <= 1.0 - Space.ZeroCurveParam);
+	}
