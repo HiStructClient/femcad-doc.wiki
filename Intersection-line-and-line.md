@@ -1,6 +1,7 @@
+inters2 := Fcs.Geometry.Intersection.Lines2( point, vector, point, vector)
 inters2 := Fcs.Geometry.Intersection.Lines2( lcs3.Origin, lcs3.Axes.X, lcs4.Origin, lcs4.Axes.X)
 
-#Output parameters:
+## Output parameters:
   inters2.A1;
   inters2.B1;
   inters2.P1;
