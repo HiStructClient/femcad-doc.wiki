@@ -20,8 +20,20 @@ If array is to be rounded, it must be done per selection
 gives
 
     b := [1.2, 0, 55.6]
+## Rounding down/up
 
-## Rounding always down / Integer extraction
+Following tips helps to round down/up, althoug there is not a dedicated function for this
+
+> <pre> rounding down => Round (a - 0.4999999999)
+
+> <pre> rounding up => Round (a + 0.4999999999)
+
+such functions can be also references
+> <pre> res.f.RoundDown
+
+> <pre> res.f.RoundUp
+
+## Integer extraction
 
 Following function returns integer of a number
 > <pre> Math.ToInteger(<i>number</i>)
