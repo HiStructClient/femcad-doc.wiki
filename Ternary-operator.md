@@ -1,4 +1,4 @@
-# Ternary operator/ternary if
+## Ternary operator/ternary if
 
 Syntax for basic conditional expressions. An expression a ? b : c evaluates to b if the value of a is true, and otherwise to c.
 
