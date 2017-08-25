@@ -60,6 +60,8 @@ polyline with rounding
 > <pre>area {a1} boundary curve {c1} mapping Auto
 or
 > <pre>area {a2} boundary curve +101 +102 +103+ 104 mapping Auto
+or area with opening
+> <pre> area {a3} boundary curve +1 +2 opening curve -3 -4 mapping Auto
 
 ## Volume
 
