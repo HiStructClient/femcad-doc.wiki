@@ -1,3 +1,8 @@
+1. [Rounding] (#rounding-of-value)
+2. [Integer extraction] (#integer-extraction)
+3. [Odd or even number] (#odd/even-determination)
+
+
 ## Rounding of value
 
 Following function rounds single value to specified number of decimal digits
@@ -56,3 +61,9 @@ gives
 
     b := [1, 0, 55]
 
+
+## Odd/Even determination
+
+Following function determines whether particular integer is odd or even
+
+> <pre> isOdd := i => (i-2*Math.ToInteger(i/2))!=0
