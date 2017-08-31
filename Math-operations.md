@@ -1,6 +1,6 @@
-1. [Rounding] (#rounding-of-value)
-2. [Integer extraction] (#integer-extraction)
-3. [Odd or even number] (#odd/even-determination)
+1. [Rounding](#rounding-of-value)
+2. [Integer extraction](#integer-extraction)
+3. [Odd or even number](#oddeven-determination)
 
 
 ## Rounding of value
