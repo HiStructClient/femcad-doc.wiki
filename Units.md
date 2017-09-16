@@ -1,11 +1,13 @@
 # Units in FemCad scripting
 
-FemCad works with basic SI units (complete reference see [here](https://en.wikipedia.org/wiki/SI_base_unit)). For any other input one can use the array of units listed below.
+FemCad works with basic SI units (complete reference see [here](https://en.wikipedia.org/wiki/SI_base_unit)). For any other input one can use the array of units listed below. It basically means that one uses conversion to bacis units
 
 ### example
     length := 10 * Unit.mm
     angle := 15 * Unit.deg
     time := 1.5 * Unit.hr
+
+The above examples says that for example variable _angle _ has a value of 15 degrees, internally convered into meters by multiplier Unit.mm.
 
 The array of units is printed in output with command _Unit.List_ 
 
