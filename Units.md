@@ -7,7 +7,7 @@ FemCad works with basic SI units (complete reference see [here](https://en.wikip
     angle := 15 * Unit.deg
     time := 1.5 * Unit.hr
 
-The above examples says that for example variable _angle_ has a value of 15 degrees, internally convered into meters by multiplier Unit.mm.
+The above examples says that for example variable _angle_ has a value of 15 degrees, internally convered into radians by multiplier Unit.deg which is 0.01745....
 
 The array of units is printed in output with command _Unit.List_ 
 
