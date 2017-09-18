@@ -76,6 +76,8 @@ Following function determines whether particular integer is odd or even
 The well known goniometric (trigonometric) functions has the following keywords:
 
 > <pre> Sin (_double_), Cos(_double_), Tan(_double_)
+
 > <pre> Asin (_double_), Acos(_double_), Atan(_double_), Atan2(_double, double_)
 
-> <pre> NOTE: It is strongly recommended to use only Atan2 as this solves whole 360° consistently, without "omitting" the sign. Atan2 returns the angle whose tangent is the quotient of two specified numbers.
+    NOTE: It is strongly recommended to use only Atan2 as this solves whole 360° consistently,
+    without "omitting" the sign. Atan2 returns the angle whose tangent is the quotient of two specified numbers.
