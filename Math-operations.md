@@ -1,7 +1,10 @@
 1. [Rounding](#rounding-of-value)
 2. [Integer extraction](#integer-extraction)
 3. [Odd or even number](#oddeven-determination)
+4. [Goniometric functions](#goniometric-functions)
 
+
+**NOTE: complete list of supported math system is presented [here](https://msdn.microsoft.com/en-us/library/system.math%28v=vs.110%29.aspx?f=255&MSPPError=-2147217396).**
 
 ## Rounding of value
 
@@ -67,3 +70,12 @@ gives
 Following function determines whether particular integer is odd or even
 
 > <pre> isOdd := i => (i-2*Math.ToInteger(i/2))!=0
+
+## Goniometric functions
+
+The well known goniometric (trigonometric) functions has the following keywords:
+
+> <pre> Sin (_double_), Cos(_double_), Tan(_double_)
+> <pre> Asin (_double_), Acos(_double_), Atan(_double_), Atan2(_double, double_)
+
+> <pre> NOTE: It is strongly recommended to use only Atan2 as this solves whole 360° consistently, without "omitting" the sign. Atan2 returns the angle whose tangent is the quotient of two specified numbers.
