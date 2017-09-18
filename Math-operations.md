@@ -4,7 +4,10 @@
 4. [Goniometric functions](#goniometric-functions)
 
 
+****************************************************
 **NOTE: complete list of supported math system is presented [here](https://msdn.microsoft.com/en-us/library/system.math%28v=vs.110%29.aspx?f=255&MSPPError=-2147217396).**
+****************************************************
+
 
 ## Rounding of value
 
