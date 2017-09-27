@@ -30,11 +30,11 @@ Another frequent error is missing comma separating array items. This happens usu
     __Lcs := (columnEdges[eb].Lcs)#.Rx(lcsRotation[eb])
     })
 
-Praise you! the missing one is in "Alignment" row. Stupid one, isn't it?
+Praise you! The missing one is in "Alignment" row. Stupid one, isn't it?
 
 # Chapter three: brackets
 
-Well known and repeated problem is, of course, brackets or any types. However, my scripting suffer of such mistakes especially when using ternary operator. Can someone easily orientate in the following example?
+Well known and repeated problem is, of course, brackets of any types. However, my scripting suffer from such mistakes especially when using ternary operator. Can someone easily orientate in the following example?
 
     overlapEndColumn := colPositionsX.Select (oc =>
     (roofType == 0)?(-rafterSectionFront.h/2/Cos(Abs(slopeLeft)))
