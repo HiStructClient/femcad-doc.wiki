@@ -8,5 +8,5 @@ Here you can learn from others [[mistakes|Stupid-user-mistakes]].
 
 Here you can find various themes such as:
 * [[Native entities|Native-Entities]]
-* [[Mathematical operations|Native-Entities]]
+* [[Mathematical operations|Math-operations]]
 * [[Array functions|Array-functions]]
