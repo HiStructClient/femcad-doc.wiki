@@ -2,6 +2,7 @@
 2. [Integer extraction](#integer-extraction)
 3. [Odd or even number](#oddeven-determination)
 4. [Goniometric functions](#goniometric-functions)
+5. [Equal/Not equal](#equal)
 
 
 ****************************************************
@@ -84,3 +85,12 @@ The well known goniometric (trigonometric) functions has the following keywords:
 
     NOTE: It is strongly recommended to use only Atan2 as this solves whole 360° consistently,
     without "omitting" the sign. Atan2 returns the angle whose tangent is the quotient of two specified numbers.
+
+## Equal
+
+Below pair of symbols means "is equal to"
+> <pre> ==
+
+
+and this pair of symbols means "is not equal to"
+> <pre> !=
