@@ -511,6 +511,8 @@ Function merge same value from both array into one array. The values are compare
     [ 10, 15, 25 ].GetSpacings()
     | [5,10]
 
+Note: GetSpacings() functino returns _double_.
+
 ### Masked spacings summations
 > <pre><i>spanArray</i>.<b>MaskedSpanSums(</b> maskArray <u>array of 0 and 1</u> <b>)</b> : <u>array of number</u></pre>
 
