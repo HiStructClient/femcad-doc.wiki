@@ -99,6 +99,7 @@ Apart from that there is also another possibility to calculate vector of two ang
 > <pre>Fcs.Geometry.Measure.PositiveOrientedAngleOfVectors(uB, uA, planeNormal)
 
 example
+
     uA := Fcs.Geometry.Vector3D(1,0,0)
 
     uB := Fcs.Geometry.Vector3D(1,0,1)
@@ -113,7 +114,7 @@ gives
 
 while the result for switched vectors uA <---> uB
 
-    result := Fcs.Geometry.Measure.PositiveOrientedAngleOfVectors(uB, uA, planeNormal)
+    result := Fcs.Geometry.Measure.PositiveOrientedAngleOfVectors(uA, uB, planeNormal)
 
 
 is
