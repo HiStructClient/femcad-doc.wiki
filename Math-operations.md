@@ -2,7 +2,8 @@
 2. [Integer extraction](#integer-extraction)
 3. [Odd or even number](#oddeven-determination)
 4. [Goniometric functions](#goniometric-functions)
-5. [Equal/Not equal](#equal)
+5. [Angle of vectors](#angle-between-two-vectors)
+6. [Equal/Not equal](#equal)
 
 
 ****************************************************
@@ -85,6 +86,39 @@ The well known goniometric (trigonometric) functions has the following keywords:
 
     NOTE: It is strongly recommended to use only Atan2 as this solves whole 360° consistently,
     without "omitting" the sign. Atan2 returns the angle whose tangent is the quotient of two specified numbers.
+
+## Angle between two vectors
+
+Basic function for getting angle of vectors is included in FcsFunctions.fcs:
+
+> <pre>AngleOfVectors := u,v => Acos((u.X*v.X+u.Y*v.Y+u.Z*v.Z)/(VectorLength(u)*VectorLength(v)))
+
+which presumes usage of of VectorLength function and DistanceTwoVertexes function.
+Apart from that there is also another possibility to calculate vector of two angles, moreover oriented:
+
+> <pre>Fcs.Geometry.Measure.PositiveOrientedAngleOfVectors(uB, uA, planeNormal)
+
+example
+    uA := Fcs.Geometry.Vector3D(1,0,0)
+
+    uB := Fcs.Geometry.Vector3D(1,0,1)
+
+    planeNormal := Fcs.Geometry.Vector3D(0,1,0)
+
+    result := Fcs.Geometry.Measure.PositiveOrientedAngleOfVectors(uB, uA, planeNormal)
+
+gives
+
+     0.785398163397448    (that is 45°)
+
+while the result for switched vectors uA <---> uB
+
+    result := Fcs.Geometry.Measure.PositiveOrientedAngleOfVectors(uB, uA, planeNormal)
+
+
+is
+
+     5.49778714378214     (that is 135°)
 
 ## Equal
 
