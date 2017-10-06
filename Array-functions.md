@@ -16,8 +16,8 @@
 15. [Array merging](#array-merging)
 16. [Array multiplication](#array-multiplication)
 17. [Spacings](#spacings)
-18. [Other](#other)
-
+18. [Array item replacement](#replacement)
+19. [Other](#other)
 
 
 ## Map expression to array items
@@ -524,6 +524,24 @@ The `maskArray` must be one item longer then `spanArray`. And the `maskArray` mu
     # exp 1
     [ 3, 3, 3, 3, 3, 3, 3, 3 ].MaskedSpanSums( [ 1, 1, 1, 0, 1, 0, 0, 1, 1 ] )
     | [3,3,6,9,3]
+
+## Replacement
+
+Particular item of an array can be replaced by another one by the following sequence:
+
+    ReplaceOne := array, index, value => (Fcs.Converters.EnumerableRange(array.Count).Select( n => (n==index) ? value : array[n]))
+
+    #example
+
+    c = ReplaceOne([1,2,3,4,5,6], 2, 3.3) gives [1,2,3.3,4,5,6]
+
+If more items need to be replaced, the following transcription is suitable:
+
+    aa = [[2,3.1],[4,1.5]]
+
+    bb = [1,2,3,4,5,6]
+
+    cc = Fcs.Converters.EnumerableRange(bb.Count).Select( n => aa.FindOrDefault(p => p[0] == n, [0, bb[n]])[1] )
 
 
 ## Other
