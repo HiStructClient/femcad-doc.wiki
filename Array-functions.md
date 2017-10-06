@@ -531,9 +531,9 @@ Particular item of an array can be replaced by another one by the following sequ
 
     ReplaceOne := array, index, value => (Fcs.Converters.EnumerableRange(array.Count).Select( n => (n==index) ? value : array[n]))
 
-    #example
+#### Example
 
-    c = ReplaceOne([1,2,3,4,5,6], 2, 3.3) gives [1,2,3.3,4,5,6]
+    c = ReplaceOne([1,2,3,4,5,6], 2, 3.3)    gives    [1,2,3.3,4,5,6]
 
 If more items need to be replaced, the following transcription is suitable:
 
