@@ -23,7 +23,9 @@ gives
 
 
 ### There can be more conditions chained one after another
+
 > <pre> (condition 1) ? ((condition 2) ? (true 2) : ((condition 3) ? (true 3) : (false 3))) : (false 1)
+
 > <pre> note:  e.g. false 2 is in the above code either true 3 or false 3
 
 ### Code can be divided into several lines
@@ -43,8 +45,8 @@ but in more complex syntax it is needed to put the whole expression into bracket
 Ternary operator uses for multiple conditions "lazy" evaluation. That means that it evaluates conditions "from left". And if there is a possibility to do fast evaluation, without knowing the right side evaluations, it does so.
 Typically:
 
-    TRUE or <i>whatever</i> = TRUE
+> <pre>TRUE or <i>whatever</i> = TRUE
 
-    FALSE and <i>whatever</i> = FALSE
+> <pre>FALSE and <i> whatever </i> = FALSE
 
 
