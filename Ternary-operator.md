@@ -37,3 +37,14 @@ but in more complex syntax it is needed to put the whole expression into bracket
        ? ( "" ) 
 
        : ( " ( Result= "   + currentResultString + ", Expected= " + actualResultString + " )" ) )
+
+### Order of condition evaluation
+
+Ternary operator uses for multiple conditions "lazy" evaluation. That means that it evaluates conditions "from left". And if there is a possibility to do fast evaluation, without knowing the right side evaluations, it does so.
+Typically:
+
+    TRUE or <i>whatever</i> = TRUE
+
+    FALSE and <i>whatever</i> = FALSE
+
+
