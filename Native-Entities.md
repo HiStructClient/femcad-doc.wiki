@@ -2,7 +2,7 @@
 1. [Point](#point-3d)
 2. [Vertex](#vertex-3d)
 3. [Vector](#vector-3d)
-4. [Matrix 33](#vatrix-33)
+4. [Matrix 33](#matrix-33)
 5. [Local coordinate system](#local-coordinate-system)
 6. [Curve](#curve)
 7. [Area](#area)
