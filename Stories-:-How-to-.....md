@@ -1,1 +1,1 @@
-1. [How I got lost in graphical interface when dealing with labels](#how-i-got-lost-in-graphical-interface-when-dealing-with-labels)
+1. [How I got lost in graphical interface when dealing with labels](#(Story)-How-I-got-lost-in-graphical-interface-when-dealing-with-labels)
