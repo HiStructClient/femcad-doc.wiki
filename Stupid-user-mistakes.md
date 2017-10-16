@@ -43,3 +43,17 @@ Well known and repeated problem is, of course, brackets of any types. However, m
 
 Good bless Notepad++ which can highlight the couple of brackets that belong to each other!
 Note: there is no missing bracket in the above code lines, unexpectedly ;-)
+
+
+# Chapter four: updated or not updated inputs?
+
+One of the key features of FemCad is updater - I mean that you use another *.fcs file, update inputs and take some outputs in return. It happens, time to time, that I make mistake in what is updated or not and expect results from with updated inputs. But I receive result for the defaults. 
+
+Example - the input of geometry in Edge.fcs:
+
+    #### GEOMETRY
+    coorsHead  := [ 0, 0, 0 ]
+    vertexHead := res.f.coorsToVertex( coorsHead ) 
+    pointHead  := vertexHead.Point
+
+Sometimes I requested coordinates from Edges and expected that they are updated. But intead, vertexes were used for update and I received just the defaults 0,0,0.
