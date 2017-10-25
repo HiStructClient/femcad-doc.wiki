@@ -61,6 +61,7 @@ Sometimes I requested coordinates from Edges and expected that they are updated.
 # Chapter five - comma at the end of parser
 
 This mistake rarely happens when you type new code, but is likely to appear in case you copy-paste a line, from updater for example. Basically, in case there is a comma at the end of parser line, FemCad takes this as TupleObject - something like one item of a dynamic object wihtout any specification. You can identify it when you print the variable:
+
     a := [0,1,2,3,4],
     print a = {[0,1,2,3,4]}
     print a.GetType() = FCS.Core.Runtime.TupleObject
