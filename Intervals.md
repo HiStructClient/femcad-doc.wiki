@@ -33,8 +33,8 @@ How to get the result of above "strudl-eating" into usable array:
                          end := c.Intervals[i].Max})
 
     [
-       {start = -1, end = 1},
-       {start = 2, end = 3},
+       {start = -1, end = 2},
+       {start = 3, end = 3.5},
        {start = 4, end = 6}
     ]
 
