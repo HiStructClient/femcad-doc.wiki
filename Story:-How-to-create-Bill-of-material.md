@@ -4,11 +4,15 @@ Bill of material (BOM) is surely one of the most needed output of structure conf
 In FemCad there is very useful collector of data from a particular class.
 
 ### 1. Start with model
-First you define a model from which you want to collect data a make BOM. Add sufix _.Fcm_
+First you define a model from which you want to collect data a make BOM. Add sufix _.Fcm_ which serves as a pointer to particular class.
 
     BomModel := SiloMainClass.Fcm
 
-All the gblocks (active) in it are taken into account for data grabbing.
+It can be either separate *.fcs file or some variable from the current *.fcs file.
+
+All the gblocks (active) in it are taken into account for data grabbing. This is very useful because you can turn on and off some gblocks by updaters.
+
+Note: Althought it might be a good idea to use Fcm for sending information to another class, it is strongly recommended to do it exceptionally only. Apart from other reasons there is a danger of cyclic dependency.
 
 ### 2. Define buckets
 
@@ -19,15 +23,19 @@ For collection we need some root (which is the model above) where we collect dat
 	                BucketDefinitions := [
 		            Fcs.Assembly.BucketDefinition{Name = "beams", ByClassTypeName = "SimpleBeamPartClass"},
 		            Fcs.Assembly.BucketDefinition{Name = "purlins", ByClassTypeName = "PurlinAssy"},
-		            Fcs.Assembly.BucketDefinition{Name = "lin", ByClassTypeName = "LinearTractionPart"},
+		            Fcs.Assembly.BucketDefinition{Name = "lin", ByClassTypeName = "LinearTractionPart", ByFunction = bucket,fmi=>fmi.Fcm.PinColor==""gray""},
 	        	  ]
 
-Each bucket has got Name and and how to collect data - e.g. by class type name. (**Note simple equal mark inside brackets.**)
+Each bucket has got Name (even though it is not used further, usually) and specification how to collect data - e.g. by class type name. (**Note simple equal mark inside brackets.**)
 
-We can define buckets...
+There are four possibilities how to define which data goes to bucket and they are evaluated in the following order...
 
+    ByNameMask
     ByClassTypeName
     ByHasProperty
+    ByFunction
+
+If some item fulfills all the conditions (there can be more of them in BucketDefinition), it is put into the bucket.
 
 It is recommended to think about how you need to collect items and which data you need afterwards. Do you need just length of beams? Then you can probably make a bucket of lines only. Do you need the end coordinates? Then you should collect simpleBeamsParts, for example. Do you need some special property? Then you collect by that property, etc.
 
