@@ -362,7 +362,7 @@ Function `CollectBy()` returns a array of `Buckets`, see examples.
 
     # exp 3
     [ { a = 1, b = 50 }, { a = 5, b = 15 }, { a = 1, b = 20 } ].SumItems( c => c.b )
-    | 75
+    | 85
 
 ### Cumulative summation
 > <pre><i>array</i>.<b>CumulativeSums</b> : <u>array</u></pre>
