@@ -48,3 +48,58 @@ Now the data are collected and we can easily print them, e.g.:
 We can also start counting them, e.g. for the second bucket...
 
     ItemsCollection.Buckets[1].Items.Count
+
+We may also need to collect items with identical property and sum them up, the code example is:
+
+    SummedItemsPerLength:= ItemsCOllection.CollectBy(i => i.Length)
+	.Buckets
+	.Select(bucket => 
+		{name := bucket.Items[0].Name,
+                sumLength := Round(bucket.Items.SumItems(i =>i.Length),3)}
+		)
+	).OrderByDescendingMore([j => j.section.Name, j => j.length])
+
+The last row also orders the list in two steps - first by names and then by lengths.
+It may be needed to keep much more information than just name and length, so that we can use it afterwards. Basically, any result needs to be calculated in advance because there is no possibility to do any summation in the table itself (see further steps).
+
+### 4. Create table
+
+Reporting entities in FemCad count various items:
+
+    Fcs.Reporting.Document
+    Fcs.Reporting.Table
+    Fcs.Reporting.Text
+    Fcs.Reporting.Image
+
+The first and foremost - **Document** - contains Title, DefaultSetup (not necessary), Collapsed (True/False) and Children which is an array of various items.
+
+    Report1:= Fcs.Reporting.Document{
+        Title := "The coolest title ever",
+        DefaultSetup := res.doc.DocSetup.Standard{},
+        Collapsed := False,
+        Children :=[
+		SomeText,
+		SomePicture,
+		SomeTable,
+		]
+	}
+
+Document can be displayed by command _browse_report Report1_ and is opened in default web browser.
+
+**Table** is created using Header, Body and Footer. Not all of these three parts need to be defined. As already mentioned, data in the table must be calculated beforehead, no summation or other calculation is possible automatically. Header and Footer should contains one Fcs.Reporting.Table.Row, Bod can have as much rows as needed. Any row is defined via series of strings (number of strings defines the column count) or as an array. Example:
+
+    BomTable := Fcs.Reporting.Table{
+        Header := Fcs.Reporting.Table.Row("Item", "Section", "Steel grade", "Length (mm)", "Quantity (pc)", "Volume (kg)"), 
+        Body := res.f.EnumerableRange(beams.Count).Select(e => 
+            Fcs.Reporting.Table.Row([
+			Fcs.Reporting.Text((e+1).ToString()),
+			Fcs.Reporting.Text(beams[e].section.Name),
+			Fcs.Reporting.Text("S235"),
+			Fcs.Reporting.Text((beams[e].length*1000).ToString()),
+                        Fcs.Reporting.Text(beams[e].count),
+			Fcs.Reporting.Text(beams[e].section.ch.EA*beams[e].sumLength*7850),
+			])
+		),
+        Footer := Fcs.Reporting.Table.Row("Total sum", "", "", "", "", input.purlinsTotVolume.ToString("F1"))
+        }	
+
