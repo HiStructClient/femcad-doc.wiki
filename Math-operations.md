@@ -4,6 +4,7 @@
 4. [Goniometric functions](#goniometric-functions)
 5. [Angle of vectors](#angle-between-two-vectors)
 6. [Equal/Not equal](#equal)
+7. [Convert integer to double](#convert-integer-into-double)
 
 
 ****************************************************
@@ -129,3 +130,12 @@ Below pair of symbols means "is equal to"
 
 and this pair of symbols means "is not equal to"
 > <pre> !=
+
+## Convert integer into double
+
+Integer and double are both data types (arithmetic type specifiers) used for the definition of a variable before it is used. Integer is used as a data type to denote an integer number, whereas double is a data type to denote a big floating number.
+
+Sometimes, FemCad cannot handle integers and request doubles. There is a small trick how to make double from an integer
+> <pre> double = integer * 1.0
+
+Result of multiplying anythin by double (1.0) is always double.
