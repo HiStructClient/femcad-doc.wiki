@@ -62,7 +62,7 @@ We may also need to collect items with identical property and sum them up, the c
 The last row also orders the list in two steps - first by names and then by lengths.
 It may be needed to keep much more information than just name and length, so that we can use it afterwards. Basically, any result needs to be calculated in advance because there is no possibility to do any summation in the table itself (see further steps).
 
-### 4. Create table
+### 4. Create report 
 
 Reporting entities in FemCad count various items:
 
@@ -102,4 +102,25 @@ Document can be displayed by command _browse_report Report1_ and is opened in de
 		),
         Footer := Fcs.Reporting.Table.Row("Total sum", "", "", "", "", input.purlinsTotVolume.ToString("F1"))
         }	
+
+### 5. Add pictures
+
+There is a two step procedure how to define picture in document. The first one specifies image content as title. The syntax is, as mentioned in previous chapter:
+
+    Fcs.Reporting.Image{
+        ImageContent := *see below*,
+        Title := "What a beautiful title"}
+
+The next one prescribes the ImageContent:
+
+    ImageContent := Fcs.Presentation.ImageRenderer{
+        Model = Fcm,
+        DrawSettingsFile=Fcm.GetFileNamePath("Report.fcsdrs"),
+        ProjectionSettingsFile=Fcm.GetFileNamePath("Report.fcsdrv"),
+        AutoZoom = True,
+        }
+
+* Model - here you can choose the model to be depicted. If you type just _Fcm_ it means the current class model. But you can define any other class (using updater for example) and make more images with a bit different content.
+* DrawSettingsFile - should posses the same name as current *.fcs file but with sufix *.fcs.drs, save in the same file folder. This file defines the drawing setup, for instance colours, turn on/off particular entities (vertexes, beams, tractions, ...) This file is to be save from FemCad. (e.g. right-mouse click on the screen).
+* ProjectionSettingsFile := should posses the same name as current *.fcs file but with sufix *.fcs.drv, save in the same file folder. This file defines the view setup, for example view direction, perspective on/off, image+text dpi, Picture size, ...) This file can be also save from FemCad. (e.g. right-mouse click on the screen).
 
