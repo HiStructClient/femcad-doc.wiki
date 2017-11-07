@@ -71,7 +71,7 @@ Reporting entities in FemCad count various items, for example:
     Fcs.Reporting.Text
     Fcs.Reporting.Image
 
-Complete list is presented in chpater [E1](#e1-reporting-items). The first and foremost - **Document** - contains Title, DefaultSetup (not necessary), Collapsed (True/False) and Children which is an array of various items.
+Complete list is presented in chapter [E1](#e1-reporting-items). The first and foremost - **Document** - contains Title, DefaultSetup (is not edited the default one is used), Collapsed (True/False) and Children which is an array of various items.
 
     Report1:= Fcs.Reporting.Document{
         Title := "The coolest title ever",
@@ -84,6 +84,8 @@ Complete list is presented in chpater [E1](#e1-reporting-items). The first and f
 		]
 	}
 
+Note: "Child" can be also another document. By using different Setup one can get identical document data but in another style.
+ 
 Document can be displayed by command _browse_report Report1_ and is opened in default web browser.
 
 **Table** is created using Header, Body and Footer. Not all of these three parts need to be defined. As already mentioned, data in the table must be calculated beforehead, no summation or other calculation is possible automatically. Header and Footer should contains one Fcs.Reporting.Table.Row, Bod can have as much rows as needed. Any row is defined via series of strings (number of strings defines the column count) or as an array. Example:
