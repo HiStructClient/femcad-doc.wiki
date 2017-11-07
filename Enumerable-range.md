@@ -15,6 +15,8 @@ We may also need a sequence of letters within a specified range. For this there 
 
 > <pre> IntegerToLetterFn.fcs
 
+This class contains standard English alphabet, both capitals and small letters.
+
 Simplified usage is in FcsFunctions.fcs where dedicated function is created so that you only have to tell the number:
 
 > <pre> res.f.integerToLetterFn(<i>number</i>)
