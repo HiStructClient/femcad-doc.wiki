@@ -64,14 +64,14 @@ It may be needed to keep much more information than just name and length, so tha
 
 ### 4. Create report 
 
-Reporting entities in FemCad count various items:
+Reporting entities in FemCad count various items, for example:
 
     Fcs.Reporting.Document
     Fcs.Reporting.Table
     Fcs.Reporting.Text
     Fcs.Reporting.Image
 
-The first and foremost - **Document** - contains Title, DefaultSetup (not necessary), Collapsed (True/False) and Children which is an array of various items.
+Complete list is presented in chpater [E1](#e1-reporting-items). The first and foremost - **Document** - contains Title, DefaultSetup (not necessary), Collapsed (True/False) and Children which is an array of various items.
 
     Report1:= Fcs.Reporting.Document{
         Title := "The coolest title ever",
