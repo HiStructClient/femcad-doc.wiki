@@ -124,3 +124,35 @@ The next one prescribes the ImageContent:
 * DrawSettingsFile - should posses the same name as current *.fcs file but with sufix *.fcs.drs, save in the same file folder. This file defines the drawing setup, for instance colours, turn on/off particular entities (vertexes, beams, tractions, ...) This file is to be save from FemCad. (e.g. right-mouse click on the screen).
 * ProjectionSettingsFile := should posses the same name as current *.fcs file but with sufix *.fcs.drv, save in the same file folder. This file defines the view setup, for example view direction, perspective on/off, image+text dpi, Picture size, ...) This file can be also save from FemCad. (e.g. right-mouse click on the screen).
 
+# Extras
+### E.1 Reporting items
+
+The complete list of Fcs.Reporting items are the following:
+
+    public static Type Setup => typeof(ReportSetup);
+    public static Type Chapter => typeof(Chapter);
+    public static Type Document => typeof(Document);
+    public static Type Paragraph => typeof(Paragraph);
+    public static Type LocalizedText => typeof(LocalizedTextBlock);
+    public static Type Text => typeof(TextBlock);
+    public static Type Html => typeof(HtmlBlock);
+    public static Type Formula => typeof(FormulaBlock);
+    public static Type CascadingCheck => typeof(CascadingCheck);
+    public static Type CheckBlock => typeof(CheckBlock);
+    public static Type UnityCheckSection => typeof(UnityCheckSection);
+    public static Type Block => typeof(Block);
+    public static Type Table => typeof(TableBlock);
+    public static Type Symbol => typeof(SymbolBlock);
+    public static Type RenderWriter => typeof(RenderWriter);
+    public static Type TableOfContent => typeof(DocumentTableOfContent);
+    public static Type Image => typeof(ImageBlock);
+
+### E.2 Document setup
+
+    FCS.Reporting.Setup{
+        LatexSyntax             := True/False,               # should remain True
+        Units                   := unitSetup,                # independent units setup is possible for each document
+        Collapsible             := True/False,
+        GenerateTableOfContent  := True/False,
+        Numbered                := True/False,
+        ReportingIDsToReference := True/False }
