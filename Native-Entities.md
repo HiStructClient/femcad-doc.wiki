@@ -31,7 +31,7 @@ or
 > <pre>vv1 := Fcs.Geometry.Vector3D(1,0,0)
 
 ## Matrix 33
-> <pre>myMatrix33 := Fcs.GeometryMatrix33(vv1, vv2, vv3)
+> <pre>myMatrix33 := Fcs.Geometry.Matrix33(vv1, vv2, vv3)
 
 ## Local coordinate system
 > <pre>lcs := Fcs.Geometry.Lcs(p1, myMatrix33)
