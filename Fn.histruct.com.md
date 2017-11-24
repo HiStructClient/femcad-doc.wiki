@@ -4,7 +4,7 @@ There is a possibility to compose URL by which you can test particular part of t
 
 > <pre> fn.histruct.com/api/out/{repository}/{tree}/{mainFcs}/exp/{expression}?code={secret}
 
-<i>MainFcs</i> path needs to be defined without backslash which is replaced by two dots. Fn.histruct.com then downloads the branch, evaluates the expression and 
+<i>MainFcs</i> path needs to be defined without backslash which is replaced by two dots. <i>Fn.histruct.com</i> then downloads the branch, evaluates the <i>expression</i> and 
 * displays picture if it is a picture
 * displayes html document if it is html
 * makes print if it is something else
