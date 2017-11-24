@@ -11,7 +11,7 @@ Open particular *.fcs file in FemCad that is run via Profile.bat. As soon as the
 
 The report in html shows total time, number of calls and allocated memory for individual expressions.
 
-<picture>
+![pic](https://github.com/HiStructClient/femcad-doc/blob/master/_pic/FemCAD_2017-11-24_10-51-10.png)
 
 You can browse the report and evaluate if there is somewhere particular function that is run much more times than the previous one, or that takes looooong time. The report it ordered from the longest expression to the shortest one.
 
