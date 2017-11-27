@@ -56,6 +56,26 @@ polyline without roundings
 polyline with rounding
 > <pre>curve {c1} filletedpoly radiusmultiplier 1 vertexes {a1} {a2} {a3} {a4} {a1} fillets r1 r2 r3 r4 r5
 
+alternative definition of curve using items array (with layer definition)
+
+    a := 1.00 
+    b := 1.03
+    layer {koko} color (Black)
+    vertex {v1} xyz -a/2 -b/2 0
+    vertex {v2} xyz  a/2 -b/2 0
+    vertex {v3} xyz  a/2  b/2 0
+    vertex {v4} xyz -a/2  b/2 0
+
+    itemsArray := [
+        {Vertex:=v1, Radius := 1 },
+        {Vertex:=v3, Radius := 1 },
+        {Vertex:=v4, Radius := 1 },
+        {Vertex:=v2, Radius := 1 },
+        {Vertex:=v1, Radius := 1 }
+        ]
+
+    curve {c5} filletedpoly items (itemsArray) radiusmultiplier 0.1 layer (koko)
+
 ## Area
 > <pre>area {a1} boundary curve {c1} mapping Auto
 or
