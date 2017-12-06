@@ -30,5 +30,22 @@ gives
 
     B := "35.65"
 
+### Substring 
+
+It is possible to extract a substring from particular one.
+
+> <pre> <i>string</i>.Substring(<i>number</i>)
+
+> <pre> <i>string</i>.Substring(<i>number, number</i>)
+
+#### example
+    name := "IPE 360"
+    type := name.Substring(0,3)
+    height := name.Substring(4)
+
+gives
+    
+    type := "IPE"
+    height := "360"
 
 
