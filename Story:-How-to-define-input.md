@@ -76,5 +76,36 @@ Class is basically a chapter that brings title to following list of inputs. Its 
         ],
     }
 _Identifier_ tells the path to the input variable (note "in" prefix of variable inSheetingTypeOfInput). Here the variable is defined in ../Building/MainSheeting.fcs
+
 _ListOptions_ is an array of arrays (= options of the combo box). Each list option can have 3 items: name which is displayed to the user, number which is used to overwrite Identifier and (optional) language key (not displayed here).
+
+### 4.3 Input Item Double
+
+    SpanInput := res.fit.InputItemDouble{
+        NameSpace             := NameSpace + "SpanInput.",
+        HumanName             := "Required purlin distance",
+        NumericFormat         := "0",
+        DefaultUnitString     := "m",
+        VisibilityConditionStr := "building.sheeting.inSheetingTypeOfInput==0",	
+        Identifier            := ust.identifierFn_mOrFt("building.sheeting.inMyMaxSpan"),
+    }
+
+_DefaultUnitString_ is being displayed right next to the input cell.
+
+_VisibilityConditionStr_ is a condition string that determines when this particular input is visible. In this case user set span only if the input type is  "user purlin distance" (see above chap. 4.2)
+
+### 4.4 Input Item Array
+
+    WallSegments := res.fit.InputItemArray{
+        NameSpace         := NameSpace + "WallSegments.",
+        HumanName         := "Wall segments",
+        Identifier        := "building.sheeting.inWallSegments_CtArray",
+        EditableCount     := True,
+        ElementPrototype  := act.building.wallSegment_ClassTypeInputItem.ParameterItemClass,
+        ElementPrototypes := [ act.building.wallSegment_ClassTypeInputItem.ParameterItem ], 
+        Actions           := [] 
+    } 		
+
+_description to be added...._
+
 
