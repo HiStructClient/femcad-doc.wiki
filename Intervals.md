@@ -22,15 +22,13 @@ returns bool
     int :=  Fcs.Math.IntervalSet(-1,6)
     val := 2
     isValInInt := int.Contains( val, 0.001 )
-    <i>isValInInt = True</i>
+    >> isValInInt = True
 
 ### Example
     intA := Fcs.Math.IntervalSet(-1,6)
     intB := Fcs.Math.IntervalSet( 2,8)
     isIntBInIntA := intA.Contains( intB, 0.001 )
-    <i>isIntBInIntA = False</i>
-
-
+    >> isIntBInIntA = False
 
 
 
