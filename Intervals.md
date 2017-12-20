@@ -16,6 +16,20 @@
 or
 > <pre> Fcs.Math.IntervalSet(<i>number, number</i>).Contains( <i>value</i>:interval,<i>precision</i>:double )
 
+returns bool
+
+### Example
+int :=  Fcs.Math.IntervalSet(-1,6)
+val := 2
+isValInInt := int.Contains( val, 0.001 )
+<i>isValInInt = True</i>
+
+### Example
+intA := Fcs.Math.IntervalSet(-1,6)
+intB := Fcs.Math.IntervalSet( 2,8)
+isIntBInIntA := intA.Contains( intB, 0.001 )
+<i>isIntBInIntA = False</i>
+
 
 
 
