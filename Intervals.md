@@ -11,6 +11,15 @@
     int.Intervals[0].Min = -1
     int.Intervals[0].Max = 6
 
+## Interval contains
+> <pre> Fcs.Math.IntervalSet(<i>number, number</i>).Contains( <i>value</i>:double,<i>precision</i>:double )
+or
+> <pre> Fcs.Math.IntervalSet(<i>number, number</i>).Contains( <i>value</i>:interval,<i>precision</i>:double )
+
+
+
+
+
 ## Interval subtraction
 
 > <pre>Fcs.Math.Subtraction(<i>firstInterval, secondInterval</i>)
