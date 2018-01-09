@@ -1,6 +1,6 @@
 A document is one method of output. Document is used to generate technical reports etc.
 
-`TrussTrussJointDoc := Fcs.Reporting.Document{
+TrussTrussJointDoc := Fcs.Reporting.Document{
    TitleBlock := Fcs.Reporting.Paragraph ( rw => "Truss-truss connection design."),
    DefaultSetup := Fcs.Reporting.Setup{
      # GenerateTableOfContent  := True,
@@ -14,4 +14,4 @@ A document is one method of output. Document is used to generate technical repor
       child1,
       child2
    ]
-}`
+}
