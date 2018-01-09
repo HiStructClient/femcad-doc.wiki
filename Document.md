@@ -1,5 +1,7 @@
 A document is one method of output. Document is used to generate technical reports etc.
 
+Main frame of a document:
+
     SimpleDocument := Fcs.Reporting.Document{
        TitleBlock := Fcs.Reporting.Paragraph ( rw => "This is TitleBlock."),
        DefaultSetup := Fcs.Reporting.Setup{
@@ -14,4 +16,4 @@ A document is one method of output. Document is used to generate technical repor
           child2
        ]
     }
-![](C:\Users\Malekith\Desktop\Výstřižek)
+![](C:\Users\Malekith\Desktop\Výstřižek.jpg)
