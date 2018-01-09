@@ -106,6 +106,32 @@ _VisibilityConditionStr_ is a condition string that determines when this particu
         Actions           := [] 
     } 		
 
+### 4.5 Input Item Action
+
+Input item action is used to generate particular output. It can be either report, DXF file or ESA file.
+
+For exporting a document I suggest to use the following base function which is "filled by" 4 variables:
+
+    ReportExportClassFn := vn, des, hn, img => res.fit.InputItemAction{
+        NameSpace            := NameSpace + vn + ".",
+        Description          := des,
+        HmtlContent          := hn,
+        CssStyleClass        := "fcs-parameterItem-inMenuButton",
+        IsReadOnly 		   	:= True,
+        EditabilityCondition := False,
+        ActionName           := "Outputs." + vn,
+        NavigationUrl        := "Projects/Report?id=##componentId##&reportName=img }
+
+Note: reportName in navigation URL tells the path to the particular report. In case there are more reportin in the same sub class it can contain something like <i>reportName = building.outputs." + img</i>
+
+For exporting a DXF file I suggest to use identical base function, where the difference is in NavigationUrl parameter only:
+
+    NavigationUrl        := "Projects/ReportDxf?id=##componentId##&reportExpression=building.outputs."+img }
+
+And for exporting SCIA Engineer file there is a third variant of NavigationUrl (the rest remains):
+
+    NavigationUrl        := "Projects/DownloadSciaFile?id=##componentId##" }
+
 _description to be added...._
 
 
