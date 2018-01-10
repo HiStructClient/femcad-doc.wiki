@@ -30,5 +30,5 @@ A simple example of a document with 2 children:
        Header := Fcs.Reporting.Table.Row("Column 1 Heading", "Column 2 Heading", "Column 3 Heading"),
        Body := [Fcs.Reporting.Table.Row([ Fcs.Reporting.Paragraph(rw => "Data 1"), Fcs.Reporting.Text( "sloupec2"), Fcs.Reporting.Text( "sloupec3")] )]
     }
-
+![](https://github.com/HiStructClient/femcad-doc/blob/master/_pic/FemCad_Tomas_Fcs_Document_1.png)
 
