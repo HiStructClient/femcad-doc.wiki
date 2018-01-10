@@ -1,6 +1,6 @@
 A document is one method of output. Document is used to generate technical reports etc. Document is composed of multiple children. 
 
-A simple example of a document:
+A simple example of a document with 2 children:
 
     SimpleDocument := Fcs.Reporting.Document{
        TitleBlock := Fcs.Reporting.Paragraph ( rw => "This is TitleBlock."),
@@ -31,4 +31,4 @@ A simple example of a document:
        Body := [Fcs.Reporting.Table.Row([ Fcs.Reporting.Paragraph(rw => "Data 1"), Fcs.Reporting.Text( "sloupec2"), Fcs.Reporting.Text( "sloupec3")] )]
     }
 
-browse_report SimpleDocument
+
