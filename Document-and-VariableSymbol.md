@@ -1,4 +1,4 @@
-A # document is a method of output. Document is used to generate technical reports etc. Document is composed of multiple children. 
+A **document **is a method of output. Document is used to generate technical reports etc. Document is composed of multiple children. 
 
 A simple example of a document with 2 children:
 
