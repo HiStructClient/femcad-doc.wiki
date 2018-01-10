@@ -31,6 +31,8 @@ A simple example of a document with 2 children:
        Body := [Fcs.Reporting.Table.Row([ Fcs.Reporting.Paragraph(rw => "Data 1"), Fcs.Reporting.Text( "sloupec2"), Fcs.Reporting.Text( "sloupec3")] )]
     }
 
+Be aware that Body element in table must be an array of rows.
+
 ![](https://github.com/HiStructClient/femcad-doc/blob/master/_pic/FemCad_Tomas_Fcs_Document_1.PNG)
 
 For inserting an image to document use InTextPictureClass.fcs:
