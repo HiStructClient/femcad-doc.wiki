@@ -21,6 +21,13 @@ gives
 
     B := [0, 0, 0, 0, 5, 6, 7]
 
+For NOT TRUE condition, use != sign:
+
+    Result := (20 != 25) ? (True) : (False)
+    
+gives
+
+    Result := False
 
 ### There can be more conditions chained one after another
 
