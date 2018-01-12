@@ -21,7 +21,7 @@ gives
 
     B := [0, 0, 0, 0, 5, 6, 7]
 
-For NOT TRUE condition, use != sign:
+For INEQUALITY condition, use != sign:
 
     Result := (20 != 25) ? (True) : (False)
     
