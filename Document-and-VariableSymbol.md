@@ -95,13 +95,14 @@ VariableSymbol can be outputted with FCS RenderWriter:
 List of RenderWriter outputs by KeyLetters:
 SADEVu  ==> Outputs symbol, definition, evaluation and result with units
 
-    D    ==> Outputs formula definiton without symbol
-    Eu   ==> Outputs evaluation with units without symbol
-    E    ==> Outputs evaluation without symbol
-    SD   ==> Outputs definition
-    S    ==> Outputs symbol
-    SEVu ==> Outputs values and evaluation
-    SVu  ==> Outputs evaluation result
-    Vu   ==> Outputs evaluation with units
-    R    ==> Outputs reference
-    X    ==> Outputs explanation
+    D     ==> Outputs formula definiton without symbol
+    Eu    ==> Outputs evaluation with units without symbol
+    E     ==> Outputs evaluation without symbol
+    SD    ==> Outputs definition
+    S     ==> Outputs symbol
+    SEVu  ==> Outputs values and evaluation
+    SADEVu => Outputs values and evaluation
+    SVu   ==> Outputs evaluation result
+    Vu    ==> Outputs evaluation with units
+    R     ==> Outputs reference
+    X     ==> Outputs explanation
