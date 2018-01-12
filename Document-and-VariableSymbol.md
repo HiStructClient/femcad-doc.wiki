@@ -100,8 +100,8 @@ SADEVu  ==> Outputs symbol, definition, evaluation and result with units
     E     ==> Outputs evaluation without symbol
     SD    ==> Outputs definition
     S     ==> Outputs symbol
-    SEVu  ==> Outputs values and evaluation
-    SADEVu => Outputs values and evaluation
+    SEVu  ==> Outputs values and evaluation with units
+    SADEVu => Outputs definition, values and evaluation with units
     SVu   ==> Outputs evaluation result
     Vu    ==> Outputs evaluation with units
     R     ==> Outputs reference
