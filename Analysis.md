@@ -9,13 +9,13 @@ In order to perform FEM analysis, several classes has to be defined. The main cl
           AutoConnect := True },
        ResultCase := Fcs.Analysis.ResultCase(Fcs.Action.LoadCase{ Name := "default" } ) }
 
-Meshing properties can be defined in this class. Pay attention to AutoConnect definition (True or False ... ). One of the parameters to AnalysisClass is Model of the structure.
+Meshing properties can be defined in this class. Pay attention to AutoConnect definition (True or False ... ). Critical parameter to AnalysisClass is Model of the structure.
 
 Model contains:
 
-Geometry class: a gblock of SimpleBeamClasses or similar,
-Supports class: a gblock with set of res.comp.SupportVertexes or similar,
-Loads class:    a gblock with set of res.fit.LoadVertexes or similar.
+    Geometry class: a gblock of SimpleBeamClasses or similar,
+    Supports class: a gblock with set of res.comp.SupportVertexes or similar,
+    Loads class:    a gblock with set of res.fit.LoadVertexes or similar.
 
 
 .. to be continued.
