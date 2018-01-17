@@ -83,6 +83,12 @@ or
 or area with opening
 > <pre> area {a3} boundary curve +1 +2 opening curve -3 -4 mapping Auto
 
+<b>Note:</b>
+    Surface of the area can be calculated using any of the following two functions:
+
+    surface := a1.GetArea()
+    surface := a.MeasureArea()
+
 ## Volume
 
 > <pre>volume 1 prism {a1} {a2}
