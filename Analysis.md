@@ -1,7 +1,7 @@
 In order to perform FEM analysis, several classes has to be defined. The main class which triggers the FemCAD calculation is AnalysisCase:
 
     AnalysisCase := res.comp.AnalysisCase{ 
-       AnalysisClass := BeamModel,                                                     # Model gclass needs to be defined.
+       AnalysisClass := BeamModel,              # Model gclass needs to be defined.
        MeshConnect   := ac.MeshConnect{ 
           ConnectRules := Fcs.Mesh.ConnectRules{
             Rules := [ Fcs.Mesh.ConnectRules.ConnectClub{ Entities := Fcs.Assembly.All } ] 
