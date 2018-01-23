@@ -18,4 +18,13 @@ Model contains:
     Loads class:    a gblock with set of res.fit.LoadVertexes or similar.
 
 
+Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Parameters of BucklingRestraint are:  Type according to fixed directions: 
+           0.. none, 
+           1.. yy, 
+           2.. zz,
+           3..both yy and zz.
+      DeltaX: distance from start of a SimpleBeamClass.
+      Sign size.
+      isVisible.
+
 .. to be continued.
