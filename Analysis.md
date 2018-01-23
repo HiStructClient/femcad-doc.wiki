@@ -19,6 +19,7 @@ Model contains:
 
 
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Parameters of BucklingRestraint are:  
+
     Type according to fixed directions: 
            0.. none, 
            1.. yy, 
