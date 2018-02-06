@@ -13,5 +13,5 @@ Here you can find various themes such as:
 * [[Array functions|Array-functions]]
 * [[Units|Units]]
 * [[Strings|Strings]]
-* [Intervals|Intervals]]
+* [[Intervals|Intervals]]
 * [[Distribution of gblocks|gblock-distribution]]
