@@ -9,4 +9,9 @@ Or read some user [[stories|Stories-:-How-to-....]] which decribe particular pro
 Here you can find various themes such as:
 * [[Native entities|Native-Entities]]
 * [[Mathematical operations|Math-operations]]
+* [[Analysis|Analysis]]
 * [[Array functions|Array-functions]]
+* [[Units|Units]]
+* [[Strings|Strings]]
+* [Intervals|Intervals]]
+* [[Distribution of gblocks|gblock-distribution]]
