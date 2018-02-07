@@ -5,6 +5,7 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
 - BeamPathFn: string path to the SimpleBeamClass in AnalysisBlock (could be taken from FemCad Assembly Tree), example of the function: 
     
     beamPathFn := r => "AnalysisBlock.Beams.["+ r.ToString() +"].")
+
 (Note: if the BeamSelector doesnt work properly, try to pass unused parameter for the function: 
 
     beamPathFn := notUsed => "AnalysisBlock.Beams.dParts["+ r.ToString() +"]."
