@@ -8,23 +8,26 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
       IgnoredLayers := [],
       AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
 
+List of extreme internal forces can be get by calling:
 
     myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
 
-BeamsEnChecks := BeamsEnCheckClass.Select( beam => [
-   beam.AllAxialForceChecks,
-   beam.AllBendingMomentChecks,
-   beam.AllShearForceChecks,
-   #beam.AllBucklingYyChecks,
-   #beam.AllBucklingZzChecks,
-   beam.AllAxialAndBendingBucklingYyChecks,
-   beam.AllAxialAndBendingBucklingZzChecks,
-   beam.AllDisplacementChecks,
-   ]
-)
+List of EN checks can be get by calling:
 
-AllBeamsEnCheckTables := res.f.EnumerableRange(NumberOfBeams).Select( beam=>
-      BeamsEnCheckClass[beam].checkTablesFn(("Check of beam " + BeamsProperties[beam].name + ", length = " + BeamsProperties[beam].length + " m"), 
+    myBeamsEnChecks := myEnCheckClass.Select( beam => [
+       beam.AllAxialForceChecks,
+       beam.AllBendingMomentChecks,
+       beam.AllShearForceChecks,
+       beam.AllBucklingYyChecks,
+       beam.AllBucklingZzChecks,
+       beam.AllAxialAndBendingBucklingYyChecks,
+       beam.AllAxialAndBendingBucklingZzChecks,
+       beam.AllDisplacementChecks,
+       ]
+    )
+
+    AllBeamsEnCheckTables := res.f.EnumerableRange(NumberOfBeams).Select( beam=>
+          BeamsEnCheckClass[beam].checkTablesFn(("Check of beam " + BeamsProperties[beam].name + ", length = " + BeamsProperties[beam].length + " m"), 
                                              BeamsEnChecks[beam],
                                              True ) ).Aggregate( [],a,b => a+b )
 
