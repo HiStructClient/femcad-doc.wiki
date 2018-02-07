@@ -18,7 +18,24 @@ Model contains:
     Loads:    a gblock with set of res.fit.LoadVertexes or similar.
 
 
-Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Parameters of BucklingRestraint are:  
+Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
+
+    mySimpleBeam := res.comp.SimpleBeamClass{
+    Parts:= [
+        res.comp.SimpleBeamPartClass{
+            Section := res.css.HE200A,
+            Length := 20,
+            ...
+            } ],
+    Lcs := GCS.Tx(LeftExterKneeTop.X).Ty(LeftExterKneeTop.Z).Rz(-ExterLeftK.Angle),
+    ...
+    LengthLtb := 10,
+    BucklingSetup.isDrawingOn := True,    # Bucklin restraints are displayed in FC
+    BucklingSetup.Restraints  := [res.fit.BbRestraint{Type := 3, DeltaX := 0 },
+                                  res.fit.BbRestraint{Type := 1, DeltaX :=  15 }],
+    }
+
+Parameters of BucklingRestraint are:  
 
     Type according to fixed directions: 
            0.. none, 
