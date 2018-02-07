@@ -1,4 +1,4 @@
-# GETTING THE RESULTS
+### GETTING THE RESULTS
 After AnalysisCase is defined, results (internal forces, deformations, EN checks etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck. This class is critical for the postprocesing. Class parameters are:
  - AnalysisCase ( see wiki page Analysis ),
  - SingleBeam: one SimpleBeamClass we want the results from,
@@ -45,7 +45,7 @@ For picking up the desired simpleBeams in structure, multiple selectors can be u
     Fcs.Assembly.ShellsInLayer("layerName")
     Fcs.Assembly.MembersInLayer("layerName")
 
-Selectors can be combined by Fcs.Assembly.Union(firstSelector, secondSelector)
+Selectors can be combined by Fcs.Assembly.Union(firstSelector, secondSelector).
 
 List of extreme internal forces can be get by calling:
 
@@ -74,7 +74,7 @@ Document with all the conducted checks is assembled in the EnSimpleBeamClass:
     AllBeamsEnCheckTables := myEnCheckClass.checkTablesFn(("Title"), myBeamEnChecks,True ) )
 
 
-# BUCKLING RESTRAINTS
+### BUCKLING RESTRAINTS
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
 
     mySimpleBeam := res.comp.SimpleBeamClass{
