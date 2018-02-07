@@ -22,6 +22,7 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
        IgnoredLayers := [],
        AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
 
+
 List of extreme internal forces can be get by calling:
 
     myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
