@@ -14,10 +14,6 @@ In order to perform FEM analysis, several classes has to be defined. The main cl
        LoadCombinations := AllEnvelopes,      # LoadCombinations need to be defined, see below.
        ResultClasses    := rsClass.All   }    # ResultClasses need to be defined, see below.
 
-
-
-
-
 Critical parameter to AnalysisClass is Model of the structure.
 
 Model contains:
@@ -44,7 +40,7 @@ Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) def
                                   res.fit.BbRestraint{Type := 1, DeltaX :=  15 }],
     }
 
-Parameters of BucklingRestraint are:  
+Parameters of BucklingRestraints are:  
 
     Type according to fixed directions: 
            0.. none, 
