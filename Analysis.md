@@ -16,9 +16,7 @@ In order to perform FEM analysis, several classes has to be defined. The main cl
        LoadCombinations := AllEnvelopes,      # LoadCombinations need to be defined, see below.
        ResultClasses    := rsClass.All   }    # ResultClasses need to be defined, see below.
 
-Critical parameter to AnalysisClass is Model of the structure.
-
-Model contains:
+Critical parameter to AnalysisClass is Model of the structure. Model contains:
 
     Geometry: a gblock of SimpleBeamClasses or similar,
     Supports: a gblock with set of res.comp.SupportVertexes or similar,
