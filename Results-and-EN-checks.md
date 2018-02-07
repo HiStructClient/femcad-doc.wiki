@@ -1,3 +1,5 @@
+
+Getting the results
 After AnalysisCase is defined, results (internal forces, deformations, EN checks etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck. This class is critical for the postprocesing. Class parameters are:
  - AnalysisCase ( see wiki page Analysis ),
  - SingleBeam: one SimpleBeamClass we want the results from,
@@ -21,6 +23,21 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
           BeamPathFn    := beamPathFn(columnIdx),
           IgnoredLayers := [],
           AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
+
+
+For picking up the desired simpleBeams, multiple selectors can be used:
+
+    Fcs.Assembly.All
+
+    AllMembers
+    AllBeams
+    AllShells
+    AllVertexSupports
+
+    ByName()
+    BeamByName("string")
+    BeamByPath( )
+    BeamNameAndRelativeInterval(  ) 
 
 
 List of extreme internal forces can be get by calling:
@@ -49,6 +66,8 @@ Document with all the conducted checks is assembled in the EnSimpleBeamClass:
 
     AllBeamsEnCheckTables := myEnCheckClass.checkTablesFn(("Title"), myBeamEnChecks,True ) )
 
+
+Buckling Restraints
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
 
     mySimpleBeam := res.comp.SimpleBeamClass{
@@ -78,17 +97,5 @@ Parameters of BucklingRestraints are:
     isVisible.
 
 
-
-    Fcs.Assembly.All
-
-    AllMembers
-    AllBeams
-    AllShells
-    AllVertexSupports
-
-    ByName()
-    BeamByName("string")
-    BeamByPath( )
-    BeamNameAndRelativeInterval(  ) 
 
 
