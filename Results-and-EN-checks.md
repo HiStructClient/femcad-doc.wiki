@@ -1,3 +1,32 @@
+After AnalysisCase is defined, results (internal forces, deformations, EN checks etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck.
+
+    myEnCheckClass := res.En.Steel.SimpleBeamCheck{ 
+      AnalysisCase,
+      SingleBeam    := beamParts[beam],
+      BeamsCount    := 1,
+      BeamPathFn    := beamPathFn(beam),
+      IgnoredLayers := [],
+      AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
+
+
+    myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
+
+BeamsEnChecks := BeamsEnCheckClass.Select( beam => [
+   beam.AllAxialForceChecks,
+   beam.AllBendingMomentChecks,
+   beam.AllShearForceChecks,
+   #beam.AllBucklingYyChecks,
+   #beam.AllBucklingZzChecks,
+   beam.AllAxialAndBendingBucklingYyChecks,
+   beam.AllAxialAndBendingBucklingZzChecks,
+   beam.AllDisplacementChecks,
+   ]
+)
+
+AllBeamsEnCheckTables := res.f.EnumerableRange(NumberOfBeams).Select( beam=>
+      BeamsEnCheckClass[beam].checkTablesFn(("Check of beam " + BeamsProperties[beam].name + ", length = " + BeamsProperties[beam].length + " m"), 
+                                             BeamsEnChecks[beam],
+                                             True ) ).Aggregate( [],a,b => a+b )
 
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
 
@@ -29,16 +58,16 @@ Parameters of BucklingRestraints are:
 
 
 
-Fcs.Assembly.All
+    Fcs.Assembly.All
 
-AllMembers
-AllBeams
-AllShells
-AllVertexSupports
+    AllMembers
+    AllBeams
+    AllShells
+    AllVertexSupports
 
-ByName()
-BeamByName("string")
-BeamByPath( )
-BeamNameAndRelativeInterval(  ) 
+    ByName()
+    BeamByName("string")
+    BeamByPath( )
+    BeamNameAndRelativeInterval(  ) 
 
 
