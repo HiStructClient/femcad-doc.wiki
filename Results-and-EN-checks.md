@@ -29,23 +29,24 @@ For picking up the desired simpleBeams in structure, multiple selectors can be u
 
     Fcs.Assembly.All
 
-    AllMembers
-    AllBeams
-    AllShells
-    AllVertexSupports
+    Fcs.Assembly.AllMembers
+    Fcs.Assembly.AllBeams
+    Fcs.Assembly.AllShells
+    Fcs.Assembly.AllVertexSupports
 
-    ByName("name")
-    BeamByName("string")
-    BeamByPath( "pathString")
-    BeamNameAndRelativeInterval("beamName",relStart,relEnd ) 
-    BeamNameAndAbsoluteInterval("beamName",absStart,absEnd ) 
-    BeamsWithCrossSectionName("cssName")
-    BeamsByLayer("layerName")
-    ShellsByLayer("layerName")
-    BeamsInLayer("layerName")
-    ShellsInLayer("layerName")
-    MembersInLayer("layerName")
+    Fcs.Assembly.ByName("name")
+    Fcs.Assembly.BeamByName("string")
+    Fcs.Assembly.BeamByPath( "pathString")
+    Fcs.Assembly.BeamNameAndRelativeInterval("beamName",relStart,relEnd ) 
+    Fcs.Assembly.BeamNameAndAbsoluteInterval("beamName",absStart,absEnd ) 
+    Fcs.Assembly.BeamsWithCrossSectionName("cssName")
+    Fcs.Assembly.BeamsByLayer("layerName")
+    Fcs.Assembly.ShellsByLayer("layerName")
+    Fcs.Assembly.BeamsInLayer("layerName")
+    Fcs.Assembly.ShellsInLayer("layerName")
+    Fcs.Assembly.MembersInLayer("layerName")
 
+Selectors can be combined by Fcs.Assembly.Union(firstSelector, secondSelector)
 
 List of extreme internal forces can be get by calling:
 
