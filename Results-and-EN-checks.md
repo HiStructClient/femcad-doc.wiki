@@ -22,10 +22,10 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
           BeamsCount    := 1,
           BeamPathFn    := beamPathFn(columnIdx),
           IgnoredLayers := [],
-          AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
+          AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(columnIdx) ) }
 
 
-For picking up the desired simpleBeams, multiple selectors can be used:
+For picking up the desired simpleBeams in structure, multiple selectors can be used:
 
     Fcs.Assembly.All
 
@@ -34,10 +34,17 @@ For picking up the desired simpleBeams, multiple selectors can be used:
     AllShells
     AllVertexSupports
 
-    ByName()
+    ByName("name")
     BeamByName("string")
-    BeamByPath( )
-    BeamNameAndRelativeInterval(  ) 
+    BeamByPath( "pathString")
+    BeamNameAndRelativeInterval("beamName",relStart,relEnd ) 
+    BeamNameAndAbsoluteInterval("beamName",absStart,absEnd ) 
+    BeamsWithCrossSectionName("cssName")
+    BeamsByLayer("layerName")
+    ShellsByLayer("layerName")
+    BeamsInLayer("layerName")
+    ShellsInLayer("layerName")
+    MembersInLayer("layerName")
 
 
 List of extreme internal forces can be get by calling:
