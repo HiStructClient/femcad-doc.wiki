@@ -16,6 +16,8 @@ In order to perform FEM analysis, several classes has to be defined. The main cl
 
 
 
+
+
 Critical parameter to AnalysisClass is Model of the structure.
 
 Model contains:
