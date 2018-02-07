@@ -1,4 +1,4 @@
-In order to perform FEM analysis, several classes has to be defined. The main class which triggers the FemCAD calculation is AnalysisCase:
+In order to perform FEM analysis, several classes has to be defined. The main class which triggers the FemCAD calculation is AnalysisCase. Meshing properties can be defined in this class. Pay attention to AutoConnect definition (True or False ... ). Example:
 
     AnalysisCase := res.comp.AnalysisCase{ 
        AnalysisClass := BeamModel,              # Model gclass needs to be defined.
@@ -7,9 +7,16 @@ In order to perform FEM analysis, several classes has to be defined. The main cl
             Rules := [ Fcs.Mesh.ConnectRules.ConnectClub{ Entities := Fcs.Assembly.All } ] 
             },
           AutoConnect := True },                                                                
-       ResultCase := Fcs.Analysis.ResultCase(Fcs.Action.LoadCase{ Name := "default" } ) }    # Name of a load case.
+       ResultCase := Fcs.Analysis.ResultCase(Fcs.Action.LoadCase{ Name := "default" } )     # Name of a load case.
+       ResultCaseSLS := Fcs.Analysis.ResultCase(Fcs.Action.ResultClass{ Name = "All SLS quasi permanent" }), # Another LC
+       LoadGroups       := LoadGroups.All,    # LoadGroups need to be defined, see below.
+       LoadCases        := LoadCases.All,     # LoadCases  need to be defined, see below.
+       LoadCombinations := AllEnvelopes,      # LoadCombinations need to be defined, see below.
+       ResultClasses    := rsClass.All   }    # ResultClasses need to be defined, see below.
 
-Meshing properties can be defined in this class. Pay attention to AutoConnect definition (True or False ... ). Critical parameter to AnalysisClass is Model of the structure.
+
+
+Critical parameter to AnalysisClass is Model of the structure.
 
 Model contains:
 
