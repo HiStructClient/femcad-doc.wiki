@@ -3,7 +3,8 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
 - SingleBeam: one SimpleBeamClass we want the results from,
 - BeamsCount: 1 if there is only one unique beam in the model, more if there is a set of similar beams (such as rafter, purlin..),
 - BeamPathFn: string path to the SimpleBeamClass in AnalysisBlock (could be taken from FemCad Assembly Tree), example of the function: 
-    
+
+
      beamPathFn := r => "AnalysisBlock.Beams.["+ r.ToString() +"].")
 
 (Note: if the BeamSelector doesnt work properly, try to pass unused parameter for the function: 
