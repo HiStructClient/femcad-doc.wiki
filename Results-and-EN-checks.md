@@ -13,13 +13,14 @@ After AnalysisCase is defined, results (internal forces, deformations, EN checks
 - IgnoredLayers: beams in this layer will not be taken into account,
 - AllBeamsSelector: Selector to pick the right beam from structure set (detailed below).
 
-    myEnCheckClass := res.En.Steel.SimpleBeamCheck{ 
-      AnalysisCase,
-      SingleBeam    := myColumns[0],
-      BeamsCount    := 1,
-      BeamPathFn    := beamPathFn(columnIdx),
-      IgnoredLayers := [],
-      AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
+
+     myEnCheckClass := res.En.Steel.SimpleBeamCheck{ 
+       AnalysisCase,
+       SingleBeam    := myColumns[0],
+       BeamsCount    := 1,
+       BeamPathFn    := beamPathFn(columnIdx),
+       IgnoredLayers := [],
+       AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
 
 List of extreme internal forces can be get by calling:
 
