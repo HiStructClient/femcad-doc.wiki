@@ -12,9 +12,12 @@ List of extreme internal forces can be get by calling:
 
     myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
 
+Document with all internal force is assembled in the EnSimpleBeamClass:
+    AllInForcesDoc := myEnCheckClass.ResultTable
+
 List of EN checks can be get by calling:
 
-    myBeamsEnChecks := myEnCheckClass.Select( beam => [
+    myBeamEnChecks := myEnCheckClass.Select( beam => [
        beam.AllAxialForceChecks,
        beam.AllBendingMomentChecks,
        beam.AllShearForceChecks,
@@ -26,10 +29,8 @@ List of EN checks can be get by calling:
        ]
     )
 
-    AllBeamsEnCheckTables := res.f.EnumerableRange(NumberOfBeams).Select( beam=>
-          BeamsEnCheckClass[beam].checkTablesFn(("Check of beam " + BeamsProperties[beam].name + ", length = " + BeamsProperties[beam].length + " m"), 
-                                             BeamsEnChecks[beam],
-                                             True ) ).Aggregate( [],a,b => a+b )
+Document with all the conducted checks is assembled in the EnSimpleBeamClass:
+    AllBeamsEnCheckTables := myEnCheckClass.checkTablesFn(("Title"), myBeamEnChecks,True ) )
 
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
 
