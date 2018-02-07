@@ -1,10 +1,17 @@
-After AnalysisCase is defined, results (internal forces, deformations, EN checks etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck.
+After AnalysisCase is defined, results (internal forces, deformations, EN checks etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck. This class is critical for the postprocesing. Class parameters are:
+- AnalysisCase ( see wiki page Analysis ),
+- SingleBeam: one SimpleBeamClass we want the results from,
+- BeamsCount: 1 if there is only one unique beam in the model, more if there is a set of similar beams (such as rafter, purlin..),
+- BeamPathFn: string path to the SimpleBeamClass in AnalysisBlock (could be taken from FemCad Assembly Tree), example of the function: 
+    beamPathFn := notUsed => "AnalysisBlock.Structure.dParts["+ r.ToString() +"]."),
+- IgnoredLayers: beams in this layer will not be taken into account,
+- AllBeamsSelector: Selector to pick the right beam from structure set (detailed below).
 
     myEnCheckClass := res.En.Steel.SimpleBeamCheck{ 
       AnalysisCase,
-      SingleBeam    := beamParts[beam],
+      SingleBeam    := myColumns[0],
       BeamsCount    := 1,
-      BeamPathFn    := beamPathFn(beam),
+      BeamPathFn    := beamPathFn(columnIdx),
       IgnoredLayers := [],
       AllBeamsSelector := Fcs.Assembly.BeamByPath( beamPathStringFn(beam) ) }
 
@@ -13,6 +20,7 @@ List of extreme internal forces can be get by calling:
     myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
 
 Document with all internal force is assembled in the EnSimpleBeamClass:
+
     AllInForcesDoc := myEnCheckClass.ResultTable
 
 List of EN checks can be get by calling:
@@ -30,6 +38,7 @@ List of EN checks can be get by calling:
     )
 
 Document with all the conducted checks is assembled in the EnSimpleBeamClass:
+
     AllBeamsEnCheckTables := myEnCheckClass.checkTablesFn(("Title"), myBeamEnChecks,True ) )
 
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
