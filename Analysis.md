@@ -13,9 +13,9 @@ Meshing properties can be defined in this class. Pay attention to AutoConnect de
 
 Model contains:
 
-    Geometry class: a gblock of SimpleBeamClasses or similar,
-    Supports class: a gblock with set of res.comp.SupportVertexes or similar,
-    Loads class:    a gblock with set of res.fit.LoadVertexes or similar.
+    Geometry: a gblock of SimpleBeamClasses or similar,
+    Supports: a gblock with set of res.comp.SupportVertexes or similar,
+    Loads:    a gblock with set of res.fit.LoadVertexes or similar.
 
 
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Parameters of BucklingRestraint are:  
