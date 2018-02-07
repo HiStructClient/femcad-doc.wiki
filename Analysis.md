@@ -1,4 +1,4 @@
-In order to perform FEM analysis, several classes has to be defined. The main class which triggers the FemCAD calculation is AnalysisCase. Meshing properties can be defined in this class. Pay attention to AutoConnect definition (True or False ... ). Example:
+In order to perform FEM analysis, several classes has to be defined. The main class which triggers the FemCAD calculation is AnalysisCase. Meshing properties can be defined in this class. Pay attention to AutoConnect definition (True or False). Example:
 
     AnalysisCase := res.comp.AnalysisCase{ 
        AnalysisClass := BeamModel,              # Model gclass needs to be defined.
@@ -22,6 +22,20 @@ Model contains:
     Supports: a gblock with set of res.comp.SupportVertexes or similar,
     Loads:    a gblock with set of res.fit.LoadVertexes or similar.
 
+In order to conduct an analysis with load combinations, LoadCases, LoadGroups, ResultClasses and the following must be defined:
+
+    DesignSituationCanopy := res.fit.DesignSituation{ 
+    Name          := "DesignSituationCanopy",
+    HumanName     := "Design Situation Canopy",
+    Description   := "Loading of the canopy acc. to load to EN1991.",
+    EnvelopeSetGenerators  := [
+       EnSet{
+          NameRoot    := "C-",
+          Content     :=  LoadGroups.All , 
+          Equations   := ["Eq.6.10", "Eq.6.16b"],
+          LimitStates := [ "ULS-Fundamental-STR/GEO(B)", "SLS-Quasi-permanent" ] } ] } 
+
+    AllEnvelopes := DesignSituationCanopy.Content.Envelopes
 
 Every SimpleBeamClass should have a buckling restraint (res.fit.BbRestraint) defined. Example of a buckling restraints definitons:
 
