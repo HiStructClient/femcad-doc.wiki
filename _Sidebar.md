@@ -1,5 +1,4 @@
 [FemCad Wiki](https://github.com/HiStructClient/femcad-doc/wiki)
-
 * [Basics](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Units](https://github.com/HiStructClient/femcad-doc/wiki/Units)
   * [Ternary operator](https://github.com/HiStructClient/femcad-doc/wiki/Ternary-operator)
@@ -10,11 +9,9 @@
   * [Math operations](https://github.com/HiStructClient/femcad-doc/wiki/Math-operations)
   * [Lambda function](https://github.com/HiStructClient/femcad-doc/wiki/Lambda-function)
   * [Intervals](https://github.com/HiStructClient/femcad-doc/wiki/Intervals)
-
 * [Input](https://github.com/HiStructClient/femcad-doc/wiki)
   * [How to define input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)
   * [Triggers](https://github.com/HiStructClient/femcad-doc/wiki/Triggers)
-
 * [Geometry](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Beams (and cross-section, so far)](https://github.com/HiStructClient/femcad-doc/wiki/Beams-(-and-cross-section,-so-far))
   * [Distribution](https://github.com/HiStructClient/femcad-doc/wiki/Distribution)
@@ -24,14 +21,11 @@
   * [Linear Traction](https://github.com/HiStructClient/femcad-doc/wiki/Linear-traction)
   * [Native Entities](https://github.com/HiStructClient/femcad-doc/wiki/Native-Entities)
   * [Point and Area Intersection](https://github.com/HiStructClient/femcad-doc/wiki/Point-and-Area-Intersection)
-
 * [FEM Analysis](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Analysis](https://github.com/HiStructClient/femcad-doc/wiki/Analysis)
   * [FEM Post-processing](https://github.com/HiStructClient/femcad-doc/wiki/Results-after-analysis)
-
 * [Output](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Document and VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/Document-and-VariableSymbol)
-
 * [Stories](https://github.com/HiStructClient/femcad-doc/wiki)
   * [FAQ](https://github.com/HiStructClient/femcad-doc/wiki/faq)
   * [Stupid user mistakes](https://github.com/HiStructClient/femcad-doc/wiki/Stupid-user-mistakes)
