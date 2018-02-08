@@ -23,4 +23,12 @@
   * [FEM Post-processing](https://github.com/HiStructClient/femcad-doc/wiki/Results-after-analysis)
 * [Output](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Document and VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/Document-and-VariableSymbol)
+* [Stories](https://github.com/HiStructClient/femcad-doc/wiki)
+  * [FAQ](https://github.com/HiStructClient/femcad-doc/wiki/faq)
+  * [How to discover speed issues in the code](https://github.com/HiStructClient/femcad-doc/wiki/Story-:-How-to-discover-speed-issues-in-the-code)
+  * []()
+  * []()
+  * []()
+
+
 
