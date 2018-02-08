@@ -41,19 +41,20 @@ The FEM analysis can be displayed in FemCAD by opening AnalysisCase class. Steps
 - copy the ../_Common/FcsComponent/AnalysisCase class
 - define the autoconnect parameter and folowing:
 
-    ResultCaseULS    := myClass.AnalysisCase.ResultCase
-    ResultCaseSLS    := myClass.AnalysisCase.ResultCaseSLS
-    ResultClasses    := myClass.AnalysisCase.ResultClasses   
-    LoadGroups       := myClass.AnalysisCase.LoadGroups      
-    LoadCases        := myClass.AnalysisCase.LoadCases       
-    LoadCombinations := myClass.AnalysisCase.LoadCombinations
+       ResultCaseULS    := myClass.AnalysisCase.ResultCase
+       ResultCaseSLS    := myClass.AnalysisCase.ResultCaseSLS
+       ResultClasses    := myClass.AnalysisCase.ResultClasses   
+       LoadGroups       := myClass.AnalysisCase.LoadGroups      
+       LoadCases        := myClass.AnalysisCase.LoadCases       
+       LoadCombinations := myClass.AnalysisCase.LoadCombinations
 
 - make sure the model_shell3d line is present at the beggining of script
 - open in FemCad
 - right click and select RefreshLoadCases
 - click on LinearStatic (FEM analysis is conducted, factorization check displayed)
-- play with the View tree: - Results -> LoadScale
-                           - Results -> DeformationScale
-                           - mech_beams -> ResultValue
-                           - mech_beams -> Graph (visibility, scale, colours, transparency, graphNormal etc).
-                           ...
+- play with the View tree: 
+     - Results -> LoadScale
+     - Results -> DeformationScale
+     - mech_beams -> ResultValue
+     - mech_beams -> Graph (visibility, scale, colours, transparency, graphNormal etc).
+     ...
