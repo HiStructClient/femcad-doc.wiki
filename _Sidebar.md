@@ -1,3 +1,11 @@
 [FemCad Wiki](https://github.com/HiStructClient/femcad-doc/wiki)
-* [Geometry]
-** [Beams (and cross-section, so far)](https://github.com/HiStructClient/femcad-doc/wiki/Beams-(-and-cross-section,-so-far))
+* [Geometry](https://github.com/HiStructClient/femcad-doc/wiki)
+  * [Beams (and cross-section, so far)](https://github.com/HiStructClient/femcad-doc/wiki/Beams-(-and-cross-section,-so-far))
+  * [Distribution](https://github.com/HiStructClient/femcad-doc/wiki/Distribution)
+  * [gblock distribution](https://github.com/HiStructClient/femcad-doc/wiki/gblock-distribution)
+  * [Geometry Intersection LineAndPlane](https://github.com/HiStructClient/femcad-doc/wiki/Geometry-Intersection-LineAndPlane)
+  * [Intersection line and line](https://github.com/HiStructClient/femcad-doc/wiki/Intersection-line-and-line)
+  * [Linear Traction](https://github.com/HiStructClient/femcad-doc/wiki/Linear-traction)
+  * [Native Entities](https://github.com/HiStructClient/femcad-doc/wiki/Native-Entities)
+  * [Point and Area Intersection](https://github.com/HiStructClient/femcad-doc/wiki/Point-and-Area-Intersection)
+  * []()
