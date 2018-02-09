@@ -13,13 +13,13 @@
   * [Evaluation of variables](https://github.com/HiStructClient/femcad-doc/wiki/Evaluation-of-variables)
   * [Hashes](https://github.com/HiStructClient/femcad-doc/wiki/Hashes)
   * [Triggers](https://github.com/HiStructClient/femcad-doc/wiki/Triggers)
+  * [gblock distribution](https://github.com/HiStructClient/femcad-doc/wiki/gblock-distribution)
   * [Fn.histruct.com](https://github.com/HiStructClient/femcad-doc/wiki/Fn.histruct.com)
 * [Geometry](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Native Entities](https://github.com/HiStructClient/femcad-doc/wiki/Native-Entities)
   * [Beams (and cross-section, so far)](https://github.com/HiStructClient/femcad-doc/wiki/Beams-(-and-cross-section,-so-far))
   * [Linear Traction](https://github.com/HiStructClient/femcad-doc/wiki/Linear-traction)
   * [Distribution](https://github.com/HiStructClient/femcad-doc/wiki/Distribution)
-  * [gblock distribution](https://github.com/HiStructClient/femcad-doc/wiki/gblock-distribution)
   * [Intersection line and line](https://github.com/HiStructClient/femcad-doc/wiki/Intersection-line-and-line)
   * [Geometry Intersection LineAndPlane](https://github.com/HiStructClient/femcad-doc/wiki/Geometry-Intersection-LineAndPlane)
   * [Point and Area Intersection](https://github.com/HiStructClient/femcad-doc/wiki/Point-and-Area-Intersection)
@@ -43,6 +43,8 @@
   * [How to create Bill of material](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-create-Bill-of-material)
   * [How to deal with point transfer between UCS and LCS](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-deal-with-point-transfer-between-local-and-global-coordinate-system)
   * [How to define input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)
+  * [How to make output](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-make-report)
+
 
 
 
