@@ -8,7 +8,7 @@ First you define a model from which you want to collect data a make BOM. Add suf
 
     BomModel := SiloMainClass.Fcm
 
-It can be either separate *.fcs file or some variable from the current *.fcs file.
+It can be either separate *.fcs file or some variable from the current *.fcs file. Basically a gclass (not gblock).
 
 All the gblocks (active) in it are taken into account for data grabbing. This is very useful because you can turn on and off some gblocks by updaters.
 
