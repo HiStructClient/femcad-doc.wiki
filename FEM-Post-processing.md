@@ -1,4 +1,4 @@
-After AnalysisCase is defined, results (internal forces, deformations, EN checks etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck. This class is critical for the postprocesing. Class parameters are:
+After AnalysisCase is defined, results (internal forces, deformations, EN checks, design etc.) can be obtained. Main class that handles results and checks is res.En.Steel.EnSimpleBeamCheck. This class is critical for the postprocesing. Class parameters are:
  - AnalysisCase ( see wiki page Analysis ),
  - SingleBeam: one SimpleBeamClass we want the results from,
  - BeamsCount: 1 if there is only one unique beam in the model, more if there is a set of similar beams (such as rafter,  purlin..),
