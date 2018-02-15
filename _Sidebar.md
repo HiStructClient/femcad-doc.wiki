@@ -43,7 +43,7 @@
   * [How to create Bill of material](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-create-Bill-of-material)
   * [How to deal with point transfer between UCS and LCS](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-deal-with-point-transfer-between-local-and-global-coordinate-system)
   * [How to define input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)
-  * [How to make output](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-make-report)
+  * [How to make output](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-make-nice-report)
 
 
 
