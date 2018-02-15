@@ -4,4 +4,4 @@
 4. [[How to create bill of material|Story:-How-to-create-Bill-of-material]]
 5. [[How to measure speed|Story-:-How-to-discover-speed-issues-in-the-code]]
 6. [[How to define inputs|Story:-How-to-define-input]]
-7. [[How to make report/output|Story:-How-to-make-report]]
+7. [[How to make report/output|Story:-How-to-make-nice-report]]
