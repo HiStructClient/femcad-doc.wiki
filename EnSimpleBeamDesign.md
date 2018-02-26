@@ -13,3 +13,5 @@ Output from myDesignClass could look like this:
        Name=UG 38x38x1.6,Label=UG,38x38x1.6,BomName=HW151516,RawName=HT383816,Section=...},
      IndexInAvailableSections = 1}
 
+Keep in mind that change of section could affect the structure stiffnes and thus internal forces. 
+
