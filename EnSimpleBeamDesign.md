@@ -13,5 +13,5 @@ Output from myDesignClass could look like this:
        Name=UG 38x38x1.6,Label=UG,38x38x1.6,BomName=HW151516,RawName=HT383816,Section=...},
      IndexInAvailableSections = 1}
 
-Keep in mind that change of section after analysis could affect the structure stiffnes and thus internal forces. 
+Its recommended to encapsulate the SimpleBeamDesign call to a function in order not to call it unnecessarily and thus cause speed issue. Keep in mind that change of section after analysis could affect the structure stiffnes and thus internal forces. 
 
