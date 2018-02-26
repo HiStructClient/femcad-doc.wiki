@@ -72,5 +72,7 @@ Document with all the conducted checks is assembled in the EnSimpleBeamClass:
 
     AllBeamsEnCheckTables := myEnCheckClass.checkTablesFn(("Title"), myBeamEnChecks,True ) )
 
+To check whether all the calculated checks are ok, a partCheckBoolFn can be used:
 
+    areChecksOk := myEnCheckClass.partCheckBoolFn (myBeamEnChecks, True).All(check => check == True)
 
