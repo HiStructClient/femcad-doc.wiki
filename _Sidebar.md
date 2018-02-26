@@ -32,6 +32,7 @@
   * [Buckling Restraints](https://github.com/HiStructClient/femcad-doc/wiki/Buckling-Restraints)
   * [FEM Analysis](https://github.com/HiStructClient/femcad-doc/wiki/Analysis)
   * [FEM Post-processing](https://github.com/HiStructClient/femcad-doc/wiki/FEM-Post-processing)
+  * [EnSimpleBeamDesign](https://github.com/HiStructClient/femcad-doc/wiki/EnSimpleBeamDesign)
 * [Output](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Document](https://github.com/HiStructClient/femcad-doc/wiki/Document)
   * [VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/VariableSymbol)
