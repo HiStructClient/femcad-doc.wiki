@@ -1,4 +1,4 @@
-[FemCad Wiki](https://github.com/HiStructClient/femcad-doc/wiki)
+[FemCAD Wiki](https://github.com/HiStructClient/femcad-doc/wiki)
 * [Basics](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Units](https://github.com/HiStructClient/femcad-doc/wiki/Units)
   * [Strings](https://github.com/HiStructClient/femcad-doc/wiki/Strings)
