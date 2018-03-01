@@ -35,6 +35,41 @@ Be aware that Body element in table must be an array of rows.
 
 ![](https://github.com/HiStructClient/femcad-doc/blob/master/_pic/FemCad_Tomas_Fcs_Document_1.PNG)
 
+Settings of the document can be changed in DefaultSetup parameter:
+
+    EngineeringReportDocument := Fcs.Reporting.Document{
+       DefaultSetup := Fcs.Reporting.Setup{
+          GenerateTableOfContent  := True,
+          Numbered := False,
+          Collapsible := True,
+          Units := unitSetup
+          },
+       Collapsed    := False,
+       Title    := "Engineering report: ",
+       Children := ( [
+          ... ]
+       ) } 
+where unitSetup is defined as:
+
+    unitSetup := ( Fcs.Units.Setup( Fcs.Units.DefaultSteel, CustomMapOfUnits, customMapOfFormats ) ){}
+
+    CustomMapOfUnits:= [
+       [ Fcs.EngineeringQuantity.Length            ,Unit.mm    ],
+       [ Fcs.EngineeringQuantity.BeamInternalForce ,Unit.kN    ],
+       [ Fcs.EngineeringQuantity.Force             ,Unit.kN    ],
+       [ Fcs.EngineeringQuantity.LoadForcePerArea  ,Unit.kN_m2 ],
+       [ Fcs.EngineeringQuantity.BeamBendingMoment ,Unit.kNm   ],
+       [ FCS.EngineeringQuantity.Mass              ,Unit.kg    ],
+       [ Fcs.EngineeringQuantity.Stress            ,Unit.MPa   ],
+       [ Fcs.EngineeringQuantity.Displacement      ,Unit.mm    ],
+       [ Fcs.EngineeringQuantity.MaterialStrength  ,Unit.MPa   ],
+    ]
+    customMapOfFormats := res.doc{
+          unitCheckUnitFormat := "0.00",
+          lengthFormat:= "# ### ##0"
+       }.CustomMapOfFormats
+
+
 For inserting an image to document use InTextPictureClass.fcs:
 
     myImage := res.doc.InTextPicture{
