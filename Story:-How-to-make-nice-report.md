@@ -18,7 +18,7 @@ When the document is ready you can browse it in FemCad (or VS Code with FemCad e
 The report is opened in default html browser on your computer. If you want to be sure that such report looks good on A4 page (which is supposed to be the most obvious page format) try to export it from the browser to PDF file, or generate print preview, for example.
 
 On HiStruct, the key to show the report is action button that generates also the html document (on separate browser tab).
-Below is an example of the button definition function, where the _function name, description, human name_ and _document naming_ is reguired:
+Below is an example of the button definition function, where the _function name, description, human name_ and _document naming_ is required:
 
     ReportExportClassFn := vn, des, hn, img => res.fit.InputItemAction{
         NameSpace            := NameSpace + vn + ".",
