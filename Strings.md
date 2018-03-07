@@ -36,7 +36,7 @@ gives
 
     - zeros to define it precisely, 
     - hashes and zeros to limit the numeber of digits (if exist),
-    - predefined formats in form of "F" + number
+    - predefined formats in form of "F" or "E" + number
 
     A := 123456.0987
     B := A.ToString("0.0")  => 123456.1
@@ -50,6 +50,8 @@ gives
     A := 123456.0987
     B := A.ToString("F3")  => 123456.099
 
+    A := 123456
+    B := A.ToString("E")  => 1.234560E+005
     
 
 ### Substring 
