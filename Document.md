@@ -99,6 +99,23 @@ Parameters that are most worthy of attention are: "autoFit": true, "sizeAutoToSc
 
 ## Outputting the user-defined input values
 
-Every InputPage based on res.fit.FitInputItem class have a document defined, so if you stick to the regular recomendations for assembling the input pages (see [How to define Input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input))
+Every InputPage based on res.fit.FitInputItem class has a document defined, so if you stick to the regular recomendations for assembling the input pages (see [How to define Input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)), you shouldnt have problems with generating the output document - just call the Document variable in re.fit.FitInputItem class. For example:
+
+
+    InputPageBuilding := res.fit.InputItemClass{
+	NameSpace    := NameSpace + "InputPageBuilding.",
+	HumanName    := "Page building",
+	ClassItems   := [
+		TenderInfo,
+		BuildingInformation,
+		BuildingGeometry,
+      MainFrameGeometry,
+      KneeBrace,
+      SideWall,
+		# InnerPartitions,
+		StemWall,
+      Foundation
+		] }
+
 
 
