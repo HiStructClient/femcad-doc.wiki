@@ -128,8 +128,8 @@ Every InputPage based on res.fit.FitInputItem class has a document defined, so i
 	   NameSpace  := NameSpace + "BuildingGeometry.",
 	   HumanName  := "Building geometry",
 	   ClassItems := [
-	   BuildingWidth,
-           BuildingLength,
+	       BuildingWidth,
+               BuildingLength,
            ] }	
     BuildingWidth := res.fit.InputItemDouble{
 	   NameSpace   := NameSpace + "BuildingWidth.",
