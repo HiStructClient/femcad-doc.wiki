@@ -111,31 +111,31 @@ Every InputPage based on res.fit.FitInputItem class has a document defined, so i
     		] }
 
     BuildingApplication := res.fit.InputItemList{
-	NameSpace := NameSpace + "BuildingApplication.",
-	HumanName := "Building application",
-	Identifier := "input.inBuildingApplicationId",
-	Key := input.inBuildingApplicationId",
-	ListOptions := [ 
-	[ "Other"                 , 100 ], # all options
-	[ "Poultry - Broiler"     , 101 ],
-	[ "Poultry - Breeder"     , 102 ], 
-	[ "Poultry - Cages"       , 103 ], 
-	[ "Poultry - Cage free"   , 104 ], 
-	[ "Poultry - Layer floor" , 105 ], 
+	   NameSpace := NameSpace + "BuildingApplication.",
+	   HumanName := "Building application",
+	   Identifier := "input.inBuildingApplicationId",
+	   Key := input.inBuildingApplicationId",
+	   ListOptions := [ 
+	   [ "Other"                 , 100 ], # all options
+	   [ "Poultry - Broiler"     , 101 ],
+	   [ "Poultry - Breeder"     , 102 ], 
+	   [ "Poultry - Cages"       , 103 ], 
+	   [ "Poultry - Cage free"   , 104 ], 
+	   [ "Poultry - Layer floor" , 105 ], 
 	] }
 
     BuildingGeometry := res.fit.InputItemClass{ 
-	NameSpace  := NameSpace + "BuildingGeometry.",
-	HumanName  := "Building geometry",
-	ClassItems := [
+	   NameSpace  := NameSpace + "BuildingGeometry.",
+	   HumanName  := "Building geometry",
+	   ClassItems := [
 	   BuildingWidth,
-	   BuildingLength,
-        ] }	
+           BuildingLength,
+           ] }	
     BuildingWidth := res.fit.InputItemDouble{
-	NameSpace   := NameSpace + "BuildingWidth.",
-	HumanName   := "Building width (inside)",
-        Description := "Building width measured from inside to inside of columns",
-	UnitString := "m",
-	Max := 50,
-	Identifier := "input.inBuildingWidth",
-	Value := input.inBuildingWidth}
+	   NameSpace   := NameSpace + "BuildingWidth.",
+	   HumanName   := "Building width (inside)",
+           Description := "Building width measured from inside to inside of columns",
+	   UnitString := "m",
+	   Max := 50,
+	   Identifier := "input.inBuildingWidth",
+	   Value := input.inBuildingWidth}
