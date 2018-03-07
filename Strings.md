@@ -24,11 +24,33 @@ gives
 
 #### example
     A := 35.6568465
-    B := A.ToString("0.0")
+    B := A.ToString("0")
 
 gives
 
-    B := "35.65"
+    B := "36"
+
+> Notes to digits count:
+
+    There is a systematic format that defines how many digits in front of/after the decimal point is displayed. One can either use:
+
+    - zeros to define it precisely, 
+    - hashes and zeros to limit the numeber of digits (if exist),
+    - predefined formats in form of "F" + number
+
+    A := 123456.0987
+    B := A.ToString("0.0")  => 123456.1
+
+    A := 123456.0987
+    B := A.ToString("000 000 0") => 012 345 6
+
+    A := 123456.11111
+    B := A.ToString("#.00#")  => 123456.111
+
+    A := 123456.0987
+    B := A.ToString("F3")  => 123456.099
+
+    
 
 ### Substring 
 
