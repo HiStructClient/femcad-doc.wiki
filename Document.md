@@ -69,6 +69,7 @@ where unitSetup is defined as:
           lengthFormat:= "# ### ##0"
        }.CustomMapOfFormats
 
+## Images
 
 For inserting an image to document use InTextPictureClass.fcs:
 
