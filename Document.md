@@ -111,10 +111,10 @@ Every InputPage based on res.fit.FitInputItem class has a document defined, so i
     		] }
 
     BuildingApplication := res.fit.InputItemList{
-	   NameSpace := NameSpace + "BuildingApplication.",
-	   HumanName := "Building application",
-	   Identifier := "input.inBuildingApplicationId",
-	   Key := input.inBuildingApplicationId",
+	   NameSpace   := NameSpace + "BuildingApplication.",
+	   HumanName   := "Building application",
+	   Identifier  := "input.inBuildingApplicationId",
+	   Key         := input.inBuildingApplicationId,
 	   ListOptions := [ 
 	   [ "Other"                 , 100 ], # all options
 	   [ "Poultry - Broiler"     , 101 ],
@@ -141,7 +141,7 @@ Every InputPage based on res.fit.FitInputItem class has a document defined, so i
 	   Value := input.inBuildingWidth}
 
 The value outputted in document should be passed to FitInputItem in parameters:
-Value (for double and integer),
-ValueString (for String),
-Key (for InputItemList).
+    Value (for double and integer),
+    ValueString (for String),
+    Key (for InputItemList).
 
