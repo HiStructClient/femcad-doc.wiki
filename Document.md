@@ -139,3 +139,9 @@ Every InputPage based on res.fit.FitInputItem class has a document defined, so i
 	   Max := 50,
 	   Identifier := "input.inBuildingWidth",
 	   Value := input.inBuildingWidth}
+
+The value outputted in document should be passed to FitInputItem in parameters:
+Value (for double and integer),
+ValueString (for String),
+Key (for InputItemList).
+
