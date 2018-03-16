@@ -22,16 +22,15 @@ Triggers can be combined and merged, we can thus activate more triggers at one u
        ValidationTrigger    := "building.activities.GoClimbing_Trigger" }
 
     GoClimbing_Trigger := {
-       Constraints := [
-          [
+       Constraints := 
+          [ [
              TakeRopeConstraint,
              TakeHelmetConstraint,
              ForcePartnerToGoConstraint,
-          ] + 
+          ] ] + 
           [
              Action.DriveToTheRocks{TakenEquipmentClass}
           ]
-       ]
     }
 
 
