@@ -9,6 +9,7 @@ Triggers are used to control particular action and initiate another action if ne
     Explanation := <i>text displayed</i>
     }
 
+
 Triggers can be combined and merged, we can thus activate more triggers at one user action. Here's an axemple of InputItemAction button with set of triggers:
 
     DesignAll := res.fit.InputItemAction{
@@ -33,4 +34,7 @@ Triggers can be combined and merged, we can thus activate more triggers at one u
        ]
     }
 
+
 Notice that constraints are divided to 2 groups, at first, group 1 is solved, then values from first group are used in calculation of second group.
+
+
