@@ -28,9 +28,9 @@ Triggers can be combined and merged, we can thus activate more triggers at one u
              TakeHelmetConstraint,
              ForcePartnerToGoConstraint,
           ] ] + 
-          [
+          [ [
              Action.DriveToTheRocks{TakenEquipmentClass}
-          ]
+          ] ]
     }
 
 
