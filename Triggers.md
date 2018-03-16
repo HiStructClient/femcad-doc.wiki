@@ -21,12 +21,12 @@ Triggers can be combined and merged, we can thus activate more triggers at one u
        ActionName           := "building.activities.GoClimbing_Trigger",
        ValidationTrigger    := "building.activities.GoClimbing_Trigger" }
 
-    SetCheckItems_Trigger := {
+    GoClimbing_Trigger := {
        Constraints := [
           [
-             TakeEquipment.Rope,
-             TakeEquipment.Helmet,
-             PursueClass.ForcePartnerToGo,
+             TakeRopeConstraint,
+             TakeHelmetConstraint,
+             ForcePartnerToGoConstraint,
           ] + 
           [
              Action.DriveToTheRocks{TakenEquipmentClass}
@@ -36,5 +36,12 @@ Triggers can be combined and merged, we can thus activate more triggers at one u
 
 
 Notice that constraints are divided to 2 groups, at first, group 1 is solved, then values from first group are used in calculation of second group.
+If you want HiStruct to activate constraints one-by-one (so the constraint value is calculated depending on the previous constraint), leave all the constraints in one array:
 
-
+    GoClimbing_Trigger := {
+       Constraints := [
+             PrepareDishesBasedOnNumberOfPeople,
+             AskHowHungryTheyAre,
+             CookTheDinnerBasedOnNumberOfPeopleAndHungerMagnitude,
+       ]
+    }
