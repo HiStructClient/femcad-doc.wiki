@@ -11,11 +11,10 @@ Triggers are used to control particular action and initiate another action if ne
 
 Triggers can be combined and merged, we can thus activate more triggers at one user action. Here's an axemple of InputItemAction button with set of triggers:
 
-
     DesignAll := res.fit.InputItemAction{
        NameSpace            := NameSpace + "GoCliming.",
        Description          := "",
-       HmtlContent          := "<b> Go climbing! </b>",
+       HmtlContent          := " Go climbing! ",
        EditabilityCondition := True,
        CssStyleClass        := "fcs-parameterItem-inMenuButton",
        ActionName           := "building.activities.GoClimbing_Trigger",
@@ -29,7 +28,9 @@ Triggers can be combined and merged, we can thus activate more triggers at one u
              PursueClass.ForcePartnerToGo,
           ] + 
           [
-             Action.DriveToTheRocks
+             Action.DriveToTheRocks{TakenEquipmentClass}
           ]
        ]
     }
+
+Notice that constraints are divided to 2 groups, at first, group 1 is solved, then values from first group are used in calculation of second group.
