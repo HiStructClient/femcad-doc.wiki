@@ -29,7 +29,7 @@ Aggregate can be used following way
 
 ### Using of values from previous iterations
 
-Aggregate is the right tool for more complex iterations - it allows to store data from previous iterations and use them in current iteration (this is where .Select fails since we cannot expand arrays in runtime).
+Aggregate is the right tool for more complex iterations - it allows to store data from previous iterations and use them in current iteration (this is where Select fails since we cannot expand arrays in runtime).
 
 A good example is iterative design of sections on a frame:
 
