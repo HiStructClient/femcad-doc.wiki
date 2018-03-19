@@ -26,3 +26,17 @@ Aggregate can be used following way
     # se závorkami funguje...
     Ba := [1,2]
     B  := [1,2,3].Aggregate(Ba, ( a, b => a + [b*200] ) )
+
+Aggregate is the right tool for more complex iterations - it allows to store data from previous iterations and use them in current iteration (this is where .Select fails since we cannot expand arrays in runtime). A good example is ietrative design of sections on a frame. In first iteration, startingSections are assigned.
+
+    designValuesLoop := res.f.EnumerableRange(maxIterations).Aggregate( [],a,b =>
+       a + ((b == 0)                    # In first iteration, assign default sections
+             ?([startingSections])             
+             :( ((b-1) >= a.Count) )                 # Has the design loop been already stopped?
+                ?([])                                # If yes, add empty cell,
+                :(updateSectionsFromOldOnesFn( a[b-1] )   # if not, design section from analysis based on last iteration
+             ) 
+          )
+       )
+
+
