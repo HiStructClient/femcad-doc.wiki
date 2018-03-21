@@ -27,7 +27,7 @@ returns bool
 ### Example
     intA := Fcs.Math.IntervalSet(-1,6)
     intB := Fcs.Math.IntervalSet( 2,8)
-    isIntBInIntA := intA.Contains( intB, 0.001 )
+    isIntBInIntA := intA.Contains( intB.Intervals[0], 0.001 )
     >> isIntBInIntA = False
 
 
