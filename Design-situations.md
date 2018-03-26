@@ -32,6 +32,7 @@ Notice the update of Load groups properties. Setting the notStabilising value to
 Similary, False notLeading value in Load Group assigns the load as dominant (this affects combination coefficients psi).
 
 &#936
+&#x0394
 
 Analysis then could look like this:
 
