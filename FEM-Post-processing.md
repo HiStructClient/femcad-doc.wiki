@@ -88,4 +88,9 @@ To check whether all the calculated checks are ok, a partCheckBoolFn can be used
     areChecksOk := myEnCheckClass.partCheckBoolFn (myBeamEnChecks, True).All(check => check == True)
 
 ### Design
+Class SimpleBeamDesign can return an optimal section based on EnCheckClass and EnChecks from Analasys.
 
+    res.En.Steel.SimpleBeamDesign{
+          BeamCheckClass := myBeamEnCheckClass[beam],
+          BeamChecks     := myBeamEnChecks[beam],
+       }
