@@ -3,18 +3,20 @@ Every analysis case can have a design situation defined. Design situation is com
     myDesignSituation:= res.fit.DesignSituation{ 
         Name          := "myDesignSituation",
         HumanName     := "My Design situation",
-        Description   := "Loading according to EN1991 - max dead loads, downwind, snow, max live loads",
+        Description   := "Max dead loads, downwind, snow, max live loads",
         EnvelopeSetGenerators  := [
            EnSet{
               NameRoot    := "S-",
-              Content     :=  LoadGroups.All , 
+              Content     := LoadGroups{
+                               SnowLoadGroup.notLeading          = False,
+                               PermanentLoadGroup.notStabilising = True    }.Uplift , 
               Equations   := ["Eq.6.10", "Eq.6.16b"],      # What equations from EN 1991 should be used.
               LimitStates := [ "ULS-Fundamental-STR/GEO(B)", "SLS-Quasi-permanent" ] } ] } 
 
     DesignSituationUplift := res.fit.DesignSituation{ 
        Name          := "DesignSituationUplift",
        HumanName     := "Design situation - uplift of canopy",
-       Description   := "Loading of the main frame  acc. to EN-1991.",
+       Description   := "Max uplift, characteristic (min) dead loads",
        EnvelopeSetGenerators  := [
           EnSet{
              NameRoot    := "F_2-",
