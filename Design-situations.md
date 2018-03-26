@@ -31,9 +31,6 @@ Every analysis case can have a design situation defined. Design situation is com
 Notice the update of Load groups properties. Setting the notStabilising value to False means that stabilising loads are not multiplied by the prenament load coeff yG (1.35). 
 Similary, False notLeading value in Load Group assigns the load as dominant (this affects combination coefficients psi).
 
-&#936
-&#x0394
-
 Analysis then could look like this:
 
     # Analysis
