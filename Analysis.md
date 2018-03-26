@@ -22,20 +22,7 @@ Critical parameter to AnalysisClass is Model of the structure. Model contains:
     Supports: a gblock with set of res.comp.SupportVertexes or similar,
     Loads:    a gblock with set of res.fit.LoadVertexes or similar.
 
-In order to conduct an analysis with load combinations, LoadCases, LoadGroups and ResultClasses the design situations must be defined. See [Design situations](https://github.com/HiStructClient/femcad-doc/wiki/Design_situations).
-
-    myDesignSituation:= res.fit.DesignSituation{ 
-    Name          := "myDesignSituation",
-    HumanName     := "My Situation Canopy",
-    Description   := "Loading according to EN1991.",
-    EnvelopeSetGenerators  := [
-       EnSet{
-          NameRoot    := "C-",
-          Content     :=  LoadGroups.All , 
-          Equations   := ["Eq.6.10", "Eq.6.16b"],      # What equations from EN 1991 should be used.
-          LimitStates := [ "ULS-Fundamental-STR/GEO(B)", "SLS-Quasi-permanent" ] } ] } 
-
-    AllEnvelopes := myDesignSituation.Content.Envelopes
+In order to conduct an analysis with load combinations, LoadCases, LoadGroups and ResultClasses the design situations must be defined. See [Design situations](https://github.com/HiStructClient/femcad-doc/wiki/Design-situations).
 
 The FEM analysis can be displayed in FemCAD by opening AnalysisCase class. Steps to get working fcs analysis:
 - copy the ../_Common/FcsComponent/AnalysisCase class
