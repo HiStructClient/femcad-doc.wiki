@@ -28,6 +28,8 @@ Every analysis case can have a design situation defined. Design situation is com
     
         AllEnvelopes := myDesignSituation.Content.Envelopes + designSituationUplift.Content.Envelopes
 
+Notice the update of Load groups properties. Setting the notStabilising value to False means that stabilising loads are not multiplied by the prenament load coeff yG (1.35). 
+
 
 Analysis then could look like this:
 
