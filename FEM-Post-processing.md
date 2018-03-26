@@ -93,4 +93,7 @@ Class SimpleBeamDesign can return an optimal section based on EnCheckClass and E
     res.En.Steel.SimpleBeamDesign{
           BeamCheckClass := myBeamEnCheckClass[beam],
           BeamChecks     := myBeamEnChecks[beam],
-       }
+          skipEmpty      := True,
+       }.designedSection
+The designedSection returns:
+
