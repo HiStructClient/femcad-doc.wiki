@@ -22,7 +22,7 @@ Critical parameter to AnalysisClass is Model of the structure. Model contains:
     Supports: a gblock with set of res.comp.SupportVertexes or similar,
     Loads:    a gblock with set of res.fit.LoadVertexes or similar.
 
-In order to conduct an analysis with load combinations, LoadCases, LoadGroups, ResultClasses and the following must be defined:
+In order to conduct an analysis with load combinations, LoadCases, LoadGroups and ResultClasses the design situations must be defined. See [Design situations](https://github.com/HiStructClient/femcad-doc/wiki/Design_situations).
 
     myDesignSituation:= res.fit.DesignSituation{ 
     Name          := "myDesignSituation",
