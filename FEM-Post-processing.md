@@ -52,7 +52,7 @@ List of extreme internal forces can be get by calling:
 
     myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
 
-Internal forces of specific place in structure can be obtained by passing an interval to EnCheckClass and calling GetExtremesInSpecInterval. A set of internal forces on a beam segment specified by the passed interval will be returned.
+Internal forces in specific structure segment can be obtained by passing an interval to EnCheckClass and calling GetExtremesInSpecInterval. A set of internal forces on a beam segment specified by the passed interval will be returned.
 
     mySpecificInternalForces := BeamsEnCheckClass.Select(beam => beam{
           RelInterval := Fcs.Math.IntervalSet( 0,1 ),
