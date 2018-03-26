@@ -47,10 +47,20 @@ For picking up the desired simpleBeams in structure, multiple selectors can be u
 
 Selectors can be combined by Fcs.Assembly.Union(firstSelector, secondSelector).
 
+### Internal forces
 List of extreme internal forces can be get by calling:
 
     myExtremesOnResultParts := myEnCheckClass.ExtremesOnResultParts
 
+Internal forces of specific place in structure can be obtained by passing an interval to EnCheckClass and calling GetExtremesInSpecInterval. A set of internal forces on a beam segment specified by the passed interval will be returned.
+
+    mySpecificInternalForces := BeamsEnCheckClass.Select(beam => beam{
+          RelInterval := Fcs.Math.IntervalSet( 0,1 ),
+        # AbsInterval := Fcs.Math.IntervalSet( 0.84, 2.6), # Relative or absolute interval of beam segment can be used.
+       }.GetExtremesInSpecInterval
+
+
+### En checks
 Document with all internal force is assembled in the EnSimpleBeamClass:
 
     AllInForcesDoc := myEnCheckClass.ResultTable
@@ -76,4 +86,6 @@ Document with all the conducted checks is assembled in the EnSimpleBeamClass:
 To check whether all the calculated checks are ok, a partCheckBoolFn can be used:
 
     areChecksOk := myEnCheckClass.partCheckBoolFn (myBeamEnChecks, True).All(check => check == True)
+
+### Design
 
