@@ -15,7 +15,7 @@
 ## Rounding of value
 
 Following function rounds single value to specified number of decimal digits
-> <pre><b>Round</b>( value : <i>double</i>, digits : <i>integer</i>)</pre>
+> <pre><b>Round</b>( <i>value<i> : <u>double</u>, <i>digits<i> : <u>integer</u>)</pre>
 
 example
 
