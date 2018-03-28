@@ -15,12 +15,12 @@
 ## Rounding of value
 
 Following function rounds single value to specified number of decimal digits
-> <pre> Round(<i>array,number</i>)
+> <pre><b>Round</b>( value : <i>double</i>, digits : <i>integer</i>)</pre>
 
 example
 
     a := 123.456789
-    b := Round(a,2)
+    b := Round( a, 2 )
 
 gives
 
@@ -28,12 +28,27 @@ gives
 
 If array is to be rounded, it must be done per selection
 
-    a := [1.23456,0.0001, 55.555]
-    b := a.Select( i => Round(i,1))
+    a := [ 1.23456, 0.0001, 55.555 ]
+    b := a.Select( i => Round( i, 1 ) )
 
 gives
 
     b := [1.2, 0, 55.6]
+
+#### Note from msdn documentation
+Because of the loss of precision that can result from representing decimal values as floating-point numbers or performing arithmetic operations on floating-point values, in some cases the Round(Double, Int32) method may not appear to round midpoint values to the nearest even value in the digits decimal position. This is illustrated in the following example, where 2.135 is rounded to 2.13 instead of 2.14. This occurs because internally the method multiplies value by 10<sup>digits</sup>, and the multiplication operation in this case suffers from a loss of precision. In case of digits == 0 or 1, if the fractional component of value is halfway between two integers, one of which is even and the other odd, the even number is returned.
+
+    Round( 0.5, 0 ) -> 0
+    Round( 1.5, 0 ) -> 2
+    Round( 2.5, 0 ) -> 2
+    Round( 3.5, 0 ) -> 4
+    
+    Round( 3.15, 1 ) -> 3.2
+    Round( 3.25, 1 ) -> 3.2
+
+    Round( 2.135, 2 ) -> 2.13
+    Round( 3.135, 2 ) -> 3.14
+
 ## Rounding down/up
 
 Following tips helps to round down/up, althoug there is not a dedicated function for this
