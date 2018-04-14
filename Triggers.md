@@ -44,3 +44,7 @@ If you want HiStruct to activate constraints one-by-one (so the constraint value
              CookTheDinnerBasedOnNumberOfPeopleAndHungerMagnitude,
        ]
     }
+
+**Note:**
+* if the trigger is linked to an input item (integer, double, string, ..), the user input is applied before evaluation of constraints
+* constraints can modify only values referenced by any input item. If you need to update any other value you need to create a hidden input item for it
