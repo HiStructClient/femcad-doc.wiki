@@ -9,11 +9,33 @@ The InputItemArray with False EditableCount displays mulitple rows of InputItems
        ClassTypeName  := "ClassType_PeakLoadOtherPrototype",
        HumanName      := "Peak load other",
        ClassItems     := [ 
-          iiDoubleFn( "Major dead load Fz",         "kN", 0, "inMajorDeadLoadFz"  ),
-          iiDoubleFn( "Minor dead load Fz",         "kN", 0, "inMinorDeadLoadFz"  ),
-          iiDoubleFn( "Major live load Fz",         "kN", 0, "inMajorLiveLoadFz"  ),
-          iiDoubleFn( "Minor live load Fz",         "kN", 0, "inMinorLiveLoadFz"  ),
+          res.fit.InputItemDouble{
+            HumanName := "Major dead load Fz",
+            DefaultUnitString := "kN",
+            Value     := 0,
+            Identifier := "inMajorDeadLoadFz",
+            },
+          res.fit.InputItemDouble{
+            HumanName := "Minor dead load Fz",
+            DefaultUnitString := "kN",
+            Value     := 0,
+            Identifier := "inMinorDeadLoadFz",
+            },
+          res.fit.InputItemDouble{
+            HumanName := "Major live load Fz",
+            DefaultUnitString := "kN",
+            Value     := 0,
+            Identifier := "inMajorLiveLoadFz",
+            },
        ] }
+
+The values of row input items are stored in ClassTypePrototype variable:
+    ClassType_PeakLoadOtherPrototype := { 
+       ClassTypeName := "ClassType_PeakLoadOtherPrototype",
+       inMajorDeadLoadFz := 0,
+       inMinorDeadLoadFz := 0,
+       inMajorLiveLoadFz := 0,
+     }
 
 And final InputItemArray with EditableCount := False looks like this:
 
@@ -28,3 +50,7 @@ And final InputItemArray with EditableCount := False looks like this:
        VisibilityCondition := inPeakLoadUsed == 10,
        #Actions           := Actions
        } 
+
+The CtArray with stored values is then obtained with variable:
+
+    storedCtArray := [ClassType_PeakLoadOtherPrototype]
