@@ -12,7 +12,7 @@ Triggers are used to control particular action and initiate another action if ne
 
 Triggers can be combined and merged, we can thus activate more triggers at one user action. Here's an axemple of InputItemAction button with set of triggers:
     
-    DesignAll := res.fit.InputItemAction{
+    GoCliming := res.fit.InputItemAction{
        NameSpace            := NameSpace + "GoCliming.",
        Description          := "",
        HmtlContent          := " Go climbing! ",
