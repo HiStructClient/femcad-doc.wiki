@@ -27,6 +27,7 @@
   * [How to deal with point transfer between UCS and LCS](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-deal-with-point-transfer-between-local-and-global-coordinate-system)
 * [Input](https://github.com/HiStructClient/femcad-doc/wiki)
   * [How to define input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)
+  * [InputItemArray with False EditableCount](https://github.com/HiStructClient/femcad-doc/wiki/InputItemArray-with-False-EditableCount)
   * [Triggers](https://github.com/HiStructClient/femcad-doc/wiki/Triggers)
 * [Analysis](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Buckling Restraints](https://github.com/HiStructClient/femcad-doc/wiki/Buckling-Restraints)
