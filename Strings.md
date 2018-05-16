@@ -73,6 +73,11 @@ gives
     height := "360"
 
 
+### Length of string
+It is possible to get the length of string.
+
+    length := someString.Length()
+
 ### Quotation marks
 Quotation marks can be created with:
  
