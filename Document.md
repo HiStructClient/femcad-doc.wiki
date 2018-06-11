@@ -148,3 +148,7 @@ The value outputted in document should be passed to FitInputItem in parameters:
 *     ValueString (for String),
 *     Key (for InputItemList).
 
+
+## Preview of final HTML
+It is possible to use following expression to see the HTML code which will be generated. 
+* FCS.Reporting.RenderHtml(nameOfDocument,FCS.Reporting.Setup{Units=FCS.Units.DefaultFEM}) 
