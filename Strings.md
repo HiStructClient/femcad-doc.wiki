@@ -86,6 +86,6 @@ Quotation marks can be created with:
 ### Conversion of strings into numerical values
 it is possible to use similar trick as for quotation marks, but it is necessary to make sure the string can be converted into value.
  
-    stringToNum := str => Fcs.Converters.ParseJson(" { 'myVal':"+str+""}").myVal
+    stringToNum := str => Fcs.Converters.ParseJson(" { 'myVal':"+str+"}").myVal
 
 (this function is available in FcsFunctions (branch Apac_MT))
