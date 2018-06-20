@@ -72,6 +72,7 @@ gives
     type := "IPE"
     height := "360"
 
+!! make sure the string is longer than used numbers !!
 
 ### Length of string
 It is possible to get the length of string.
