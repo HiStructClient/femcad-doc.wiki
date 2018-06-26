@@ -40,6 +40,7 @@
     * [Images](https://github.com/HiStructClient/femcad-doc/wiki/Document#images)
     * [Outputting the user-defined input values](https://github.com/HiStructClient/femcad-doc/wiki/Document#outputting-the-user-defined-input-values)
     * [Preview of final HTML](https://github.com/HiStructClient/femcad-doc/wiki/Document#preview-of-final-html)
+    * [Bootstrap icons](https://github.com/HiStructClient/femcad-doc/wiki/Document#bootstrap-in-document)
   * [VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/VariableSymbol)
 * [Stories](https://github.com/HiStructClient/femcad-doc/wiki/Stories-:-How-to-....)
   * [FAQ](https://github.com/HiStructClient/femcad-doc/wiki/faq)
