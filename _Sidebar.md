@@ -37,6 +37,7 @@
   * [EnSimpleBeamDesign](https://github.com/HiStructClient/femcad-doc/wiki/EnSimpleBeamDesign)
 * [Output](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Document](https://github.com/HiStructClient/femcad-doc/wiki/Document)
+  * [Images](https://github.com/HiStructClient/femcad-doc/wiki/Document#images)
   * [VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/VariableSymbol)
 * [Stories](https://github.com/HiStructClient/femcad-doc/wiki/Stories-:-How-to-....)
   * [FAQ](https://github.com/HiStructClient/femcad-doc/wiki/faq)
