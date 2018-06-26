@@ -90,3 +90,11 @@ it is possible to use similar trick as for quotation marks, but it is necessary 
     stringToNum := str => Fcs.Converters.ParseJson(" { 'myVal':"+str+"}").myVal
 
 (this function is available in FcsFunctions (branch Apac_MT))
+
+### Array of values to string
+When you need to convert array of values to one string with values separated by commas, this function can be used:
+
+    ArrayToOneString := array => ( (array.Count > 0)
+       ?( array.Aggregate( [], a, b => a + ( ", " + b ) ).Substring(4) )
+       :(Fcs.Exception.Throw( "Array must have at least one string." ) ) )
+(the function is available in FcsFunctions (branch Deve-TB in fcs-HBC repos.)
