@@ -153,7 +153,7 @@ The value outputted in document should be passed to FitInputItem in parameters:
 It is possible to use following expression to see the HTML code which will be generated. 
 * FCS.Reporting.RenderHtml(nameOfDocument,FCS.Reporting.Setup{Units=FCS.Units.DefaultFEM}) 
 
-## Bootstrap in Document
+## Bootstrap icons in Document
 Every FemCad html document includes Bootstrap, so its easy to use colored icons. To insert any icon, put bootstrap string into document:
 
     <span class="glyphicon glyphicon-ok" style="color:green"></span>
