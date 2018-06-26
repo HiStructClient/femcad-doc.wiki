@@ -158,5 +158,13 @@ Every FemCad html document includes Bootstrap, so its easy to use colored icons.
 
     <span class="glyphicon glyphicon-ok" style="color:green"></span>
     <span class="glyphicon glyphicon-remove" style="color:red"></span>
+
+There is a function in _Common/FcsDocument/FcsDocTools.fcs (in Deve-TB branch, fcs-HBC), which assembles this string.
+
+    getBootstrapIconFn := iconNameStr, colorStr => ( "<span class=" + quoteString + BootstrapIcons.glyphiconString + 
+        BootstrapIcons.getIconStringFn(iconNameStr) + quoteString +
+       "style=" + quoteString + "color:" + colorStr + quoteString + "></span>" )
+
+
 The list of all bootstrap icons can be found here: https://www.w3schools.com/bootstrap/bootstrap_ref_comp_glyphs.asp
 
