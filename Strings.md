@@ -79,6 +79,12 @@ It is possible to get the length of string.
 
     length := someString.Length
 
+### Replacement of symbol
+A symbol in string can be replaced with:
+
+    replacedString := ("Zprav si to.").Replace("Z", "S")
+    stringWithSpaces := ("0, 1, 2, 3  ").Replace(" ","")
+
 ### Quotation marks
 Quotation marks can be created with:
  
