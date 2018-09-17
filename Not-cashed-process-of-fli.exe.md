@@ -16,4 +16,5 @@ The function can look like this:
           passedValue2 = 1,}
     ).GetValue()
 
+Its better to replace the string absolute path with function Fcm.GetFileNamePath("DesignFliRunner.fcs").
 
