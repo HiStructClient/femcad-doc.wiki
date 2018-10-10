@@ -34,7 +34,7 @@ Example of the function:
 
     buildRocketByNumberFn := i => + "The rocket number " + i.ToString() + " has been built."
 
-
+Ouptut of the BuildedRockets is then:
 
     [2018/10/10 11:04:51.30] Building rocket number 0 output ...0 s
     [2018/10/10 11:04:51.30] Building rocket number 1 output ...0 s
