@@ -18,9 +18,9 @@ You can browse the report and evaluate if there is somewhere particular function
 # Encasing part of code by time-measuring function
 
 There is Fcs.Diagnostics.Clock2 function, which enables us to measure part of the code execution. The function has three parameters:
-1 - string name wchicch is outputted in every invocation
-2 - lambda input
-3 - lambda output
+    1 - string name wchicch is outputted in every invocation
+    2 - lambda input
+    3 - lambda output
 
 Example of the function:
 
@@ -36,28 +36,28 @@ Example of the function:
 
 
 
-[2018/10/10 11:04:51.30] Building rocket number 0 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 1 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 2 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 3 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 4 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 5 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 6 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 7 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 8 output ...0 s
-[2018/10/10 11:04:51.30] Building rocket number 9 output ...0 s
-[2018/10/10 11:04:51.30] [
-  "The rocket number 0 has been built.",
-  "The rocket number 1 has been built.",
-  "The rocket number 2 has been built.",
-  "The rocket number 3 has been built.",
-  "The rocket number 4 has been built.",
-  "The rocket number 5 has been built.",
-  "The rocket number 6 has been built.",
-  "The rocket number 7 has been built.",
-  "The rocket number 8 has been built.",
-  "The rocket number 9 has been built."
-]
+    [2018/10/10 11:04:51.30] Building rocket number 0 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 1 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 2 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 3 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 4 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 5 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 6 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 7 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 8 output ...0 s
+    [2018/10/10 11:04:51.30] Building rocket number 9 output ...0 s
+    [2018/10/10 11:04:51.30] [
+      "The rocket number 0 has been built.",
+      "The rocket number 1 has been built.",
+      "The rocket number 2 has been built.",
+      "The rocket number 3 has been built.",
+      "The rocket number 4 has been built.",
+      "The rocket number 5 has been built.",
+      "The rocket number 6 has been built.",
+      "The rocket number 7 has been built.",
+      "The rocket number 8 has been built.",
+      "The rocket number 9 has been built."
+    ]
 
 
 
