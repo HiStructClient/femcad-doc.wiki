@@ -40,7 +40,7 @@ or
 #### advanced syntax
     lcs := Fcs.Geometry.Lcs(Fcs.Geometry.Point3D(1,0,1),
         Fcs.Geometry.Matrix33( 
-            Fcs.Geometry.Vector3D(0,0,0),
+            Fcs.Geometry.Vector3D(1,0,0),
             GCS.Axes.Z, 
             GCS.Axes.Y))
 #### translating coordinate system
