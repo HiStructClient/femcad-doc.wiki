@@ -3,6 +3,13 @@ Structural element beam has got the following definition:
 
 > <pre> beam {b1} type Frame curve {c1} xsection {cCss} alignment (Alignment) eccentricity {Eccentricity.X,Eccentricity.Y,Eccentricity.Z} alpha (CssAlpha) lcsRx (CssLcsRx) lcsMirrorZ (LcsMirrorZ) lcsMirrorY (LcsMirrorY) cssMirrorY (CssMirrorY) cssMirrorZ (CssMirrorZ) layer (Layer) styles [ ViewStyle ] metadata ( Metadata )
 
+# Weight and volume
+
+    beamWeight := b1.GetBasicMassKg()
+    beamVolume := b1.GetBasicVolume()
+
+Note: Volume and weight are negative for wrongly oriented section or curve. 
+
 # Cross section position on beam
 
 A beam is basically a line where a certain cross-section is assigned to (in terms of structural engineering).
