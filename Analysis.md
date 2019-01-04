@@ -44,4 +44,6 @@ The FEM analysis can be displayed in FemCAD by opening AnalysisCase class. Steps
      - Results -> DeformationScale
      - mech_beams -> ResultValue
      - mech_beams -> Graph (visibility, scale, colours, transparency, graphNormal etc).
+     - mech_planes -> Visible, ResultValue
+     - View->Pallete
      ...
