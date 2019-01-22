@@ -1,0 +1,31 @@
+## Hot-roll sections
+
+### Single angle
+![image](https://user-images.githubusercontent.com/1344559/51520416-df446180-1e23-11e9-8c8d-379e05627772.png)
+```
+Fcs.SteelLib.Sections.UniversalThinSection.GetPropertiesAngleCustomMaterial(name, th, b, h, r1, r2, material)
+```
+
+**Old function - please do not use it anymore:**
+```
+Fcs.SteelLib.Sections.UniversalThinSection.GetPropertiesLeeCustomMaterial( Name, th, twf, twh, Material )
+```
+
+### Double angle
+![image](https://user-images.githubusercontent.com/1344559/51520656-92ad5600-1e24-11e9-9c1e-b55e73a2446b.png)
+```
+Fcs.SteelLib.Sections.UniversalThinSection.GetProperties2AnglesCustomMaterial(name, th, b, h, r1, r2, s, configuration, material)
+```
+#### Configuration
+ 1. `┘└`
+ 1. `└┘` - not yet supported
+ 1. `┐└` - not yet supported
+ 1. `┘┌` - not yet supported
+
+## Cold-formed sections
+
+### Single angle
+![image](https://user-images.githubusercontent.com/1344559/51521358-b2de1480-1e26-11e9-8297-ca7615a24b87.png)
+```
+Fcs.SteelLib.Sections.UniversalThinSection.GetPropertiesLeeCFCustomMaterial(name, th, b, h, r, material)
+```
