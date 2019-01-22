@@ -4,7 +4,7 @@ The library itself is stored in FemCad folder by name SteelLib.dll.
 
 Example of the definition:
 
-     SteelLibProperties := Fcs.SteelLib.Sections.RectangleSection.GetProperties
+     SteelLibProperties := Fcs.SteelLib.Sections.RectangleSection.GetProperties( Name, th, h )
 
 ## Angle sections - Hot-rolled
 
