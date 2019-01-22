@@ -1,4 +1,4 @@
-## Hot-roll sections
+## Angle sections - Hot-rolled
 
 ### Single angle
 ![image](https://user-images.githubusercontent.com/1344559/51520416-df446180-1e23-11e9-8c8d-379e05627772.png)
@@ -22,7 +22,7 @@ Fcs.SteelLib.Sections.UniversalThinSection.GetProperties2AnglesCustomMaterial(na
  1. `┐└` - not yet supported
  1. `┘┌` - not yet supported
 
-## Cold-formed sections
+## Angle sections - Cold-formed
 
 ### Single angle
 ![image](https://user-images.githubusercontent.com/1344559/51521358-b2de1480-1e26-11e9-8297-ca7615a24b87.png)
