@@ -6,6 +6,17 @@ Example of the definition:
 
      SteelLibProperties := Fcs.SteelLib.Sections.RectangleSection.GetProperties( Name, th, h )
 
+List of available functions:
+Fcs.SteelLib.Sections.UniversalThinSection.GetPropertiesLeeCustomMaterial()
+Fcs.SteelLib.Sections.IpeSection.GetPropertiesCustomMaterial()
+Fcs.SteelLib.Sections.CircleSection.GetPropertiesCustomMaterial()
+Fcs.SteelLib.Sections.CircleSection.GetPropertiesTubeCustomMaterial()
+Fcs.SteelLib.Sections.RectangleSection.GetPropertiesCustomMaterial()
+Fcs.SteelLib.Sections.Csection.GetPropertiesCustomMaterial()
+Fcs.SteelLib.Sections.Usection.GetPropertiesCustomMaterial()
+Fcs.SteelLib.Sections.Zsection.GetSectionCustomMaterial()
+
+
 ## Angle sections - Hot-rolled
 
 ### Single angle
