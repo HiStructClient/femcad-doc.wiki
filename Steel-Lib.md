@@ -1,3 +1,10 @@
+SteelLib is a FemCad library of steel sections and their checks by various design codes. Every section fcs file has to contain SteelLibProperties variable (among others such as area). The SteelLibProperties are then called by EnSectionCheckBase for conducting the checks.
+
+The library itself is stored in FemCad folder by name SteelLib.dll.
+
+Example of the definition:
+    SteelLibProperties := Fcs.SteelLib.Sections.RectangleSection.GetProperties
+
 ## Angle sections - Hot-rolled
 
 ### Single angle
