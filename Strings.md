@@ -74,6 +74,20 @@ gives
 
 !! make sure the string is longer than used numbers !!
 
+### Contains substring
+
+Test whether the string contains some sub-string
+
+#### example
+
+    A := "Hello".Contains( "el" )
+    B := "Hello".Contains( "World" )
+
+gives
+
+    A := True
+    B := False
+
 ### Length of string
 It is possible to get the length of string.
 
