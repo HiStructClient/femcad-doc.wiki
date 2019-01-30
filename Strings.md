@@ -88,6 +88,21 @@ gives
     A := True
     B := False
 
+### IndexOf
+
+It is possible to find the position of substring in string.
+It returns starting position of first appearance of the substring.
+
+#### example
+
+    A := "Hello world!".IndexOf( "o" )
+    B := "Hello world!".IndexOf( "world" )
+
+gives
+
+    A := 4
+    B := 6
+
 ### Length of string
 It is possible to get the length of string.
 
