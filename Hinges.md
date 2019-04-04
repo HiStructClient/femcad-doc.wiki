@@ -1,24 +1,25 @@
 Since 4.2019, FemCad has possibility to add hinges to beam. The hinge can be fully flexible (Free) or it can have defined stiffness (Semistiff). The basic hinges definitions are:
 
-Fcs.Beam.Hinge.Nx
-Fcs.Beam.Hinge.Vy
-Fcs.Beam.Hinge.Vz
-Fcs.Beam.Hinge.Mx
-Fcs.Beam.Hinge.My
-Fcs.Beam.Hinge.Mz
+    Fcs.Beam.Hinge.Nx
+    Fcs.Beam.Hinge.Vy
+    Fcs.Beam.Hinge.Vz
+    Fcs.Beam.Hinge.Mx
+    Fcs.Beam.Hinge.My
+    Fcs.Beam.Hinge.Mz
 
-Fcs.Beam.Hinge.SemiNx(k[Nm])
-Fcs.Beam.Hinge.SemiVy(k[Nm])
-Fcs.Beam.Hinge.SemiVz(k[Nm])
-Fcs.Beam.Hinge.SemiMx(k[Nm/rad])
-Fcs.Beam.Hinge.SemiMy(k[Nm/rad])
-Fcs.Beam.Hinge.SemiMz(k[Nm/rad])
+    Fcs.Beam.Hinge.SemiNx(k[Nm])
+    Fcs.Beam.Hinge.SemiVy(k[Nm])
+    Fcs.Beam.Hinge.SemiVz(k[Nm])
+    Fcs.Beam.Hinge.SemiMx(k[Nm/rad])
+    Fcs.Beam.Hinge.SemiMy(k[Nm/rad])
+    Fcs.Beam.Hinge.SemiMz(k[Nm/rad])
 
 A few predefined hinges are:
-Fcs.Beam.Hinge.None
-Fcs.Beam.Hinge.Full   - all the rotations are free
-Fcs.Beam.Hinge.Bend   - only My and Mx are free
-Fcs.Beam.Hinge.FreeRotation(bool,bool,bool)
+
+    Fcs.Beam.Hinge.None
+    Fcs.Beam.Hinge.Full   - all the rotations are free
+    Fcs.Beam.Hinge.Bend   - only My and Mx are free
+    Fcs.Beam.Hinge.FreeRotation(bool,bool,bool)
 
 Hinges are then passed to _beam_ as a optional parameter:
 
