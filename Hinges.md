@@ -29,6 +29,17 @@ A few predefined hinges are:
     Fcs.Beam.Hinge.Dof.Stiff
     Fcs.Beam.Hinge.Dof.Semistiff(double)
 
+Fully optional input of custom hinge can be done through Fcs.Beam.Hinge.General:
+
+   FcsHinge_Full   := Fcs.Beam.Hinge.General( 
+      Fcs.Beam.Hinge.Dof.Semistiff(25000),    # ux
+      Fcs.Beam.Hinge.Dof.Stiff,               # ux
+      Fcs.Beam.Hinge.Dof.Stiff,               # uz
+      Fcs.Beam.Hinge.Dof.Free,                # fix
+      Fcs.Beam.Hinge.Dof.Free,                # fiy
+      Fcs.Beam.Hinge.Dof.Free,                # fiz
+   )
+
 Hinges are then passed to _beam_ as a optional parameter:
 
     FcsHinges := Fcs.Beam.Hinges{
