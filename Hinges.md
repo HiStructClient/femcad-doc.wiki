@@ -25,6 +25,9 @@ A few predefined hinges are:
     Fcs.Beam.Hinge.Full   - all the rotations are free
     Fcs.Beam.Hinge.Bend   - only My and Mx are free
     Fcs.Beam.Hinge.FreeRotation(bool,bool,bool)
+    Fcs.Beam.Hinge.Dof.Free
+    Fcs.Beam.Hinge.Dof.Stiff
+    Fcs.Beam.Hinge.Dof.Semistiff(double)
 
 Hinges are then passed to _beam_ as a optional parameter:
 
