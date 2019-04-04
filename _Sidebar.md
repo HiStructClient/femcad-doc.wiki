@@ -32,6 +32,7 @@
   * [Triggers](https://github.com/HiStructClient/femcad-doc/wiki/Triggers)
 * [Analysis](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Buckling Restraints](https://github.com/HiStructClient/femcad-doc/wiki/Buckling-Restraints)
+  * [Hinges](https://github.com/HiStructClient/femcad-doc/wiki/Hinges)
   * [SteelLib](https://github.com/HiStructClient/femcad-doc/wiki/Steel-Lib)
   * [FEM Analysis](https://github.com/HiStructClient/femcad-doc/wiki/Analysis)
   * [Design situations](https://github.com/HiStructClient/femcad-doc/wiki/Design-situations)
