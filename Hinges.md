@@ -1,4 +1,4 @@
-Since 4.2019, FemCad has possibility to add hinges to beam. The hinge can be fully flexible (Free) or it can have defined stiffness (Semistiff). New hinges are defined via variable FcsHinges in SimpleBeamPartClass.fcs. The basic hinges definitions are:
+Since 4.2019, FemCad has possibility to add hinges to beam. The hinge can be fully flexible (Free) or it can have defined stiffness (Semistiff). New hinges are defined via variable _FcsHingeHead_ and _FcsHingeEnd_ in SimpleBeamPartClass.fcs. The basic hinges definitions are:
 
     Fcs.Beam.Hinge.Nx
     Fcs.Beam.Hinge.Vy
