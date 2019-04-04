@@ -21,6 +21,11 @@ A few predefined hinges are:
     Fcs.Beam.Hinge.Bend   - only My and Mx are free
     Fcs.Beam.Hinge.FreeRotation(bool,bool,bool)
 
-Hinges are then passed to _beam_ as a optional parameter:
+    Hinges are then passed to _beam_ as a optional parameter:
+
+    FcsHinges := Fcs.Beam.Hinges{
+      Head := Fcs.Beam.Hinge.None,
+      End  := Fcs.Beam.Hinge.None,
+    }
 
 beam {b1} type Frame curve {c1} xsection {cross_section1} hinges (FcsHinges)
