@@ -17,13 +17,13 @@ Since 4.2019, FemCad has possibility to add hinges to beam. The hinge can be ful
 Hinges can be added together:
 
     HingeHead := Fcs.Beam.Hinge.Mz + Fcs.Beam.Hinge.My + Fcs.Beam.Hinge.SemiMx(k[Nm/rad])
-(if there are two parameters for one direction, they are added anyway).
+(if there are two parameters for one direction, the more flexible (weaker) wins).
 
 A few predefined hinges are:
 
     Fcs.Beam.Hinge.None
     Fcs.Beam.Hinge.Full   - all the rotations are free
-    Fcs.Beam.Hinge.Bend   - only My and Mx are free
+    Fcs.Beam.Hinge.Bend   - only My and Mz are free
     Fcs.Beam.Hinge.FreeRotation(bool,bool,bool)
     Fcs.Beam.Hinge.Dof.Free
     Fcs.Beam.Hinge.Dof.Stiff
@@ -37,3 +37,25 @@ Hinges are then passed to _beam_ as a optional parameter:
     }
 
 beam {b1} type Frame curve {c1} xsection {cross_section1} hinges (FcsHinges)
+
+There are two predefined shortcuts for beam hinges:
+
+    Fcs.Beam.Hinges.None
+
+equals to
+
+    Fcs.Beam.Hinges{
+      Head := Fcs.Beam.Hinge.None,
+      End  := Fcs.Beam.Hinge.None,
+    }
+
+and
+
+    Fcs.Beam.Hinges.Brace 
+
+equals to
+
+    Fcs.Beam.Hinges{
+      Head := Fcs.Beam.Hinge.Bend,
+      End  := Fcs.Beam.Hinge.Full,
+    }
