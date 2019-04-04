@@ -14,6 +14,11 @@ Since 4.2019, FemCad has possibility to add hinges to beam. The hinge can be ful
     Fcs.Beam.Hinge.SemiMy(k[Nm/rad])
     Fcs.Beam.Hinge.SemiMz(k[Nm/rad])
 
+Hinges can be added together:
+
+    HingeHead := Fcs.Beam.Hinge.Mz + Fcs.Beam.Hinge.My + Fcs.Beam.Hinge.SemiMx(k[Nm/rad])
+(if there are two parameters for one direction, they are added anyway).
+
 A few predefined hinges are:
 
     Fcs.Beam.Hinge.None
