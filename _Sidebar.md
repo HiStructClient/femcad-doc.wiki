@@ -50,6 +50,7 @@
   * [Stupid user mistakes](https://github.com/HiStructClient/femcad-doc/wiki/Stupid-user-mistakes)
   * [How to discover speed issues in the code](https://github.com/HiStructClient/femcad-doc/wiki/Story-:-How-to-discover-speed-issues-in-the-code)
   * [How to run script faster](https://github.com/HiStructClient/femcad-doc/wiki/Story-:-How-to-run-script-faster)
+  * [How to list evaluated variables](https://github.com/HiStructClient/femcad-doc/wiki/How-to-list-evaluated-variables-in-class)
   * [How I got lost in graphical interface when dealing with labels](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-I-got-lost-in-graphical-interface-when-dealing-with-labels)
   * [How to create Bill of material](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-create-Bill-of-material)
   * [How to deal with point transfer between UCS and LCS](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-deal-with-point-transfer-between-local-and-global-coordinate-system)
