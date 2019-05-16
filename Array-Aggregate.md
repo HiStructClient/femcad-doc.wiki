@@ -29,7 +29,8 @@ Aggregate can be used following way
 
 ### Using updater in aggregated part
 
-While using an updater in Aggregate, keep in mind a difference in eager vs lazy evaluation. Using the := sign (lazy) will force the aggregate to store and keep all the iterations, which might cause speed and memory issues. Much more favourable is to use = sign (eager eval.): 
+While using an updater in Aggregate, keep in mind a difference between eager and lazy evaluation.
+Using the := sign (lazy) will force the aggregate to store and keep all the iterations, which might cause speed and memory issues. Much more favourable is to use = sign (eager eval.), aggregate gets updated in every iteration with already calculated values: 
 
     .Aggregate( arr, a,b => a{ Quantity = a.Quantity + b.Quantity }
 
