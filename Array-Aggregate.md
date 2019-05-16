@@ -27,6 +27,12 @@ Aggregate can be used following way
     Ba := [1,2]
     B  := [1,2,3].Aggregate(Ba, ( a, b => a + [b*200] ) )
 
+### Using updater in aggregated part
+
+While using an updater in Aggregate, keep in mind a difference in eager vs lazy evaluation. Using the := sign (lazy) will force the aggregate to store and keep all the iterations, which might cause speed and memory issues. Much more favourable is to use = sign (eager eval.): 
+
+    .Aggregate( arr, a,b => a{ Quantity = a.Quantity + b.Quantity }
+
 ### Using of values from previous iterations
 
 Aggregate is the right tool for more complex iterations - it allows to store data from previous iterations and use them in current iteration (this is where Select fails since we cannot expand arrays in runtime).
