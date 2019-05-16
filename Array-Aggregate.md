@@ -12,7 +12,7 @@ Aggregate can be used following way
 
     [1,2,3,4,5,6,7,8,9]
 
-### Pozor na závorky
+### Mind the brackets
 
     #pokud je v prvním argumentu výraz, tak Aggregate funguje i bez závorek...
     A  := [1,2,3].Aggregate( 2 * [1,2] * 2, a, b => a + [b*200]) 
