@@ -17,6 +17,7 @@
   * [gblock distribution](https://github.com/HiStructClient/femcad-doc/wiki/gblock-distribution)
   * [Fn.histruct.com](https://github.com/HiStructClient/femcad-doc/wiki/Fn.histruct.com)
   * [Draw settings](https://github.com/HiStructClient/femcad-doc/wiki/Draw-settings)
+  * [User roles](https://github.com/HiStructClient/femcad-doc/wiki/User-roles)
 * [Geometry](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Native Entities](https://github.com/HiStructClient/femcad-doc/wiki/Native-Entities)
   * [Beams (and cross-section, so far)](https://github.com/HiStructClient/femcad-doc/wiki/Beams-(-and-cross-section,-so-far))
