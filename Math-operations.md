@@ -5,6 +5,7 @@
 5. [Angle of vectors](#angle-between-two-vectors)
 6. [Equal/Not equal](#equal)
 7. [Convert integer to double](#convert-integer-into-double)
+8. [Remainder of division](#remainder-of-division)
 
 
 ****************************************************
@@ -154,3 +155,11 @@ Sometimes, FemCad cannot handle integers and request doubles. There is a small t
 > <pre> double = integer * 1.0
 
 Result of multiplying anythin by double (1.0) is always double.
+
+## Remainder of division
+
+We can get remainder of division by calling function
+
+     remainder := IEEERemainder(N/D),
+
+where N is numerator and D denominator (dividend)
