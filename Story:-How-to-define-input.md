@@ -115,14 +115,16 @@ For exporting a document I suggest to use the following base function which is "
     ReportExportClassFn := vn, des, hn, img => res.fit.InputItemAction{
         NameSpace            := NameSpace + vn + ".",
         Description          := des,
-        HmtlContent          := hn,
+        HtmlContent          := hn,
         CssStyleClass        := "fcs-parameterItem-inMenuButton",
-        IsReadOnly 		   	:= True,
+        IsReadOnly   := True,
         EditabilityCondition := False,
         ActionName           := "Outputs." + vn,
         NavigationUrl        := "Projects/Report?id=##componentId##&reportName=img }
 
 Note: reportName in navigation URL tells the path to the particular report. In case there are more reportin in the same sub class it can contain something like <i>reportName = building.outputs." + img</i>
+
+Note2: Take care for html vs hmtl typo. In some branches, its corrected, in others it is not.
 
 For exporting a DXF file I suggest to use identical base function, where the difference is in NavigationUrl parameter only:
 
