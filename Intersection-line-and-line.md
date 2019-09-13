@@ -24,8 +24,10 @@ Pokud jsou mimoběžné, tak P1, P2 tvoří příčku
 
 
   public bool AreParallel=>!Exists;
-     public bool AreOrthogonal => Space.IsZero( (B1-A1).GetNormalized() | (B2-A1).GetNormalized(), Space.ZeroCurveParam);
-     public bool AreColinear => AreParallel && Space.IsZeroDistance(Distance);
+
+  public bool AreOrthogonal => Space.IsZero( (B1-A1).GetNormalized() | (B2-A1).GetNormalized(), Space.ZeroCurveParam);
+
+  public bool AreColinear => AreParallel && Space.IsZeroDistance(Distance);
 
 public double Distance;
 
