@@ -1,5 +1,8 @@
 ## List of functions
 1.  [Select](#map-expression-to-array-items)
+X.  [SelectIterate](#Select-iterate)
+X.  [SelectMany](#SelectMany)
+X.  [SelectManyFn](#SelectManyFn)
 2.  [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
 3.  [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
 4.  Order by [one column](#by-one-column) or [more columns](#by-more-columns)
@@ -7,6 +10,7 @@
 6.  [Find](#find-first-occurrence-of-desired-value)
 7.  [Take and Skip](#take-and-skip)
 8.  [Aggregate](#aggregate-value)
+X.  [AggregateIterate](#AggregateIterate)
 9.  [Zip](#combine-arrays-zip)
 10. [ColectBy](#group-by-same-values-collect-buckets)
 11. [Sum, SumItems](#summation) and [CumulativeSums](#cumulative-summation)
@@ -19,14 +23,29 @@
 18. [Array item replacement](#replacement)
 19. [Other](#other)
 
-19. [Other](#other)
-19. [Other](#other)
-19. [Other](#other)
-19. [Other](#other)
+
+
+
+19.  [JoinStrings](#JoinStrings)
+19.  [JoinStringsFn](#JoinStringsFn)
+19.  [JoinStringsWith](#JoinStringsWith)
+19.  [JoinStringsWithFn](#JoinStringsWithFn)
 
 ## Map expression to array items
 > <pre><i>array</i>.<b>Select(</b> item => exp. : <u>any</u> <b>)</b> : <u>array of any</u></pre>
 
+## Select iterate
+
+###There is also index usage in every iteration.
+
+#### Example:
+     [1,1,2,1].SelectIterate(index,x => "index: "+ index.ToString()+", x: "+x.ToString())
+     [
+       "index: 0, x: 1",
+       "index: 1, x: 1",
+       "index: 2, x: 2",
+       "index: 3, x: 1",
+     ]
 ## Maximal value
 
 ### Get maximal value
