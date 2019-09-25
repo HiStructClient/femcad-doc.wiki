@@ -36,7 +36,7 @@ X.  [AggregateIterate](#AggregateIterate)
 
 ## Select iterate
 
-### There is also index usage in every iteration.
+Allows using also index of every iteration.
 
 #### Example:
      [1,1,2,1].SelectIterate(index,x => [index, x].ToString())
