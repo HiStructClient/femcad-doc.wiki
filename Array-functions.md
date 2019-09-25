@@ -36,16 +36,12 @@ X.  [AggregateIterate](#AggregateIterate)
 
 ## Select iterate
 
-###There is also index usage in every iteration.
+### There is also index usage in every iteration.
 
 #### Example:
-     [1,1,2,1].SelectIterate(index,x => "index: "+ index.ToString()+", x: "+x.ToString())
-     [
-       "index: 0, x: 1",
-       "index: 1, x: 1",
-       "index: 2, x: 2",
-       "index: 3, x: 1",
-     ]
+     [1,1,2,1].SelectIterate(index,x => [index, x].ToString())
+     ["[0, 1]", "[1, 1]", "[2, 2]", "[3, 1]"]
+
 ## Maximal value
 
 ### Get maximal value
