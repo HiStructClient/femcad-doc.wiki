@@ -45,6 +45,20 @@ Allows using also index of every iteration.
      ["a", "b", "c", "d"].SelectIterate(id,x => [id, x])
      [[0,"a"],[1,"b"],[2,"c"],[3,"d"]]
 
+## Select many
+
+Takes every sequence item and adds them together. All the items must be an array.
+
+#### Example:
+     [[1,1],[1,1,2],[2,2],[1,1,2,1]].SelectMany()
+     [1,1,1,1,2,2,2,1,1,2,1]
+
+     [[1,1],[1,1,[2]],[2,2],[1,1,2,1]].SelectMany()
+     [1,1,1,1,[2],2,2,1,1,2,1]
+
+     [["a"], ["b"], ["c"], ["d", "e"],["z"]].SelectMany()
+     ["a","b","c","d","e","z"]
+
 ## Maximal value
 
 ### Get maximal value
