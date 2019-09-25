@@ -366,17 +366,17 @@ Adds id of iteration value and returns the last iteration value.
      30
 
      [1.0, 4.0, 4.1, 2.1].AggregateIterate(-3.0,(id,accumulator,value => accumulator-value+id))
-     #-3.0 - 1.0 + 0 = -4.0
-     #-4.0 - 4.0 + 1 = -7.0
-     #-7.0 - 4.1 + 2 = -9.1
-     #-9.1 - 2.1 + 3 = -8.2
+     1# -3.0 - 1.0 + 0 = -4.0
+     2# -4.0 - 4.0 + 1 = -7.0
+     3# -7.0 - 4.1 + 2 = -9.1
+     4# -9.1 - 2.1 + 3 = -8.2
      -8.2
 
      [100, 100, 100, 100].AggregateIterate( 0,(id,accumulator,value => (accumulator+value)*id))
-     0 - (000+100)*0 = 0
-     1 - (000+100)*1 = 100
-     2 - (100+100)*2 = 400
-     3 - (400+100)*3 = 1500
+     0# - (000+100)*0 = 0
+     1# - (000+100)*1 = 100
+     2# - (100+100)*2 = 400
+     3# - (400+100)*3 = 1500
      1500
 
 ## Combine arrays (Zip)
