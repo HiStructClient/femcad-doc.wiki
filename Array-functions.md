@@ -42,8 +42,8 @@ Allows using also index of every iteration.
      [1,1,2,1].SelectIterate(index,x => [index, x].ToString())
      ["[0, 1]", "[1, 1]", "[2, 2]", "[3, 1]"]
 
-     ["a", "b", "c", "d"].SelectIterate(index,x => [index, x].ToString())
-     ["[0, a]","[1, b]","[2, c]","[3, d]"]
+     ["a", "b", "c", "d"].SelectIterate(index,x => [index, x])
+     [[0,"a"],[1,"b"],[2,"c"],[3,"d"]]
 
 ## Maximal value
 
