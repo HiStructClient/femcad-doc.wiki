@@ -2,7 +2,7 @@
 1.  [Select](#map-expression-to-array-items)
 2.  [Select Iterate](#Select-iterate)
 3.  [SelectMany](#Select-many)
-X.  [SelectManyFn](#SelectManyFn)
+4.  [SelectManyFn](#SelectManyFn)
 2.  [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
 3.  [Min](#get-minimal-value), [MinBy](#get-array-item-with-minimal-value) and [IndexOfMin](#get-index-of-minimal-value)
 4.  Order by [one column](#by-one-column) or [more columns](#by-more-columns)
