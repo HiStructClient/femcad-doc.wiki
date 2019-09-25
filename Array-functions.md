@@ -19,6 +19,10 @@
 18. [Array item replacement](#replacement)
 19. [Other](#other)
 
+19. [Other](#other)
+19. [Other](#other)
+19. [Other](#other)
+19. [Other](#other)
 
 ## Map expression to array items
 > <pre><i>array</i>.<b>Select(</b> item => exp. : <u>any</u> <b>)</b> : <u>array of any</u></pre>
