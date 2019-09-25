@@ -59,6 +59,21 @@ Takes every sequence item and adds them together. All the items must be an array
      [["a"], ["b"], ["c"], ["d", "e"],["z"]].SelectMany()
      ["a","b","c","d","e","z"]
 
+
+## SelectManyFn
+
+Sumps up the items changed by lambda function. Every item must be an array.
+
+#### Example:
+     [[1,1],[1,1,2],[2,2],[1,1,2,1]].SelectManyFn(a=>a.Select(x => x + 1))
+     [2,2,2,2,3,3,3,2,2,3,2]
+
+     [["a"], ["b"], ["c"], ["d", "e"],["z"]].SelectManyFn(a=>a.Select( x => x + "1"))
+     ["a1","b1","c1","d1","e1","z1"]
+
+     [ { a := [1] }, { a := [5] }, { a := [10] }].SelectManyFn(i => i.a*100 )
+     [100,500,1000]
+
 ## Maximal value
 
 ### Get maximal value
