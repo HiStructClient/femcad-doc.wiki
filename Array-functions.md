@@ -1,6 +1,6 @@
 ## List of functions
 1.  [Select](#map-expression-to-array-items)
-X.  [SelectIterate](#Select-iterate)
+X.  [Select Iterate](#Select-iterate)
 X.  [SelectMany](#SelectMany)
 X.  [SelectManyFn](#SelectManyFn)
 2.  [Max](#get-maximal-value), [MaxBy](#get-array-item-with-maximal-value) and [IndexOfMax](#get-index-of-maximal-value)
