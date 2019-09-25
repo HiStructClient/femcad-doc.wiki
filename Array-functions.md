@@ -10,7 +10,7 @@
 6.  [Find](#find-first-occurrence-of-desired-value)
 7.  [Take and Skip](#take-and-skip)
 8.  [Aggregate](#aggregate-value)
-X.  [AggregateIterate](#AggregateIterate)
+X.  [AggregateIterate](#Aggregate-iterate)
 9.  [Zip](#combine-arrays-zip)
 10. [ColectBy](#group-by-same-values-collect-buckets)
 11. [Sum, SumItems](#summation) and [CumulativeSums](#cumulative-summation)
@@ -356,6 +356,28 @@ Sumps up the items changed by lambda function. Every item must be an array.
     joinList := indices.Aggregate( [], a, b => a + b )
     print joinList
     | [1,2,3,4,5,6,7,8,9] 
+
+## Aggregate Iterate
+
+Adds id of iteration value and returns the last iteration value.
+
+#### Example:
+     [10, 10, 10].AggregateIterate( 0,(id,accumulator,value => accumulator+value))
+     30
+
+     [1.0, 4.0, 4.1, 2.1].AggregateIterate(-3.0,(id,accumulator,value => accumulator-value+id))
+     #-3.0 - 1.0 + 0 = -4.0
+     #-4.0 - 4.0 + 1 = -7.0
+     #-7.0 - 4.1 + 2 = -9.1
+     #-9.1 - 2.1 + 3 = -8.2
+     -8.2
+
+     [100, 100, 100, 100].AggregateIterate( 0,(id,accumulator,value => (accumulator+value)*id))
+     0 - (000+100)*0 = 0
+     1 - (000+100)*1 = 100
+     2 - (100+100)*2 = 400
+     3 - (400+100)*3 = 1500
+     1500
 
 ## Combine arrays (Zip)
 > <pre><i>array1</i>.<b>Zip(</b> array2: <u>array</u>, ( array1Item, array2Item => exp. : <u>any</u> <b>)</b> : <u>array</u></pre>
