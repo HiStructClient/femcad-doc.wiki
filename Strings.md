@@ -133,3 +133,13 @@ When you need to convert array of values to one string with values separated by 
        ?( array.Aggregate( [], a, b => a + ( ", " + b ) ).Substring(4) )
        :(Fcs.Exception.Throw( "Array must have at least one string." ) ) )
 (the function is available in FcsFunctions (branch Deve-TB in fcs-HBC repos.)
+
+### Join strings
+
+     ["Hi","my","friend"].JoinStrings()
+     "Himyfriend"
+
+19.  [JoinStrings](#JoinStrings)
+19.  [JoinStringsFn](#JoinStringsFn)
+19.  [JoinStringsWith](#JoinStringsWith)
+19.  [JoinStringsWithFn](#JoinStringsWithFn)
