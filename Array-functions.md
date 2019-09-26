@@ -55,7 +55,7 @@ Takes every sequence item and adds them together. All the items must be an array
 
 ## SelectManyFn
 
-Sumps up the items changed by lambda function. Every item must be an array.
+Sumps up the items changed by lambda function. Every result of lambda expresion must be an array.
 
 #### Example:
      [[1,1],[1,1,2],[2,2],[1,1,2,1]].SelectManyFn(a=>a.Select(x => x + 1))
