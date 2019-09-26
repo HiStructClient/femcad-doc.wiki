@@ -40,7 +40,7 @@ Allows using also index of every iteration.
 
 ## Select many
 
-Takes every sequence item and adds them together. All the items must be an array. Note: the same result is obtained by using function .Sum, however, SelectMany is recomended because it is much faster. SelectMany is based on extensioning memory slot size instead of creating new memory slot for every new item. This way there is only one memory usage instead of one for every expansion of array.
+Takes every sequence item and adds them together. All the items must be an array. Note: the same result is obtained by using function .Sum. However, SelectMany is recomended because it is much faster. SelectMany is based on extensioning memory slot size instead of creating new memory slot for every new item. This way there is only one memory usage instead of one for every expansion of array.
 
 #### Example:
      [[1,1],[1,1,2],[2,2],[1,1,2,1]].SelectMany()
