@@ -35,12 +35,12 @@ Allows using also index of every iteration.
      [1,1,2,1].SelectIterate(index,x => [index, x].ToString())
      ["[0, 1]", "[1, 1]", "[2, 2]", "[3, 1]"]
 
-     ["a", "b", "c", "d"].SelectIterate(id,x => [id, x])
+     ["a", "b", "c", "d"].SelectIterate(index,x => [index, x])
      [[0,"a"],[1,"b"],[2,"c"],[3,"d"]]
 
 ## Select many
 
-Takes every sequence item and adds them together. All the items must be an array.
+Takes every sequence item and adds them together. All the items must be an array. Note: the same result is obtained by using function .Sum, however, SelectMany is recomended because it is much faster. SelectMany is based on extensioning memory slot size instead of creating new memory slot for every new item. This way there is only one memory usage instead of one for every expansion of array.
 
 #### Example:
      [[1,1],[1,1,2],[2,2],[1,1,2,1]].SelectMany()
@@ -352,20 +352,20 @@ Sumps up the items changed by lambda function. Every item must be an array.
 
 ## Aggregate Iterate
 
-Adds id of iteration value and returns the last iteration value.
+Adds index of iteration value and returns the last iteration value.
 
 #### Example:
-     [10, 10, 10].AggregateIterate( 0,(id,accumulator,value => accumulator+value))
+     [10, 10, 10].AggregateIterate( 0,(index,accumulator,value => accumulator+value))
      30
 
-     [1.0, 4.0, 4.1, 2.1].AggregateIterate(-3.0,(id,accumulator,value => accumulator-value+id))
+     [1.0, 4.0, 4.1, 2.1].AggregateIterate(-3.0,(index,accumulator,value => accumulator-value+index))
      1# -3.0 - 1.0 + 0 = -4.0
      2# -4.0 - 4.0 + 1 = -7.0
      3# -7.0 - 4.1 + 2 = -9.1
      4# -9.1 - 2.1 + 3 = -8.2
      -8.2
 
-     [100, 100, 100, 100].AggregateIterate( 0,(id,accumulator,value => (accumulator+value)*id))
+     [100, 100, 100, 100].AggregateIterate( 0,(index,accumulator,value => (accumulator+value)*index))
      0# - (000+100)*0 = 0
      1# - (000+100)*1 = 100
      2# - (100+100)*2 = 400
