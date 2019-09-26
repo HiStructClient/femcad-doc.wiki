@@ -18,6 +18,29 @@ gives
 
     C := "First name, Last name"
 
+### Join strings
+
+     ["Hi","my","friend"].JoinStrings()
+     "Himyfriend"
+
+### Join strings with
+
+     ["Hi","my","friend"].JoinStringsWith(" ")
+     "Hi my friend"
+
+### Join strings fn
+     strAr =  ["Hi","my","friend"]
+     idxAr  = [1,0,1,0,2]
+     idxAr.JoinStringsFn(i=>strAr[i])
+     "myHimyHifriend"
+
+### Join strings with fn
+     strAr =  ["Hi","my","friend"]
+     idxAr  = [1,0,1,0,2]
+     idxAr.JoinStringsWithFn("-",i=>strAr[i])
+     "my-Hi-my-Hi-friend"
+
+
 ### Convert double into string
 
 > <pre> <i>array</i>.ToString(<i>digits wanted</i>)
@@ -134,10 +157,7 @@ When you need to convert array of values to one string with values separated by 
        :(Fcs.Exception.Throw( "Array must have at least one string." ) ) )
 (the function is available in FcsFunctions (branch Deve-TB in fcs-HBC repos.)
 
-### Join strings
 
-     ["Hi","my","friend"].JoinStrings()
-     "Himyfriend"
 
 19.  [JoinStrings](#JoinStrings)
 19.  [JoinStringsFn](#JoinStringsFn)
