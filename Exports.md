@@ -1,4 +1,4 @@
-HiStruct is capable of creating an export files.
+HiStruct is capable of creating export files.
 
 ...
 
