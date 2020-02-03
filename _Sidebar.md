@@ -46,6 +46,7 @@
     * [Preview of final HTML](https://github.com/HiStructClient/femcad-doc/wiki/Document#preview-of-final-html)
     * [Bootstrap icons](https://github.com/HiStructClient/femcad-doc/wiki/Document#bootstrap-in-document)
   * [VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/VariableSymbol)
+  * [Exports](https://github.com/HiStructClient/femcad-doc/wiki/Exports)
 * [Stories](https://github.com/HiStructClient/femcad-doc/wiki/Stories-:-How-to-....)
   * [FAQ](https://github.com/HiStructClient/femcad-doc/wiki/faq)
   * [Stupid user mistakes](https://github.com/HiStructClient/femcad-doc/wiki/Stupid-user-mistakes)
