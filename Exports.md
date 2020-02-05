@@ -3,10 +3,15 @@ HiStruct is capable of creating export files.
 ...
 
 From Visual code, its possible to generate exported files with the help of _#fli_report VariableName_ command.
-
-    DxfSettings            = Fcs.Dxf.ExportSettings{ 
-          ExportHierarchy = False,
-          PreserveHierarchy = (
+    imgDXFClassUpdate := Fcs.Presentation.DxfUpdateRenderer{
+        Model                   = drawingClass.Fcm,
+        DrawSettingsFile        = Fcm.GetFileNamePath("OverviewDrw.fcsdrs") ,
+        ProjectionSettingsFile  = Fcm.GetFileNamePath("OverviewDrwX.fcsdrv"),
+        TemplateDxfFile         = Fcm.GetFileNamePath("dxf_templates\A3_TEMPLATE_SILO_R2000.dxf"),
+        AutoZoom                = True,
+        DxfSettings             = Fcs.Dxf.ExportSettings{ 
+        ExportHierarchy         = False,
+        PreserveHierarchy = (
              "gbOpenings"
              + ";;gbMainBuildingBaseShapeModel"
              + ";;gbBuildingExtensionsBaseShapeModels"
@@ -22,3 +27,4 @@ From Visual code, its possible to generate exported files with the help of _#fli
              + ";;gbXyMark"
           ),
        },
+    #fli_dxf imgDXFClassUpdate
