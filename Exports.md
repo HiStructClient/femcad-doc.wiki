@@ -1,5 +1,13 @@
 HiStruct is capable of creating export files.
 
+# Scia Engineer export
+These files need to be maintained:
+* EsaEmpty.esa (stored in .fcs files) - need to have exported sections, layers, materials etc.
+* EsaCssExport.xml - needs to be exported from EsaEmpty.esa:
+* * Tools -> XML IO Document -> New -> Libraries/Cross-sections -> right click on Table composer -> delete everything except Name -> Filtr All -> Export button -> save as .xml
+* F2e_CssMapping.xml - a conversion from fcs naming to esa naming is defined here
+* EsaLayersExport.xml - can be also exported from EsaEmpty.esa
+
 ...
 
 ExportHiearchy allows to set the level of objects assembled into blocks.
