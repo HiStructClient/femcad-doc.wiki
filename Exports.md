@@ -1,6 +1,6 @@
 HiStruct is capable of creating export files.
 
-# Scia Engineer export
+## Scia Engineer export
 These files need to be maintained:
 * EsaEmpty.esa (stored in .fcs files) - need to have exported sections, layers, materials etc.
 * EsaCssExport.xml - needs to be exported from EsaEmpty.esa:
@@ -9,6 +9,7 @@ These files need to be maintained:
 * EsaLayersExport.xml - can be also exported from EsaEmpty.esa
 
 ...
+## DXF export
 
 ExportHiearchy allows to set the level of objects assembled into blocks.
 
