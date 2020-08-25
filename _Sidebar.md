@@ -39,6 +39,8 @@
   * [Design situations](https://github.com/HiStructClient/femcad-doc/wiki/Design-situations)
   * [FEM Post-processing](https://github.com/HiStructClient/femcad-doc/wiki/FEM-Post-processing)
   * [EnSimpleBeamDesign](https://github.com/HiStructClient/femcad-doc/wiki/EnSimpleBeamDesign)
+  * [Connect rules](https://github.com/HiStructClient/femcad-doc/wiki/Connect-rules)
+
 * [Output](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Document](https://github.com/HiStructClient/femcad-doc/wiki/Document)
     * [Images](https://github.com/HiStructClient/femcad-doc/wiki/Document#images)
