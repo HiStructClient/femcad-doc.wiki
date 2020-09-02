@@ -1,5 +1,5 @@
 Its possible to display internal forces in document or image. The forces can be printed out with the help of Result Monitors.
-Result monitor is defined with Fcs.Analysis.ResultMonitor.New(loadCase, monitoredValue, structureSelector). One monitor can display more values at once - to do that, include more ResultMonitors in the array.
+Result monitor is defined with `Fcs.Analysis.ResultMonitor.New(loadCase, monitoredValue, structureSelector)`. One monitor can display more values at once - to do that, include more ResultMonitors in the array.
 
 To print out the monitor through ImageRenderer, define Fcs model with gblocks, .fcsdrs and .fcsdrv files, and a string referencing the ResultMonitor.
 
