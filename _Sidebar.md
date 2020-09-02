@@ -40,7 +40,7 @@
   * [FEM Post-processing](https://github.com/HiStructClient/femcad-doc/wiki/FEM-Post-processing)
   * [EnSimpleBeamDesign](https://github.com/HiStructClient/femcad-doc/wiki/EnSimpleBeamDesign)
   * [Connect rules](https://github.com/HiStructClient/femcad-doc/wiki/Connect-rules)
-
+  * [Result Monitors](https://github.com/HiStructClient/femcad-doc/wiki/Result-Monitors-(internal-forces))
 * [Output](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Document](https://github.com/HiStructClient/femcad-doc/wiki/Document)
     * [Images](https://github.com/HiStructClient/femcad-doc/wiki/Document#images)
