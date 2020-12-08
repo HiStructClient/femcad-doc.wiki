@@ -4,6 +4,7 @@ Triggers are used to control particular action and initiate another action if ne
     
     <pre> trigger_constraint := {
         Variable := <i>variable to be affected</i>,
+        VariableScope := "global" / "local" / "fromconstraint",   # optional parameter, defines whether the variable is local or global
         Condition := <i>bool</i>,
         Init := <i>variable to be initialized</i>,
         Explanation := <i>text displayed</i>
