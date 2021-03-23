@@ -3,6 +3,20 @@ Result monitor is defined with `Fcs.Analysis.ResultMonitor.New(loadCase, monitor
 
 To print out the monitor through ImageRenderer, define Fcs model with gblocks, .fcsdrs and .fcsdrv files, and a string referencing the ResultMonitor.
 
+
+    ShellResultMonitors := loadCase => {
+       #                                          lc,              internal force,      selector
+       nx   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.nx,  Fcs.Assembly.All) ],
+       ny   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.ny,  Fcs.Assembly.All) ],
+       nxy  := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.nxy, Fcs.Assembly.All) ],
+       mx   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.mx,  Fcs.Assembly.All) ],   
+       my   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.my,  Fcs.Assembly.All) ],
+       mxy  := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.mxy, Fcs.Assembly.All) ],
+       vx   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.vxy, Fcs.Assembly.All) ],
+       vy   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.vy,  Fcs.Assembly.All) ],
+       # ... and more
+    }
+
     BeamResultMonitors := loadCase => {
        #                                          lc,              internal force,      selector
        N   := [ Fcs.Analysis.ResultMonitor.New(loadCase, Fcs.Analysis.Result.Beam.N,  Fcs.Assembly.AllBeams) ],
