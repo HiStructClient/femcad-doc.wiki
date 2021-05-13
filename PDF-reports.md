@@ -23,3 +23,69 @@ You can define the paper size of pdf in the projection settings file (*.fcsdrv) 
 |     A2     | 1190    | 1684    |
 |     A1     | 1684    | 2380    |
 |     A0     | 2380    | 3368    |
+
+## PDF image with template
+
+There are many options have to define template of image. Template is always on the backgroud of the new generated image. For image with template you must  use `Fcs.Presentation.ImageUpdateRenderer` instead of `Fcs.Presentation.ImageRenderer` and set up the `TemplateRenderer` or `TemplateContent` property, see next examples. 
+
+Template from different image:
+```
+pdfImageTemplate = Fcs.Presentation.ImageRenderer{
+   Model                   = testTemplate.Fcm,
+   DrawSettingsFile        = Fcm.GetFileNamePath("TestTemplate.fcsdrs"),
+   ProjectionSettingsFile  = Fcm.GetFileNamePath("TestTemplate.fcsdrv"),
+   AutoZoom                = True,
+   Padding                 = 0.1,
+   LineThicknessMutiplayer = 0.1,
+}
+
+pdfImageWithImageTemplate = Fcs.Presentation.ImageUpdateRenderer{
+   Model                  = testArea.Fcm,
+   DrawSettingsFile       = Fcm.GetFileNamePath("TestArea.fcsdrs"),
+   ProjectionSettingsFile = Fcm.GetFileNamePath("TestArea.fcsdrv"),
+   AutoZoom               = True,
+   TemplateRenderer       = pdfImageTemplate,
+}
+```
+
+Template from Telerik report:
+```
+telerikReport = Fcs.Reporting.Merge.Template{
+   TemplatePath = Fcm.GetFileNamePath( "../General/TelerikReportTemplates/A4template.trdx" ),
+   Content = [{
+      LeadInfoCompanyName = companyName,
+      LeadInfoBuildingLocation = buildingLocation,
+   }]
+}
+
+pdfImageWithTelerikTemplate = Fcs.Presentation.ImageUpdateRenderer{
+   Model                   = testImageModel.Fcm,
+   DrawSettingsFile        = Fcm.GetFileNamePath("testImageModel.fcsdrs"),
+   ProjectionSettingsFile  = Fcm.GetFileNamePath("testImageModel.fcsdrv"),
+   AutoZoom                = True,
+   Padding                 = 0.03,
+   LineThicknessMutiplayer = 0.1,
+   TemplateContent         = Fcs.Reporting.ContentDefinition.Merge{
+      Type = "PDF",
+      Document = telerikReport,
+   },
+}
+```
+
+Template from PDF file:
+```
+pdfTemplateFile = Fcs.Reporting.ContentDefinition.File{
+   Type = "PDF",
+   Path = Fcm.GetFileNamePath( "../General/A4template.pdf" ),
+}
+
+pdfImageWithFileTemplate = Fcs.Presentation.ImageUpdateRenderer{
+   Model                   = testImageModel.Fcm,
+   DrawSettingsFile        = Fcm.GetFileNamePath("testImageModel.fcsdrs"),
+   ProjectionSettingsFile  = Fcm.GetFileNamePath("testImageModel.fcsdrv"),
+   AutoZoom                = True,
+   Padding                 = 0.03,
+   LineThicknessMutiplayer = 0.1,
+   TemplateContent         = pdfTemplateFile,
+}
+```
