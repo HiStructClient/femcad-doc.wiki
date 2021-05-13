@@ -13,7 +13,7 @@ imagePdf = Fcs.Presentation.ImageRenderer{
 }
 ```
 
-You can define the paper size of pdf in the projection settings file (*.fcsdrv) of `ImageRenderer` by `xSize` and `ySize` properties. Standard paper sizes are in the following table, so the dimensions are for paper at portrait orientation, and for landscape orientation, you can swap x and y values.
+You can define the paper size of pdf in the projection settings file (*.fcsdrv) of `ImageRenderer` by `xSize` and `ySize` properties. Standard paper sizes are in the following table, so the dimensions are for paper at portrait orientation, and for landscape orientation, you can swap x and y values. Dimesions are in PostScript points (1/72 inch, always rounded off), conversion formula: `Ceil( dimensionInMM * 72 / 25.4 )`.
 
 | Paper size | `xSize` | `ySize` |
 |------------|---------|---------|
