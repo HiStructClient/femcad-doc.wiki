@@ -89,3 +89,52 @@ pdfImageWithFileTemplate = Fcs.Presentation.ImageUpdateRenderer{
    TemplateContent         = pdfTemplateFile,
 }
 ```
+
+## PDF Telerik report
+
+There is two ways which you can define telerik pdf report, the old way is definition in reports.fcscdx:
+```
+{
+   "Name": "SummaryReport",
+   "HumanNameKey": "MainReportsSummaryName",
+   "DescriptionKey": "MainReportsSummaryDescription",
+   "TelerikReportTemplateFile": "ProjectSummary.trdx",
+   "ViewNamesFilter": [ "ViewAxoXposYnegOutput" ]
+}
+```
+
+The new was is report definition in fcs files:
+```
+telerikReport = Fcs.Reporting.Merge.Template{
+   TemplatePath = Fcm.GetFileNamePath( "template.trdx" ),
+   Content = [
+      Fcs.Reporting.Merge.Value{ Name = "CompanyName", Value = "Testing Company Name" },
+      Fcs.Reporting.Merge.Value{ Name = "BuildingLocation", Value = "Testing Building Location" },
+      {
+         subClass = {
+            a = 1,
+            b = 5,
+         },
+      },
+      {
+         View = {
+            Image = Fcs.Reporting.ContentDefinition.Image{
+               Type = "PNG",
+               Image = myImageRenderer,
+            },
+         },
+      },
+      Fcs.Reporting.Merge.Table{
+         Name = "MyTable",
+         Keys = ["A", "B", "C"],
+         Rows = [
+            [ "a1", "b1", "c1" ],
+            [ "a2", "b2", "c2" ],
+            [ "a3", "b3", "c3" ],
+         ],
+      }
+   ]
+}
+```
+
+
