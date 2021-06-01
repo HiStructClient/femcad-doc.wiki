@@ -27,7 +27,6 @@
   * [Geometry Intersection LineAndPlane](https://github.com/HiStructClient/femcad-doc/wiki/Geometry-Intersection-LineAndPlane)
   * [Point and Area Intersection](https://github.com/HiStructClient/femcad-doc/wiki/Point-and-Area-Intersection)
   * [Area and solid layers](https://github.com/HiStructClient/femcad-doc/wiki/Area-and-solid-layers-(colors-etc.))
-
   * [How to deal with point transfer between UCS and LCS](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-deal-with-point-transfer-between-local-and-global-coordinate-system)
 * [Input](https://github.com/HiStructClient/femcad-doc/wiki)
   * [How to define input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)
