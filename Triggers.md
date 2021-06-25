@@ -59,13 +59,13 @@ MakeDinner_Trigger = {
 
 ## Link To Scene
 
-You can add link to any selectable scene object into trigger explanation message. Here is general format of link:
+You can add a link to any selectable scene object into the trigger explanation message. Here is the general format of the link:
 
 <pre>
 &lt;a href="hscene://currentView?selector=<i><b>model.path</b></i>" <b>[select]</b> &gt;Link Text&lt;/a&gt;
 </pre>
 
-Where the `model.path` is any path to selectable model part. The `select` is an optional argument, if specified, the object will be selected at the trigger is done. The model path must be defined in `CmpMap.fcscdx`. The `Link Text` is any messsage to client. Example:
+Where the `model.path` is any path to selectable model part. The `select` is an optional argument, and if specified, the object will be selected at the trigger is done. The model path must be defined in `CmpMap.fcscdx`. The `Link Text` is any message to the client notification. Example:
 
 ```
 addSiloTrigger = { 
