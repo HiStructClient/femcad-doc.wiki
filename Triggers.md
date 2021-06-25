@@ -56,15 +56,16 @@ MakeDinner_Trigger = {
 * if the trigger is linked to an input item (integer, double, string, ..), the user input is applied before evaluation of constraints
 * constraints can modify only values referenced by any input item. If you need to update any other value you need to create a hidden input item for it
 
+
 ## Link To Scene
 
-You can add link to any selectable scene object into explanation message. General format of link is:
+You can add link to any selectable scene object into trigger explanation message. Here is general format of link:
 
 <pre>
 &lt;a href="hscene://currentView?selector=<i><b>model.path</b></i>" <b>[select]</b> &gt;Link Text&lt;/a&gt;
 </pre>
 
-Where `model.path` is any path to selectable model part. The `select` is an optional argument, if specified, the object will be selected at the trigger is done. The model path must be defined in `CmpMap.fcscdx`. The `Link Text` is any messsage to client. Example:
+Where the `model.path` is any path to selectable model part. The `select` is an optional argument, if specified, the object will be selected at the trigger is done. The model path must be defined in `CmpMap.fcscdx`. The `Link Text` is any messsage to client. Example:
 
 ```
 addSiloTrigger = { 
