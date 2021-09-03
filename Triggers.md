@@ -87,3 +87,8 @@ addSiloTrigger = {
    ],
 }
 ```
+
+## VariableScope
+
+A parameter VariableScope can be set for the constraint. With VariableScope = "global", the path to the variable being changed is taken as global, instead of local within InputType.
+
