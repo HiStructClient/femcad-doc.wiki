@@ -140,7 +140,8 @@ _description to be added...._
 ## 5. Refreshing of 3D scene and Input page
 There is a possibility to define the InvalidationScope and SceneInvalidationScope. The options are:
 
-InvalidationScope = Global or empty ""; Item 
+    InvalidationScope = "Global" or ""; Item 
+
 - Global or empty automaticaly do validate the whole input page
 - Item changes only the input item itself, it does not affect the other input items
 
