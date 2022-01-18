@@ -140,7 +140,7 @@ _description to be added...._
 ## 5. Refreshing of 3D scene and Input page
 There is a possibility to define the InvalidationScope and SceneInvalidationScope. This help in user interaction with HiStruct, the delay time is much smaller and user does not have to wait for the input page (or scene) to update. The options are:
 
-    `InvalidationScope = "Global" or ""; "Item"`
+    InvalidationScope = "Global" or ""; "Item"
 
 - Global or empty automaticaly do validate the whole input page
 - Item changes only the input item itself, it does not affect the other input items
