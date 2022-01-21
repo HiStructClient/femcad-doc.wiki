@@ -54,15 +54,19 @@ Separate file (usually) defines the input page on HiStruct. Basic item is a clas
 ### 4.1 Input Item Class
 
     InputPageSheeting := res.fit.InputItemClass{
-        NameSpace    := NameSpace + "InputPageSheeting.",
-        HumanName    := "Sheeting",
-        ClassItems   := [
+        NameSpace     := NameSpace + "InputPageSheeting.",
+        HumanName     := "Sheeting",
+        PvcNeedsBreak := True,
+        ClassItems    := [
             InputVariants,
             PanelDefinition]
 
 Class is basically a chapter that brings title to following list of inputs. Its children (= ClassItems) can be any input item, including another class if necessary.
 
-**Note:** Namespace is a property that is repeatedly used in all input items. It serves to define path to the particular variable. Therefore is it necessary to type it every time and keep the habit of composing previous Namespace + variable name ended with a dot (in brackets).
+**Note 1:** Namespace is a property that is repeatedly used in all input items. It serves to define path to the particular variable. Therefore is it necessary to type it every time and keep the habit of composing previous Namespace + variable name ended with a dot (in brackets).
+
+**Note 2:** Notice the PvcNeedsBreak property. This defines whether the InputItemClass will have its inner variables updated in PVC. If set to False, the InputItemClass might be vanile after user input is saved to PVC.
+
 
 ### 4.2 Input Item List
 
