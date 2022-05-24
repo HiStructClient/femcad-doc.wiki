@@ -73,6 +73,15 @@ lcsOne = <b>GCS.Tx</b>(1)<b>.Ty</b>(2)<b>.Tz</b>(3)
 lcsTwo = <b>GCS.Rx</b>(PI/2)<b>.Ry</b>(PI)<b>.Rz</b>(-PI/4)
 </pre>
 
+
+### LCS by two points
+<pre>
+lcsThree = FCS.Geometry.Tools.CreateDefaultLcsByTwoPoints( 
+   Fcs.Geometry.Point3D( 0,  0,  0 ) , 
+   Fcs.Geometry.Point3D( Fx,  Fy,  Fz ) 
+)
+</pre>
+
 ## Curve
 
 ### Line
