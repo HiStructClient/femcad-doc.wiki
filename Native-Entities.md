@@ -75,11 +75,21 @@ lcsTwo = <b>GCS.Rx</b>(PI/2)<b>.Ry</b>(PI)<b>.Rz</b>(-PI/4)
 
 
 ### LCS by two points
+Creates Lcs with direction of X axis defined by two points:
 <pre>
 lcsThree = FCS.Geometry.Tools.CreateDefaultLcsByTwoPoints( 
-   Fcs.Geometry.Point3D( 0,  0,  0 ) , 
-   Fcs.Geometry.Point3D( Fx,  Fy,  Fz ) 
+   Fcs.Geometry.Point3D( 0,  0,  0 ) ,   # origin point
+   Fcs.Geometry.Point3D( Fx,  Fy,  Fz )  # point in X axis direction
 )
+</pre>
+
+Creates Lcs with two points and Z axis vector:
+<pre>
+lcsFour = FCS.Geometry.Tools.CreateDefaultLcsByTwoPointsAndZ( 
+   Fcs.Geometry.Point3D( 0,  0,  0 ), # origin point
+   Fcs.Geometry.Point3D( 0,  1,  0 ), # point in X axis direction
+   GCS.Axes.Z,                        # Z axis direction
+)  
 </pre>
 
 ## Curve
