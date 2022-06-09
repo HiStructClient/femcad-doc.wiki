@@ -57,6 +57,18 @@ MakeDinner_Trigger = {
 * constraints can modify only values referenced by any input item. If you need to update any other value you need to create a hidden input item for it
 
 
+## Global trigger with instance indexes
+
+With nested input types inside of the model, there might be a need for HiStruct driven action on different input item (type) object. 
+
+<pre>
+   ValidationTrigger = (
+      "<site.construct.silos.inputs[%item]>"
+      + "site.construct.generatorsTriggers.siloGeneratorTriggers_Fn(%item)"
+   ),
+</pre>
+
+
 ## Link To Scene
 
 You can add a link to any selectable scene object into the trigger explanation message. Here is the general format of the link:
