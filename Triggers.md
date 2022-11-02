@@ -63,10 +63,11 @@ With nested input types inside of the model, there might be a need for HiStruct 
 
 <pre>
    ValidationTrigger = (
-      "<site.construct.silos.inputs[%item]>site.construct.siloGeneratorTriggers_Fn(%item)"
+      "< site.construct.silos.inputs[%item] >site.construct.siloGeneratorTriggers_Fn(%item)"
    ),
 </pre>
 
+NO EMPTY SPACES IN THE STRING!!!
 The expresion in <> brackets defines the global path to the current item with % sign refering to the index name. The rest of the string calls a trigger function with index as an argument. There can be more indexes in the expresion (thats why the naming is needed).
 
 ## Link To Scene
