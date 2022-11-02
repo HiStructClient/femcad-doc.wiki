@@ -63,7 +63,7 @@ With nested input types inside of the model, there might be a need for HiStruct 
 
 <pre>
    ValidationTrigger = (
-      "< site.construct.silos.inputs[%item] >site.construct.siloGeneratorTriggers_Fn(%item)"
+      "&lt;site.construct.silos.inputs[%item]&gt;site.construct.siloGeneratorTriggers_Fn(%item)"
    ),
 </pre>
 
