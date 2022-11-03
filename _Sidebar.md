@@ -32,6 +32,7 @@
   * [How to define input](https://github.com/HiStructClient/femcad-doc/wiki/Story:-How-to-define-input)
   * [InputItemArray with False EditableCount](https://github.com/HiStructClient/femcad-doc/wiki/InputItemArray-with-False-EditableCount)
   * [Triggers](https://github.com/HiStructClient/femcad-doc/wiki/Triggers)
+  * [Drag&Drop](https://github.com/HiStructClient/femcad-doc/wiki/Drag&Drop)
 * [Analysis](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Buckling Restraints](https://github.com/HiStructClient/femcad-doc/wiki/Buckling-Restraints)
   * [Hinges](https://github.com/HiStructClient/femcad-doc/wiki/Hinges)
