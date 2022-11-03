@@ -11,7 +11,14 @@ interface ITransformationDefinition {
     z: [number, number, number];
     snap?: {
         id?: string,
-        targetFilter?: string[]
+        targetFilter?: string[],
+        customSnapLines?: [number, number, number][][],
+    };
+    visualConfig?: {
+        disableRealTimeTranslate?: boolean,
+        disableRealTimeScale?: boolean,
+        disableRealTimeRotate?: boolean,
+        editMode?: "disabled" | "simple" | "advanced",
     };
 }
 
@@ -29,5 +36,5 @@ interface ITransformation {
     direction?: number[];
 }
 
-type TransformationType = "translateX" | "translateY" | "translateZ" | "scaleX" | "scaleY" | "scaleZ" | "translate"; // "rotate"
+type TransformationType = "translateX" | "translateY" | "translateZ" | "scaleX" | "scaleY" | "scaleZ" | "translate";
 ```
