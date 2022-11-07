@@ -100,6 +100,7 @@ interface ITransformation {
 type TransformationType = "translateX" | "translateY" | "translateZ" | "scaleX" | "scaleY" | "scaleZ" | "translate";
 ```
 
+## Description of parameters
 ### Transformation
 
 #### `type`
