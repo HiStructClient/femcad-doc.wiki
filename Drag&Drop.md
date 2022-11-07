@@ -181,7 +181,11 @@ The format supports not only lines defined by two vertices, but also solitary po
 ## `visualConfig`
 
 ### `editMode`
-"disabled" | "simple" | "advanced"
+
+Available values:
+* `"disabled"`: Disables the ability to direct edit the object. Has the same consequences as removing all transformations. It is still possible to snap to this object (if snap is properly defined).
+* `"simple"`: Turns on simple drag&drop capability for the object. Click-and-release is disallowed. Text input is dissallowed. Move is started by dragging edit box. Scale is started by dragging the scale handle. Scale handles are located only in bounding box corners (optimized for editing opennings where the edited object is embedded inside other object). This is __default__ value (if not `editMode` is specified).
+* `"advanced"`
 
 ### `disableRealTimeTranslate`
 ### `disableRealTimeScale`
