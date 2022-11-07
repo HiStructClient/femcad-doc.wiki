@@ -181,10 +181,8 @@ The format supports not only lines defined by two vertices, but also solitary po
 ## `visualConfig`
 
 ### `editMode`
+"disabled" | "simple" | "advanced"
+
 ### `disableRealTimeTranslate`
 ### `disableRealTimeScale`
-
-        editMode?: "disabled" | "simple" | "advanced",
-        disableRealTimeTranslate?: boolean,
-        disableRealTimeScale?: boolean,
-        disableRealTimeRotate?: boolean,
+### `disableRealTimeRotate`
