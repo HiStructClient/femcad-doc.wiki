@@ -101,7 +101,9 @@ type TransformationType = "translateX" | "translateY" | "translateZ" | "scaleX" 
 ```
 
 ## Description of parameters
-### Transformation
+
+### `transformations`
+List of available transformations for current object.
 
 #### `type`
 Specifies type of the transformation that is allowed for object. Can have one of the following values:
@@ -130,17 +132,26 @@ The current value of the parameter in scene units. It is optional. If not define
 #### `step`
 If step parameter is defined, the value of transformation is rounded to the closest multiple of step value. Step must be defined in scene units. The base value from which the step is applied is the current value of the input parameter before the transformation is applied.
 
-### `min`
+#### `min`
 The min value for the input parameter in scene units.
 
-### `max`
+#### `max`
 The max value for the input parameter in scene units.
 
-### `useMinMax` __[obsolete]__
+#### `useMinMax` __[obsolete]__
 This parameter was used to indicate that the `min` and `max` parameter should be taken into account. But it is now ignored. `min` and `max` are ignored if they are ommited from definition (are undefined or null).
 
-### `snapingOrdValues`
+#### `snapingOrdValues`
 The array of values of the input parameter that should be snapped to. The values must be in scene units. `snapingOrdValues` is currently implemented only for `translate`, `translateX`, `translateY` and `translateZ` transforms. It is ignored for scale transforms.
 
-### `direction`
+#### `direction`
 The direction of the transformation. Currently only relevant for general `translate` transform. Should be unit vector in __global (scene)__ coordinate system.
+
+### `snap`
+Configuration of snapping to other draggable objects.
+
+#### `id`
+Name of current snap group. Can be arbitrary unique string. Is is used to identify the ability to snap to this object in other object's snap target filter. Must be defined for snapping to work.
+
+#### `targetFilter`
+#### `customSnapLines`
