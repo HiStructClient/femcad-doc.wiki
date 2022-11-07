@@ -1,4 +1,4 @@
-## Dragging info object example
+# Dragging info object example
 ```
 draggingInfo = {
    # list of available transformations
@@ -61,7 +61,7 @@ draggingInfo = {
 }
 ```
 
-## Data model
+# Data model
 
 ```ts
 interface ITransformationDefinition {
@@ -100,12 +100,12 @@ interface ITransformation {
 type TransformationType = "translateX" | "translateY" | "translateZ" | "scaleX" | "scaleY" | "scaleZ" | "translate";
 ```
 
-## Description of parameters
+# Description of parameters
 
-### `transformations`
+## `transformations`
 List of available transformations for current object.
 
-#### `type`
+### `type`
 Specifies type of the transformation that is allowed for object. Can have one of the following values:
 * `"translateX"`: Move in x axis (object LCS)
 * `"translateY"`: Move in y axis (object LCS)
@@ -115,10 +115,10 @@ Specifies type of the transformation that is allowed for object. Can have one of
 * `"scaleY"`: Resize in y axis (object LCS)
 * `"scaleZ"`: Resize in z axis (object LCS)
 
-#### `parameterName`
+### `parameterName`
 Name of a parameter (without path) that the transformation is mapped on.
 
-#### `parameterUnitDivider`
+### `parameterUnitDivider`
 Number that is used for conversion between natural units of the parameter (specified by `parameterName`) and the units of scene (SI system). E.g. if the parameter represents a distance in feets (imperial units), the value of `parameterUnitDivider` should be equal to `0.30478` as 1 feet is approximately equal to 0.30478 meters.
 
 ```
@@ -126,54 +126,54 @@ value_in_parameter_units = value_in_scene_units / parameterUnitDivider
 ```
 The `parameterUnitDivider` can also be used to map the transformation to parameter that does not represent a distance, e.g. number of silos in x direction. In that case the value of `parameterUnitDivider` should be equal to the distance in scene units that represent the widtch of 1 silo in x direction in scene units.
 
-#### `value`
+### `value`
 The current value of the parameter in scene units. It is optional. If not defined it is read from the input dialog. It should be used if the textbox value on input page cannot be easily mapped to the distance in scene, e.g. there is some offset.
 
-#### `step`
+### `step`
 If step parameter is defined, the value of transformation is rounded to the closest multiple of step value. Step must be defined in scene units. The base value from which the step is applied is the current value of the input parameter before the transformation is applied.
 
-#### `min`
+### `min`
 The min value for the input parameter in scene units.
 
-#### `max`
+### `max`
 The max value for the input parameter in scene units.
 
-#### `useMinMax` __[obsolete]__
+### `useMinMax` __[obsolete]__
 This parameter was used to indicate that the `min` and `max` parameter should be taken into account. But it is now ignored. `min` and `max` are ignored if they are ommited from definition (are undefined or null).
 
-#### `snapingOrdValues`
+### `snapingOrdValues`
 The array of values of the input parameter that should be snapped to. The values must be in scene units. `snapingOrdValues` is currently implemented only for `translate`, `translateX`, `translateY` and `translateZ` transforms. It is ignored for scale transforms.
 
-#### `direction`
+### `direction`
 The direction of the transformation. Currently only relevant for general `translate` transform. Should be unit vector in __global (scene)__ coordinate system.
 
-### `referencePointArr`
+## `referencePointArr`
 Coordinates of the origin of object LCS.
 
-### `x`, `y`, `z`
+## `x`, `y`, `z`
 Coordinates of LCS axes.
 
-### `boundingBox`
+## `boundingBox`
 The bounding box is used to represent the size of the object to calculate scale transforms. It is also used to generate default snapping lines and vertices of the object. And it is used to draw visual representation of box surrounding the object and to calculate hit test for drag&drop capability.
 
-#### `min`
+### `min`
 Lower bound of object bounding box in LCS.
 
-#### `max`
+### `max`
 Upper bound of object bounding box in LCS.
 
-### `snap`
+## `snap`
 Configuration of snapping to other draggable objects.
 
-#### `id`
+### `id`
 Name of current snap group. Can be arbitrary unique string. Is is used to identify the ability to snap to this object in other object's snap target filter. Must be defined for snapping to work.
 
-#### `targetFilter`
+### `targetFilter`
 List of identifiers of snap groups that are allowed to be snapped to by current object.
 
 If the list is empty, the current object cannot be snapped to anything. However, other objects can still snap to this object if they have snap id of this object in their target list (snap ability can be assymetric).
 
-#### `customSnapLines`
+### `customSnapLines`
 The list of custom snap lines of the current object that overrides the default snap lines generated from the object bounding box. The vertices of snap lines are also used as translate handles in advanced edit mode.
 
 The format supports not only lines defined by two vertices, but also solitary points (defined by single vertex) and line strings (defined by list of three or more vertices where the end point of a line is also the begin point of next line).
