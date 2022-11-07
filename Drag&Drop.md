@@ -187,9 +187,9 @@ Available values:
 * `"simple"`: Turns on simple drag&drop capability for the object. Click-and-release is disallowed. Text input is dissallowed. Move is started by dragging edit box. Scale is started by dragging the scale handle. Scale handles are located only in bounding box corners (optimized for editing opennings where the edited object is embedded inside other object). This is __default__ value (if not `editMode` is specified).
 * `"advanced"`: Turns on advanced translate and scale modes. Click-and-release is allowed. Text input is allowed. All transformations are started using corresponding handles (blue for translate, green for scale). Switching between translate and scale mode is performed by clicking on edit box.
 
-### `disableRealTimeTranslate`
-Disables real-time redrawing of transformed object during the translate transform. Useful for transforms of parameters that does not have visual representation of intermediate values, e.g. integer parameters (number of silos). Default value is `false`.
 ### `disableRealTimeScale`
-Same as `disableRealTimeTranslate` but for scale transform.
+Disables real-time redrawing of transformed object during the scale transform. Useful for transforms of parameters that does not have visual representation of intermediate values, e.g. integer parameters (number of silos). Default value is `false`.
+### `disableRealTimeTranslate`
+Same as `disableRealTimeScale` but for translate transform. Default value is `false`.
 ### `disableRealTimeRotate`
 Reserved for future use. Currently ignored.
