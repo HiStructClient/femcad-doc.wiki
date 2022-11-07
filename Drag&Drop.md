@@ -154,4 +154,11 @@ Configuration of snapping to other draggable objects.
 Name of current snap group. Can be arbitrary unique string. Is is used to identify the ability to snap to this object in other object's snap target filter. Must be defined for snapping to work.
 
 #### `targetFilter`
+List of identifiers of snap groups that are allowed to be snapped to by current object.
+
+If the list is empty, the current object cannot be snapped to anything. However, other objects can still snap to this object if they have snap id of this object in their target list (snap ability can be assymetric).
+
 #### `customSnapLines`
+The list of custom snap lines of the current object that overrides the default snap lines generated from the object bounding box. The vertices of snap lines are also used as translate handles in advanced edit mode.
+
+The format supports not only lines defined by two vertices, but also solitary points and lines strings.
