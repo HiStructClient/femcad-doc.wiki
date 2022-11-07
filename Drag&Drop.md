@@ -94,9 +94,34 @@ interface ITransformation {
     min?: number;
     max?: number;
     snapingOrdValues?: number[];
-
     direction?: number[];
 }
 
 type TransformationType = "translateX" | "translateY" | "translateZ" | "scaleX" | "scaleY" | "scaleZ" | "translate";
 ```
+
+### Transformation
+
+#### `type`
+Specifies type of the transformation that is allowed for object. Can have one of the following values:
+* `"translateX"`: Move in x axis (object LCS)
+* `"translateY"`: Move in y axis (object LCS)
+* `"translateZ"`: Move in z axis (object LCS)
+* `"translate"`: Move in general direction. Direction is specified by the `direction` parameter that is interpreted in __global__ coordinate system. Direction parameter is required for the `translate` transformation type.
+* `"scaleX"`: Resize in x axis (object LCS)
+* `"scaleY"`: Resize in y axis (object LCS)
+* `"scaleZ"`: Resize in z axis (object LCS)
+
+#### `parameterName`
+Name of a parameter (without path) that the transformation is mapped on.
+
+#### `parameterUnitDivider`
+Number that is used for conversion between natural units of the parameter (specified by `parameterName`) and the units of scene (SI system). E.g. if the parameter represents a distance in feets (imperial units), the value of `parameterUnitDivider` should be equal to `0.30478` as 1 feet is approximately equal to 0.30478 meters.
+
+```
+value_in_parameter_units = value_in_scene_units / parameterUnitDivider
+```
+The `parameterUnitDivider` can also be used to map the transformation to parameter that does not represent a distance, e.g. number of silos in x direction. In that case the value of `parameterUnitDivider` should be equal to the distance in scene units that represent the widtch of 1 silo in x direction in scene units.
+
+#### `value`
+The current value of the parameter in scene units. It is optional. If not defined it is read from the input dialog. It should be used if the textbox value on input page cannot be easily mapped to the distance in scene, e.g. there is some offset.
