@@ -5,19 +5,26 @@ draggingInfo = {
    transformations = [
       {
          type = "translateX",
+         parameterName = "pos_localX",
+         parameterUnitDivider: 1,
          min = -20,
          max = 30,
-         step = 0.05
+         step = 0.05,
+         snapingOrdValues = [0, 5, 10, 15]
       },
       {
          type = "translate",
-         direction = [1, 0, 0],
+         parameterName = "pos_globalY",
+         parameterUnitDivider: 1,
+         direction = [0, 1, 0],
          min = -100,
          max = 100,
          step = 0.5
       },
       {
          type = "scaleX",
+         parameterName = "width",
+         parameterUnitDivider: 1,
          min = 2,
          max = 12,
          step = 1
@@ -31,6 +38,13 @@ draggingInfo = {
    x = [1, 0, 0], 
    y = [0, 1, 0],
    z = [0, 0, 1],
+
+   # definition of snapping to other objects
+   snap = {
+      id = "Road",
+      targetFilter = ["Road", "Silo", "Cone"],
+      customSnapLines = [[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [1, 1, 0]]]
+   },
 
    # bounding box corner points
    boundingBox = {
