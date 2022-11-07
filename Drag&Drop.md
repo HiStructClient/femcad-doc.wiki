@@ -147,6 +147,21 @@ The array of values of the input parameter that should be snapped to. The values
 #### `direction`
 The direction of the transformation. Currently only relevant for general `translate` transform. Should be unit vector in __global (scene)__ coordinate system.
 
+### `referencePointArr`
+Coordinates of the origin of object LCS.
+
+### `x`, `y`, `z`
+Coordinates of LCS axes.
+
+### `boundingBox`
+The bounding box is used to represent the size of the object to calculate scale transforms. It is also used to generate default snapping lines and vertices of the object. And it is used to draw visual representation of box surrounding the object and to calculate hit test for drag&drop capability.
+
+#### `min`
+Lower bound of object bounding box in LCS.
+
+#### `max`
+Upper bound of object bounding box in LCS.
+
 ### `snap`
 Configuration of snapping to other draggable objects.
 
