@@ -90,9 +90,9 @@ interface ITransformation {
     parameterUnitDivider?: number;
     value?: number;
     step?: number;
-    useMinMax?: boolean;
     min?: number;
     max?: number;
+    useMinMax?: boolean;
     snapingOrdValues?: number[];
     direction?: number[];
 }
@@ -126,3 +126,21 @@ The `parameterUnitDivider` can also be used to map the transformation to paramet
 
 #### `value`
 The current value of the parameter in scene units. It is optional. If not defined it is read from the input dialog. It should be used if the textbox value on input page cannot be easily mapped to the distance in scene, e.g. there is some offset.
+
+#### `step`
+If step parameter is defined, the value of transformation is rounded to the closest multiple of step value. Step must be defined in scene units. The base value from which the step is applied is the current value of the input parameter before the transformation is applied.
+
+### `min`
+The min value for the input parameter in scene units.
+
+### `max`
+The max value for the input parameter in scene units.
+
+### `useMinMax` __[obsolete]__
+This parameter was used to indicate that the `min` and `max` parameter should be taken into account. But it is now ignored. `min` and `max` are ignored if they are ommited from definition (are undefined or null).
+
+### `snapingOrdValues`
+The array of values of the input parameter that should be snapped to. The values must be in scene units. `snapingOrdValues` is currently implemented only for `translate`, `translateX`, `translateY` and `translateZ` transforms. It is ignored for scale transforms.
+
+### `direction`
+The direction of the transformation. Currently only relevant for general `translate` transform. Should be unit vector in __global (scene)__ coordinate system.
