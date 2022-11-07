@@ -1,7 +1,55 @@
-## Dragging info reference
+## Dragging info object example
+```
+draggingInfo = {
+   # list of available transformations
+   transformations = [
+      {
+         type = "translateX",
+         min = -20,
+         max = 30,
+         step = 0.05
+      },
+      {
+         type = "translate",
+         direction = [1, 0, 0],
+         min = -100,
+         max = 100,
+         step = 0.5
+      },
+      {
+         type = "scaleX",
+         min = 2,
+         max = 12,
+         step = 1
+      }
+   ],
+
+   # origin of LCS
+   referencePointArr = [2, 4.5, 6],
+
+   # LCS axes
+   x = [1, 0, 0], 
+   y = [0, 1, 0],
+   z = [0, 0, 1],
+
+   # bounding box corner points
+   boundingBox = {
+      min = [-1, -1, -1],
+      max = [1, 1, 1]
+   },
+
+   # configuration of edit box behavior and appearance
+   visualConfig = {
+         disableRealTimeTranslate = False,
+         disableRealTimeScale = True,
+         editMode = "advanced",
+   }   
+}
+```
+
+## Data model
 
 ```ts
-/// this is draggingInfo object shape >>>
 interface ITransformationDefinition {
     transformations: ITransformation[];
     referencePointArr: [number, number, number];
