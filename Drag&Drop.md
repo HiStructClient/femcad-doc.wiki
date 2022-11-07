@@ -54,9 +54,9 @@ draggingInfo = {
 
    # configuration of edit box behavior and appearance
    visualConfig = {
+         editMode = "advanced",
          disableRealTimeTranslate = False,
          disableRealTimeScale = True,
-         editMode = "advanced",
    }   
 }
 ```
@@ -77,10 +77,10 @@ interface ITransformationDefinition {
         customSnapLines?: [number, number, number][][],
     };
     visualConfig?: {
+        editMode?: "disabled" | "simple" | "advanced",
         disableRealTimeTranslate?: boolean,
         disableRealTimeScale?: boolean,
         disableRealTimeRotate?: boolean,
-        editMode?: "disabled" | "simple" | "advanced",
     };
 }
 
@@ -177,3 +177,14 @@ If the list is empty, the current object cannot be snapped to anything. However,
 The list of custom snap lines of the current object that overrides the default snap lines generated from the object bounding box. The vertices of snap lines are also used as translate handles in advanced edit mode.
 
 The format supports not only lines defined by two vertices, but also solitary points (defined by single vertex) and line strings (defined by list of three or more vertices where the end point of a line is also the begin point of next line).
+
+## `visualConfig`
+
+### `editMode`
+### `disableRealTimeTranslate`
+### `disableRealTimeScale`
+
+        editMode?: "disabled" | "simple" | "advanced",
+        disableRealTimeTranslate?: boolean,
+        disableRealTimeScale?: boolean,
+        disableRealTimeRotate?: boolean,
