@@ -116,7 +116,7 @@ Specifies type of the transformation that is allowed for object. Can have one of
 * `"scaleZ"`: Resize in z axis (object LCS)
 
 ### `parameterName`
-Name of a parameter (without path) that the transformation is mapped on.
+Name of the parameter (without path) that the transformation is mapped on.
 
 ### `parameterUnitDivider`
 Number that is used for conversion between natural units of the parameter (specified by `parameterName`) and the units of scene (SI system). E.g. if the parameter represents a distance in feets (imperial units), the value of `parameterUnitDivider` should be equal to `0.30478` as 1 feet is approximately equal to 0.30478 meters.
@@ -145,7 +145,7 @@ This parameter was used to indicate that the `min` and `max` parameter should be
 The array of values of the input parameter that should be snapped to. The values must be in scene units. `snapingOrdValues` is currently implemented only for `translate`, `translateX`, `translateY` and `translateZ` transforms. It is ignored for scale transforms.
 
 ### `direction`
-The direction of the transformation. Currently only relevant for general `translate` transform. Should be unit vector in __global (scene)__ coordinate system.
+The direction of the transformation. Currently only relevant for general `translate` transform. Must be unit vector in __global (scene)__ coordinate system.
 
 ## `referencePointArr`
 Coordinates of the origin of object LCS.
@@ -171,7 +171,7 @@ Name of current snap group. Can be arbitrary unique string. Is is used to identi
 ### `targetFilter`
 List of identifiers of snap groups that are allowed to be snapped to by current object.
 
-If the list is empty, the current object cannot be snapped to anything. However, other objects can still snap to this object if they have snap id of this object in their target list (snap ability can be assymetric).
+If the list is empty, the current object cannot be snapped to anything. However, other objects can still snap to this object if they have snap id of this object in their target list (snap ability can be asymmetric).
 
 ### `customSnapLines`
 The list of custom snap lines of the current object that overrides the default snap lines generated from the object bounding box. The vertices of snap lines are also used as translate handles in advanced edit mode.
