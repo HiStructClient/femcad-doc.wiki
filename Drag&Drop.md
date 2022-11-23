@@ -194,3 +194,39 @@ Disables real-time redrawing of transformed object during the scale transform. U
 Same as `disableRealTimeScale` but for translate transform. Default value is `false`.
 ### `disableRealTimeRotate`
 Reserved for future use. Currently ignored.
+
+# Global snap definition
+
+There is an option to define snapping points and lines for the whole scene, unrelated to any selectable object. It can be defined using the standard dragging info object (only relevant properties are `referencePointArr`, `x`, `y`, `z` for lcs definition and `snap` for custom snap lines definition).
+The path to this object is defined as property `DraggingInfoPath` in CmpMap. The corresponding `ModelInfoPath` must start with special symbol `"!"` to indicate that this object does not have its selectable representation in scene. The string after the `"!"` symbol can be arbitrary unique identifier.
+
+## Example of dragging info object in fcs:
+```
+globalSnapDefinition = {
+   referencePointArr = [0, 0, 0],
+   x = [1, 0, 0], 
+   y = [0, 1, 0],
+   z = [0, 0, 1],
+   snap = {
+      id = "global-snap-lines",
+      customSnapLines = [
+         [[-10, -10, 0], [10, -10, 0]],
+         [[10, -10, 0], [10, 10, 0]],
+         [[10, 10, 0], [-10, 10, 0]],
+         [[-10, 10, 0], [-10, -10, 0]],
+         [[0, 0, 0]],
+         [[100, 0, 0], [200, 0, 0], [200, 100, 0]],
+      ]
+   }
+}
+```
+## Example of record in CmpMap:
+```
+...
+{
+    "Notes": "Testing global dragging info that is not part of selectable object",
+    "ModelPath": "!global-snap-definition",
+    "DraggingInfoPath": "site.construct.globalSnapDefinition"
+}
+...
+```
