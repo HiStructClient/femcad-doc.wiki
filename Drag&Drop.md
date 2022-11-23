@@ -225,7 +225,7 @@ globalSnapDefinition = {
 ...
 {
     "Notes": "Testing global dragging info that is not part of selectable object",
-    "ModelPath": "!global-snap-definition1",
+    "ModelPath": "!global-snap-definition_1",
     "DraggingInfoPath": "site.construct.globalSnapDefinition"
 }
 ...
