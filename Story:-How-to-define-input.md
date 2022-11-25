@@ -155,6 +155,6 @@ There is a possibility to define the InvalidationScope and SceneInvalidationScop
 
 There will be also options for validating only the parrent of the input item or some specific group of items (defined by name).
 
-Editability of input items:
+**Editability of input items:**
 Use property IsReadOnly for most InputItems or IsEnabled for InputItemAction.
 
