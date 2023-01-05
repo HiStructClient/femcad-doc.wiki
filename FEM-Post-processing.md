@@ -59,6 +59,27 @@ Internal forces in specific structure segment can be obtained by passing an inte
         # AbsInterval := Fcs.Math.IntervalSet( 0.84, 2.6), # Relative or absolute interval of beam segment can be used.
        }.GetExtremesInSpecInterval
 
+### Reading of the resulting extremes
+
+ExtremesOnBeam in SimpleBeamAnalysisResults allows to read extreme values of internal forces and displacements. 
+The extreme looks like this:
+
+    ExtOnBeam.dx :
+    Max:0.466336354545 on AnalysisBlock.gbSimpleBeams.dParts[0].gbBeam.dParts[0].b1 at 1 0 0, Min:-0.462959983302 on AnalysisBlock.gbSimpleBeams.dParts[0].gbBeam.dParts[0].b1 at 1 0 0
+
+And further can be read by calling:
+
+    ExtOnBeam.dx.Max.ResultCase :
+    F_1-SLS-Characteristic Eq.6.14b EN 1990 ( Q1 = Wind outer )[29](+LIN(Self weight)+LIN(Dead load)+LIN(wind load x⁺cₚₑ⁻⁺)+LIN(Live load)+0.7*(LIN(Snow load μ₃)))
+
+    ExtOnBeam.dx.Max.ResultCase.Value.items[1] :
+    +LIN(Dead load)
+
+    ExtOnBeam.dx.Max.ResultCase.Value.items[1].Result :
+    LIN(Dead load)
+
+    ExtOnBeam.dx.Max.ResultCase.Value.items[1].Coefficient:
+    1.0
 
 ### En checks
 Document with all internal force is assembled in the EnSimpleBeamClass:
