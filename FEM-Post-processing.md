@@ -81,6 +81,9 @@ And further can be read by calling:
     ExtOnBeam.dx.Max.ResultCase.Value.items[1].Coefficient:
     1.0
 
+    ExtOnBeam.dx.Max.ResultCase.Value.items[1].Result.Mechanical.LoadCaseName :
+    "Dead load"
+
 ### En checks
 Document with all internal force is assembled in the EnSimpleBeamClass:
 
