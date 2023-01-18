@@ -70,3 +70,9 @@ equals to
       Head := Fcs.Beam.Hinge.Bend,
       End  := Fcs.Beam.Hinge.Full,
     }
+
+To get info about hinges it is possible to use following bool values where "i" represents index of degree of freedom (see Fcs.Beam.Hinge.General).
+
+    hinge.Head.Dofs[i].HasExtreDof       returns True for Free or Semistiff
+    hinge.Head.Dofs[i].NeedsGlobalDof    returns True for Stiff or Semistiff
+    hinge.Head.Dofs[i].HasStiffness      returns True for Semistiff
