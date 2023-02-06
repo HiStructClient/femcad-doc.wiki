@@ -1,85 +1,577 @@
 ## Draw rectangle tool
 
-https://user-images.githubusercontent.com/11227020/217039831-d7a14a6d-d954-4fe7-a23c-877d2e9b8343.mp4
+```
+{
+	id = "draw-rectangle-tool",
+	formatVersion = "0.1",
+	stateMachine = {
+		data = {
+			parameters = {
+				b = {
+					type = "point-projected-to-ray",
+					point = { type = "point", id = "c" },
+					ray = [{ type = "point", id = "a" }, { type = "vector", id = "xAxis" }],
+				},
+				c = { type = "cursor" },
+				d = {
+					type = "point-projected-to-ray",
+					point = { type = "point", id = "c" },
+					ray = [{ type = "point", id = "a" }, { type = "vector", id = "yAxis" }],
+				},
+				xAxis = { type = "vector-value", value = [1, 0, 0] },
+				yAxis = { type = "vector-value", value = [0, 1, 0] },
+			}
+		},
+		states = [
+			{
+				id = "0",
+				visuals = [{ type = "dot", geometry = { type = "cursor" } },],
+			},
+			{
+				id = "1",
+				visuals = [
+					{ type = "dot", geometry = { type = "point", id = "a" } },
+					{ type = "dot", geometry = { type = "point", id = "b" } },
+					{ type = "dot", geometry = { type = "point", id = "c" } },
+					{ type = "dot", geometry = { type = "point", id = "d" } },
+					{ type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
+					{ type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
+					{ type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
+					{ type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
+					{ type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }], options = { color = "#778187", opacity = 0.8 } },
+				],
+			},
+			{
+				id = "2",
+				visuals = [
+					{ type = "dot", geometry = { type = "point", id = "a" } },
+					{ type = "dot", geometry = { type = "point", id = "b" } },
+					{ type = "dot", geometry = { type = "point", id = "c" } },
+					{ type = "dot", geometry = { type = "point", id = "d" } },
+					{ type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
+					{ type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
+					{ type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
+					{ type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
+					{ type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }], options = { color = "#778187" } },
+				],
+			},
+		],
+		transitions = [
+			{
+				from = "0",
+				to = "1",
+				condition = {
+					type = "enter-point",
+					point = { type = "cursor" },
+					saveAsId = "a",
+				},
+			},
+			{
+				from = "1",
+				to = "2",
+				condition = {
+					type = "enter-point",
+					point = { type = "cursor" },
+					saveAsId = "c",
+				},
+			},
+		],
+		initState = "0",
+		finalStates = ["2"],
+	}
+}
+```
+
+## Draw volume tool
 
 ```
 {
-        id = "draw-rectangle-tool",
-        formatVersion = "0.1",
-        stateMachine = {
-            data = {
-                parameters = {
-                    b = {
-                        type = "point-projected-to-ray",
-                        point = { type = "point", id = "c" },
-                        ray = [{ type = "point", id = "a" }, { type = "vector", id = "xAxis" }],
+    id = "draw-volume-tool",
+    formatVersion = "0.1",
+    stateMachine = {
+        data = {
+            parameters = {
+                xAxis = { type = "vector-value", value = [1, 0, 0] },
+                yAxis = { type = "vector-value", value = [0, 1, 0] },
+                zAxis = { type = "vector-value", value = [0, 0, 1] },
+
+                snapPoints = { type = "point-values", values = [[0, 0, 0], [10, 10, 10]] },
+
+                firstPoint = { type = "cursor" },
+                secondPoint = { type = "cursor" },
+                thirdPoint = {
+                    type = "point-projected-to-ray",
+                    point = { type = "point-projected-to-plane", point = { type = "cursor" }, plane = [{ type = "point", id = "secondPoint" }, { type = "camera-azimuth" }] },
+                    ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "zAxis" }],
+                    clampToStart = true,
+                },
+
+                a = { type = "point", id = "firstPoint" },
+                b = { type = "point-projected-to-ray", point = { type = "point", id = "c" }, ray = [{ type = "point", id = "a" }, { type = "vector", id = "yAxis" }] },
+                c = { type = "point", id = "secondPoint" },
+                d = { type = "point-projected-to-ray", point = { type = "point", id = "c" }, ray = [{ type = "point", id = "a" }, { type = "vector", id = "xAxis" }] },
+
+                e = { type = "point-projected-to-ray", point = { type = "point", id = "g" }, ray = [{ type = "point", id = "a" }, { type = "vector", id = "zAxis" }] },
+                f = { type = "point-projected-to-ray", point = { type = "point", id = "g" }, ray = [{ type = "point", id = "b" }, { type = "vector", id = "zAxis" }] },
+                g = { type = "point", id = "thirdPoint" },
+                h = { type = "point-projected-to-ray", point = { type = "point", id = "g" }, ray = [{ type = "point", id = "d" }, { type = "vector", id = "zAxis" }] },
+            },
+        },
+        states = [
+            {
+                id = "0"
+            },
+            {
+                id = "1",
+                visuals = [
+                    { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
+                    { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
+                    { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
+                    { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }], options = { opacity = 0.5 } },
+                ]
+            },
+            {
+                id = "2",
+                visuals = [
+                    { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
+                    { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
+                    { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
+                    { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }], options = { opacity = 0.5 } },
+
+                    { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "e" }] },
+                    { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "f" }] },
+                    { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "g" }] },
+                    { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "h" }] },
+
+                    { type = "line", geometry = [{ type = "point", id = "e" }, { type = "point", id = "f" }] },
+                    { type = "line", geometry = [{ type = "point", id = "f" }, { type = "point", id = "g" }] },
+                    { type = "line", geometry = [{ type = "point", id = "g" }, { type = "point", id = "h" }] },
+                    { type = "line", geometry = [{ type = "point", id = "h" }, { type = "point", id = "e" }] },
+
+
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "e" }, { type = "point", id = "f" }, { type = "point", id = "g" }, { type = "point", id = "h" }], options = { opacity = 0.5 } },
+
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "f" }, { type = "point", id = "e" }], options = { opacity = 0.5 } },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "g" }, { type = "point", id = "f" }], options = { opacity = 0.5 } },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }, { type = "point", id = "h" }, { type = "point", id = "g" }], options = { opacity = 0.5 } },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }, { type = "point", id = "e" }, { type = "point", id = "h" }], options = { opacity = 0.5 } },
+                ]
+            },
+            {
+                id = "3",
+                visuals = [
+                    { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
+                    { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
+                    { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
+                    { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }] },
+
+                    { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "e" }] },
+                    { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "f" }] },
+                    { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "g" }] },
+                    { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "h" }] },
+
+                    { type = "line", geometry = [{ type = "point", id = "e" }, { type = "point", id = "f" }] },
+                    { type = "line", geometry = [{ type = "point", id = "f" }, { type = "point", id = "g" }] },
+                    { type = "line", geometry = [{ type = "point", id = "g" }, { type = "point", id = "h" }] },
+                    { type = "line", geometry = [{ type = "point", id = "h" }, { type = "point", id = "e" }] },
+
+
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "e" }, { type = "point", id = "f" }, { type = "point", id = "g" }, { type = "point", id = "h" }] },
+
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "f" }, { type = "point", id = "e" }] },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "g" }, { type = "point", id = "f" }] },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }, { type = "point", id = "h" }, { type = "point", id = "g" }] },
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }, { type = "point", id = "e" }, { type = "point", id = "h" }] },
+                ]
+            },
+        ],
+        transitions = [
+            {
+                from = "0",
+                to = "1",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "firstPoint" },
+                    saveAsId = "firstPoint"
+                },
+                visuals = [{ type = "dot", geometry = { type = "point", id = "firstPoint" } }]
+            },
+            {
+                from = "0",
+                to = "1",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "snapPoints" },
+                    saveAsId = "firstPoint"
+                },
+                visuals = [{ type = "dot", geometry = { type = "point", id = "firstPoint" }, options = { color = "yellow" } }]
+            },
+            {
+                from = "1",
+                to = "2",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "secondPoint" },
+                    saveAsId = "secondPoint"
+                },
+                visuals = [{ type = "dot", geometry = { type = "point", id = "secondPoint" } }]
+            },
+            {
+                from = "1",
+                to = "2",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "snapPoints" },
+                    saveAsId = "secondPoint"
+                },
+                visuals = [{ type = "dot", geometry = { type = "point", id = "secondPoint" }, options = { color = "yellow" } }]
+            },
+            {
+                from = "2",
+                to = "3",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "thirdPoint" },
+                    saveAsId = "thirdPoint"
+                }
+            }
+        ],
+        initState = "0",
+        finalStates = ["3"],
+    },
+}
+```
+
+## Dimension tool
+
+```
+{
+    id = "dimension-tool",
+    formatVersion = "0.1",
+    stateMachine = {
+        data = {
+            parameters = {
+                bbox = { type = "point-values", values = [] },
+                dimNormal = { type = "perpendicular-vector", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "secondPoint" }] },
+                pointer = {
+                    type = "point-projected-to-plane", point = { type = "cursor" }, plane = [{ type = "point", id = "secondPoint" }, { type = "vector-value", value = [0, 0, 1] }]
+                },
+                pointerY = {
+                    type = "point-projected-to-plane", point = { type = "cursor" }, plane = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "dimNormal" }]
+                },
+                dimPoint1 = {
+                    type = "point-projected-to-ray", point = { type = "point", id = "pointer" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector", id = "dimNormal" }]
+                },
+                dimPoint2 = {
+                    type = "point-projected-to-ray", point = { type = "point", id = "pointer" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "dimNormal" }]
+                },
+                dimPoint1Y = {
+                    type = "point-projected-to-ray", point = { type = "point", id = "pointerY" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector-value", value = [0, 0, 1] }], clampToStart = true
+                },
+                dimPoint2Y = {
+                    type = "point-projected-to-ray", point = { type = "point", id = "pointerY" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector-value", value = [0, 0, 1] }], clampToStart = true
+                },
+                dimPoint1Plus = {
+                    type = "point-on-line-segment", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1" }], fromEnd = 0.2,
+                },
+                dimPoint2Plus = {
+                    type = "point-on-line-segment", line = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2" }], fromEnd = 0.2,
+                },
+                dimPoint1YPlus = {
+                    type = "point-on-line-segment", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1Y" }], fromEnd = 0.2,
+                },
+                dimPoint2YPlus = {
+                    type = "point-on-line-segment", line = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2Y" }], fromEnd = 0.2,
+                },
+                dimNormalZ = { type = "parallel-vector", line = [{ type = "point", id = "secondPoint" }, { type = "point", id = "thirdPoint" }] },
+                dimPoint1Final = {
+                    type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector", id = "dimNormalZ" }]
+                },
+                dimPoint2Final = {
+                    type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "dimNormalZ" }]
+                },
+                dimPoint1FinalPlus = {
+                    type = "point-on-line-segment", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1Final" }], fromEnd = 0.2,
+                },
+                dimPoint2FinalPlus = {
+                    type = "point-on-line-segment", line = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2Final" }], fromEnd = 0.2,
+                },
+            }
+        },
+        states = [
+            {
+                id = "0",
+            },
+            {
+                id = "1",
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = { type = "point", id = "firstPoint" },
                     },
-                    c = { type = "cursor" },
-                    d = {
-                        type = "point-projected-to-ray",
-                        point = { type = "point", id = "c" },
-                        ray = [{ type = "point", id = "a" }, { type = "vector", id = "yAxis" }],
+                ]
+            },
+            {
+                id = "2",
+            },
+            {
+                id = "3",
+                visuals = [
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1FinalPlus" }],
                     },
-                    xAxis = { type = "vector-value", value = [1, 0, 0] },
-                    yAxis = { type = "vector-value", value = [0, 1, 0] },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2FinalPlus" }],
+                    },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1Final" }, { type = "point", id = "dimPoint2Final" }],
+                    },
+                ],
+            }
+        ],
+        transitions = [
+            {
+                from = "0",
+                to = "1",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "bbox" },
+                    saveAsId = "firstPoint",
+                },
+                visuals = [
+                    { type = "dot", geometry = { type = "point", id = "firstPoint" } }
+                ],
+            },
+            {
+                from = "0",
+                to = "2",
+                condition = {
+                    type = "enter-text",
+                    key = "fdf"
+                },
+            },
+            {
+                from = "1",
+                to = "2",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "bbox" },
+                    saveAsId = "secondPoint",
+                },
+                visuals = [
+                    { type = "dot", geometry = { type = "point", id = "secondPoint" } }
+                ],
+            },
+            {
+                from = "2",
+                to = "3",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "dimPoint2" },
+                    saveAsId = "thirdPoint",
+                },
+                visuals = [
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1Plus" }],
+                    },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2Plus" }],
+                    },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1" }, { type = "point", id = "dimPoint2" }],
+                    },
+                ]
+            },
+            {
+                from = "2",
+                to = "3",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "dimPoint2Y" },
+                    saveAsId = "thirdPoint",
+                },
+                visuals = [
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1YPlus" }],
+                    },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2YPlus" }],
+                    },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1Y" }, { type = "point", id = "dimPoint2Y" }],
+                    },
+                ]
+            },
+        ],
+        initState = "0",
+        finalStates = ["3"],
+    },
+}
+```
+
+## Polygon draw example
+
+```
+{
+    id = "polygon-draw",
+    formatVersion = "0.1",
+    stateMachine = {
+        data = {
+            parameters = {
+                pointer = { type = "cursor" },
+            },
+        },
+        states = [
+            {
+                id = "0",
+                visuals = [
+                    { type = "dot", geometry = { type = "point", id = "clickPoints" }, options = { alwaysVisible = false } },
+                ]
+            },
+            {
+                id = "1",
+                visuals = [{ type = "triangle-fan", geometry = [{ type = "point", id = "clickPoints" }], options = { color = "#0000DD" } }]
+            },
+        ],
+        transitions = [
+            {
+                from = "0",
+                to = "0",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "cursor" },
+                    saveAsId = "clickPoints"
+                },
+                visuals = [
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "clickPoints" }, { type = "point", id = "pointer" }], options = { color = "#00FF00", opacity = 0.4 } },
+                ]
+            },
+            {
+                from = "0",
+                to = "1",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "clickPoints" },
+                    saveAsId = "pointer",
+                },
+                visuals = [
+                    { type = "triangle-fan", geometry = [{ type = "point", id = "clickPoints" }, { type = "point", id = "pointer" }], options = { color = "#FF0000", opacity = 0.4 } },
+                ]
+            },
+        ],
+        initState = "0",
+        finalStates = ["1"]
+    }
+}
+```
+
+## Line snapping example
+
+```
+{
+    id = "line-snapping",
+    formatVersion = "0.1",
+    stateMachine = {
+        data = {
+            parameters = {
+                startPoint = { type = "cursor" },
+                projectedPoint = {
+                    type = "point-projected-to-line", point = { type = "cursor" }, line = [{ type = "point-value", value = [0, 0, 0] }, { type = "point-value", value = [0, 0, 10] }], clampToStart = true,
+                },
+            }
+        },
+        states = [
+            {
+                id = "0",
+                visuals = [{ type = "dot", geometry = { type = "point", id = "startPoint" }, options = { color = "green" } }]
+            },
+            {
+                id = "1",
+            },
+            {
+                id = "2",
+                visuals = [
+                    { type = "dot", geometry = { type = "point", id = "userPoints" }, options = { color = "yellow" } },
+                    { type = "line", geometry = [{ type = "point", id = "startPoint" }, { type = "point", id = "userPoints" }] },
+                ]
+            },
+            {
+                id = "3",
+            },
+        ],
+        transitions = [
+            {
+                from = "0",
+                to = "1",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "startPoint" },
+                    saveAsId = "startPoint"
                 }
             },
-            states = [
-                {
-                    id = "0",
-                    visuals = [{ type = "dot", geometry = { type = "cursor" } },],
+            {
+                from = "1",
+                to = "2",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "projectedPoint" },
+                    saveAsId = "userPoints"
                 },
-                {
-                    id = "1",
-                    visuals = [
-                        { type = "dot", geometry = { type = "point", id = "a" } },
-                        { type = "dot", geometry = { type = "point", id = "b" } },
-                        { type = "dot", geometry = { type = "point", id = "c" } },
-                        { type = "dot", geometry = { type = "point", id = "d" } },
-                        { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
-                        { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
-                        { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
-                        { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
-                        { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }], options = { color = "#778187", opacity = 0.8 } },
-                    ],
-                },
-                {
-                    id = "2",
-                    visuals = [
-                        { type = "dot", geometry = { type = "point", id = "a" } },
-                        { type = "dot", geometry = { type = "point", id = "b" } },
-                        { type = "dot", geometry = { type = "point", id = "c" } },
-                        { type = "dot", geometry = { type = "point", id = "d" } },
-                        { type = "line", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }] },
-                        { type = "line", geometry = [{ type = "point", id = "b" }, { type = "point", id = "c" }] },
-                        { type = "line", geometry = [{ type = "point", id = "c" }, { type = "point", id = "d" }] },
-                        { type = "line", geometry = [{ type = "point", id = "d" }, { type = "point", id = "a" }] },
-                        { type = "triangle-fan", geometry = [{ type = "point", id = "a" }, { type = "point", id = "b" }, { type = "point", id = "c" }, { type = "point", id = "d" }], options = { color = "#778187" } },
-                    ],
-                },
-            ],
-            transitions = [
-                {
-                    from = "0",
-                    to = "1",
-                    condition = {
-                        type = "enter-point",
-                        point = { type = "cursor" },
-                        saveAsId = "a",
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = { type = "point", id = "projectedPoint" }
                     },
-                },
-                {
-                    from = "1",
-                    to = "2",
-                    condition = {
-                        type = "enter-point",
-                        point = { type = "cursor" },
-                        saveAsId = "c",
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "startPoint" }, { type = "point", id = "projectedPoint" }],
+                        options = { dashSize = 10, gapSize = 10 },
                     },
+                ]
+            },
+            {
+                from = "2",
+                to = "2",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "point", id = "projectedPoint" },
+                    saveAsId = "userPoints"
                 },
-            ],
-            initState = "0",
-            finalStates = ["2"],
-        }
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = { type = "point", id = "projectedPoint" }
+                    },
+                    {
+                        type = "line",
+                        geometry = [{ type = "point", id = "startPoint" }, { type = "point", id = "projectedPoint" }],
+                        options = { dashSize = 10, gapSize = 10 },
+                    },
+                ]
+            },
+            {
+                from = "2",
+                to = "3",
+                condition = {
+                    type = "enter-text",
+                    key = "Enter"
+                }
+            }
+        ],
+        initState = "0",
+        finalStates = ["3"]
     }
+}
 ```
