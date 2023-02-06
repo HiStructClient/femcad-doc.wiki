@@ -37,7 +37,7 @@
 * [Direct edit](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Drag&Drop](https://github.com/HiStructClient/femcad-doc/wiki/Drag&Drop)
   * [Direct edit scripts](https://github.com/HiStructClient/femcad-doc/wiki/Direct-edit-scripts)
-    *[Examples](https://github.com/HiStructClient/femcad-doc/wiki/Direct-edit-script-examples)
+    * [Examples](https://github.com/HiStructClient/femcad-doc/wiki/Direct-edit-script-examples)
 * [Analysis](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Buckling Restraints](https://github.com/HiStructClient/femcad-doc/wiki/Buckling-Restraints)
   * [Hinges](https://github.com/HiStructClient/femcad-doc/wiki/Hinges)
