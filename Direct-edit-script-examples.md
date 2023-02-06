@@ -1,5 +1,7 @@
 ## Draw rectangle tool
 
+https://user-images.githubusercontent.com/11227020/217048634-6be97df5-f201-433e-afa6-fd96c34e24ab.mp4
+
 ```
 {
     id = "draw-rectangle-tool",
@@ -83,6 +85,8 @@
 ```
 
 ## Draw volume tool
+
+https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-8512-b22bce5641a1.mp4
 
 ```
 {
@@ -246,6 +250,8 @@
 ```
 
 ## Dimension tool
+
+https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-9a0a-530c8cda9fce.mp4
 
 ```
 {
@@ -423,6 +429,8 @@
 
 ## Polygon draw example
 
+https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-99b4-a28f0f3e42b7.mp4
+
 ```
 {
     id = "polygon-draw",
@@ -478,6 +486,8 @@
 ```
 
 ## Line snapping example
+
+https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-8571-65b5908a6482.mp4
 
 ```
 {
