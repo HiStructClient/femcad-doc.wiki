@@ -260,7 +260,7 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
     stateMachine = {
         data = {
             parameters = {
-                bbox = { type = "point-values", values = [] },
+                bbox = { type = "point-values", values = bboxPoints },
                 dimNormal = { type = "perpendicular-vector", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "secondPoint" }] },
                 pointer = {
                     type = "point-projected-to-plane", point = { type = "cursor" }, plane = [{ type = "point", id = "secondPoint" }, { type = "vector-value", value = [0, 0, 1] }]
