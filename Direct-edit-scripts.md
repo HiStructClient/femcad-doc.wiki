@@ -80,7 +80,7 @@ State machine based direct edit scripting
 
 ## Parametric geometry
 
-### `ParametricPoint`
+### ParametricPoint
 
 - **cursor**
 
@@ -93,7 +93,7 @@ State machine based direct edit scripting
   `{ type = "point-value", value = [0, 0, 0] }`
 - **point-values**
 
-  `{ type = "point-values", values = [[1, 0, 0], [2, 0, 0]] }`
+  `{ type = "point-values", values = [[1, 1, 0], [2, -1, 0]] }`
 - **point-projected-to-ray**
 
   `{ type = "point-projected-to-ray", point = ParametricPoint, ray = ParametricRay, clampToStart? = False }`
@@ -107,29 +107,47 @@ State machine based direct edit scripting
 
   `{ type = "point-on-line-segment", line = ParametricLine, parameter? = 1, fromStart? = 0, fromEnd? = 0 }`
 
-### `ParametricVector`
+### ParametricVector
 
 - **vector**
+
+  `{ type = "vector", id = "parameterName" }`
 - **vector-value**
+
+  `{ type = "vector-value", value = [0, 0, 1] }`
 - **vector-values**
+
+  `{ type = "vector-values", values = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] }`
 - **parallel-vector**
+
+  `{ type = "parallel-vector", line = ParametricLine }`
 - **perpendicular-vector**
+
+  `{ type = "perpendicular-vector", line = ParametricLine, up? = ParametricVector }`
 - **camera-direction**
+
+  `{ type = "camera-direction" }`
 - **camera-azimuth**
 
-### `ParametricLine`
-`[ParametricPoint, ParametricPoint]`
+  `{ type = "camera-azimuth" }`
 
-### `ParametricRay`
-Two element tuple of starting point and direction vector
-`[ParametricPoint, ParametricVector]`
+### ParametricLine
+  Two element typle consisting of start and end points of the line
 
-### `ParametricPlane`
-Two element tuple of point on plane and normal vector
-`[ParametricPoint, ParametricVector]`
+  `[ParametricPoint, ParametricPoint]`
 
-### `ParametricTriangleFan`
-Array of `ParametricPoint` elements
+### ParametricRay
+  Two element tuple of starting point and direction vector
+
+  `[ParametricPoint, ParametricVector]`
+
+### ParametricPlane
+  Two element tuple of point on plane and normal vector
+
+  `[ParametricPoint, ParametricVector]`
+
+### ParametricTriangleFan
+  Array of `ParametricPoint` elements
 
 ## Visuals
 * state visuals
