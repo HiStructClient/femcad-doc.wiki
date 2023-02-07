@@ -50,17 +50,31 @@ State machine based direct edit scripting
 
 ```lua
 {
-  id = "script-name"
-  formatVersion = "0.1",
-  stateMachine = {
-    data = {
-      parameters = {}
-    },
-    states = [],
-    transitions = [],
-    initState = "0",
-    finalStates: []
-  }
+   id = "script-name",
+   formatVersion = "0.1",
+   stateMachine = {
+      data = {
+            parameters = {
+               targetPoint = { type = "point-value", value = [10, 2, 0] }
+            }
+      },
+      states = [
+            { id = "0", visuals = [{ type = "dot", geometry = { type = "cursor" } }] },
+            { id = "1" }
+      ],
+      transitions = [
+            {
+               from = "0",
+               to = "1",
+               condition = {
+                  type = "select-point", point = { type = "point", id = "targetPoint" }
+               },
+               visuals = [{ type = "dot", geometry = { type = "point", id = "targetPoint" }, options = { color = "#FF0000" } }]
+            }
+      ],
+      initState = "0",
+      finalStates = ["1"]
+   }
 }
 ```
 
