@@ -585,3 +585,242 @@ https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-
     }
 }
 ```
+
+## Distance measurement tool
+
+https://user-images.githubusercontent.com/11227020/217310600-72cb307d-2bdc-4f25-a83c-9795ad6239dc.mp4
+
+```
+{
+    id = "distance-measurement-tool",
+    formatVersion = "0.1",
+    stateMachine = {
+        data = {
+            parameters = {
+                snapPoints = {
+                    type = "point-values", values = bboxPoints
+                }
+            }
+        },
+        states = [
+            {
+                id = "init",
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = { type = "point", id = "snapPoints" },
+                        options = { color = "black" }
+                    },
+                ]
+            },
+            {
+                id = "measuring",
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = { type = "point", id = "snapPoints" },
+                        options = { color = "black" }
+                    },
+                    {
+                        type = "dot",
+                        geometry = {
+                            type = "point",
+                            id = "startPoint"
+                        },
+                        options = { color = "red" }
+                    },
+                ]
+            },
+            {
+                id = "measured",
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = {
+                            type = "point",
+                            id = "startPoint"
+                        }
+                    },
+                    {
+                        type = "line",
+                        geometry = [
+                            {
+                                type = "point",
+                                id = "startPoint"
+                            },
+                            {
+                                type = "point",
+                                id = "endPoint"
+                            }
+                        ]
+                    },
+                    {
+                        type = "dot",
+                        geometry = {
+                            type = "point",
+                            id = "endPoint"
+                        }
+                    },
+                    {
+                        type = "text",
+                        geometry = {
+                            type = "line-length",
+                            position = {
+                                type = "point",
+                                id = "endPoint"
+                            },
+                            line = [
+                                {
+                                    type = "point",
+                                    id = "startPoint"
+                                },
+                                {
+                                    type = "point",
+                                    id = "endPoint"
+                                }
+                            ],
+                            format = "distance: {0} m"
+                        }
+                    }
+                ]
+            },
+            {
+                id = "final"
+            }
+        ],
+        transitions = [
+            {
+                from = "init",
+                to = "measuring",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "snapPoints" },
+                    saveAsId = "startPoint"
+                },
+                visuals = [
+                  {
+                     type = "dot",
+                     geometry = { type = "point", id = "startPoint" },
+                     options = { color = "orange", alwaysVisible = True }
+                  }
+                ]
+            },
+            {
+                from = "measuring",
+                to = "measured",
+                condition = {
+                    type = "select-point",
+                    point = { type = "point", id = "snapPoints" },
+                    saveAsId = "endPoint"
+                },
+                visuals = [
+                    {
+                        type = "dot",
+                        geometry = { type = "point", id = "endPoint" },
+                        options = { color = "yellow", alwaysVisible = True }
+                    },
+                    {
+                        type = "line",
+                        geometry = [
+                            {
+                                type = "point",
+                                id = "startPoint"
+                            },
+                            {
+                                type = "point",
+                                id = "endPoint"
+                            }
+                        ],
+                        options = { dashSize = 8, gapSize = 8, color = "#AA0000" }
+                    },
+                    {
+                        type = "text",
+                        geometry = {
+                            type = "line-length",
+                            position = {
+                                type = "point",
+                                id = "endPoint"
+                            },
+                            line = [
+                                {
+                                    type = "point",
+                                    id = "startPoint"
+                                },
+                                {
+                                    type = "point",
+                                    id = "endPoint"
+                                }
+                            ],
+                            format = "distance: {0} m"
+                        }
+                    }
+                ]
+            },
+            {
+                from = "measuring",
+                to = "measured",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "cursor" },
+                    saveAsId = "endPoint"
+                },
+                visuals = [
+                    {
+                        type = "line",
+                        geometry = [
+                            {
+                                type = "point",
+                                id = "startPoint"
+                            },
+                            {
+                                type = "point",
+                                id = "endPoint"
+                            }
+                        ],
+                        options = { dashSize = 8, gapSize = 8, color = "#FF0000" }
+                    },
+                    {
+                        type = "text",
+                        geometry = {
+                            type = "line-length",
+                            position = {
+                                type = "point",
+                                id = "endPoint"
+                            },
+                            line = [
+                                {
+                                    type = "point",
+                                    id = "startPoint"
+                                },
+                                {
+                                    type = "point",
+                                    id = "endPoint"
+                                }
+                            ],
+                            format = "distance: {0} m"
+                        }
+                    }
+                ]
+            },
+            {
+                from = "measured",
+                to = "final",
+                condition = {
+                    type = "enter-point",
+                    point = { type = "cursor" }
+                }
+            },
+            {
+                from = "measured",
+                to = "final",
+                condition = {
+                    type = "enter-text",
+                    key = "Enter"
+                }
+            },
+        ],
+        initState = "init",
+        finalStates = ["final"]
+    }
+}
+```
