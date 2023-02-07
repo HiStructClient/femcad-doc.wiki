@@ -78,17 +78,61 @@ State machine based direct edit scripting
 }
 ```
 
-## Visuals
+## Parametric geometry
 
+### `ParametricPoint`
+
+- `{ type = "cursor" }`
+- `{ type = "point", id = "parameterName" }`
+- `{ type = "point-value", value = [0, 0, 0] }`
+- `{ type = "point-values", values = [[1, 0, 0], [2, 0, 0]] }`
+- `{ type = "point-projected-to-ray", point = ParametricPoint, ray = ParametricRay, clampToStart? = False }`
+- `{ type = "point-projected-to-line", point = ParametricPoint, line = ParametricLine, clampToStart? = False, clampToEnd? = False }`
+- `{ type = "point-projected-to-plane", point = ParametricPoint, plane = ParametricPlane }`
+- `{ type = "point-on-line-segment", line = ParametricLine, parameter? = 1, fromStart? = 0, fromEnd? = 0 }`
+
+### `ParametricVector`
+
+- `vector`
+- `vector-value`
+- `vector-values`
+- `parallel-vector`
+- `perpendicular-vector`
+- `camera-direction`
+- `camera-azimuth`
+
+### `ParametricLine`
+`[ParametricPoint, ParametricPoint]`
+
+### `ParametricRay`
+Two element tuple of starting point and direction vector
+`[ParametricPoint, ParametricVector]`
+
+### `ParametricPlane`
+Two element tuple of point on plane and normal vector
+`[ParametricPoint, ParametricVector]`
+
+### `ParametricTriangleFan`
+Array of `ParametricPoint` elements
+
+## Visuals
+* state visuals
+* transition visuals
 ### `dot`
+`{ type = "dot", geometry = ParametricPoint, options? = { color? = "#FFFFFF", size? = 5, alwaysVisible? = False } }`
 ### `line`
+`{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = False } }`
 ### `ray`
+`{ type = "ray", geometry = ParametricRay, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = True } }`
 ### `triangle-fan`
-### `text`
+`{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", opacity? = 1.0 } }`
 
 ## Transitions
 
-### `select-point`
-### `enter-point`
-### `enter-text`
-
+### Transition conditions
+#### `select-point`
+`{ type = "select-point", point = ParametricPoint, saveAsId? = "inputParameter" }`
+#### `enter-point`
+`{ type = "enter-point", point = ParametricPoint, saveAsId? = "inputParameter" }`
+#### `enter-text`
+`{ type = "enter-text", key = "key-name", saveAsId? = "inputParameter" }`
