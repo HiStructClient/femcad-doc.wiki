@@ -2,7 +2,7 @@
 
 https://user-images.githubusercontent.com/11227020/217048634-6be97df5-f201-433e-afa6-fd96c34e24ab.mp4
 
-```
+```lua
 {
     id = "draw-rectangle-tool",
     formatVersion = "0.1",
@@ -88,7 +88,7 @@ https://user-images.githubusercontent.com/11227020/217048634-6be97df5-f201-433e-
 
 https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-8512-b22bce5641a1.mp4
 
-```
+```lua
 {
     id = "draw-volume-tool",
     formatVersion = "0.1",
@@ -253,7 +253,7 @@ https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-
 
 https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-9a0a-530c8cda9fce.mp4
 
-```
+```lua
 {
     id = "dimension-tool",
     formatVersion = "0.1",
@@ -431,7 +431,7 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
 
 https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-99b4-a28f0f3e42b7.mp4
 
-```
+```lua
 {
     id = "polygon-draw",
     formatVersion = "0.1",
@@ -590,7 +590,7 @@ https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-
 
 https://user-images.githubusercontent.com/11227020/217310600-72cb307d-2bdc-4f25-a83c-9795ad6239dc.mp4
 
-```
+```lua
 {
     id = "distance-measurement-tool",
     formatVersion = "0.1",
