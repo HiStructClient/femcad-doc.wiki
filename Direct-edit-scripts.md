@@ -48,17 +48,17 @@ State machine based direct edit scripting
 
 ## Definition of state machine
 
-```
+```lua
 {
-  id: "script-name"
-  formatVersion: "0.1",
-  stateMachine: {
-    data: {
-      parameters: {}
+  id = "script-name"
+  formatVersion = "0.1",
+  stateMachine = {
+    data = {
+      parameters = {}
     },
-    states: [],
-    transitions: [],
-    initState: "",
+    states = [],
+    transitions = [],
+    initState = "0",
     finalStates: []
   }
 }
