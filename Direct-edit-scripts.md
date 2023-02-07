@@ -82,24 +82,40 @@ State machine based direct edit scripting
 
 ### `ParametricPoint`
 
-- `{ type = "cursor" }`
-- `{ type = "point", id = "parameterName" }`
-- `{ type = "point-value", value = [0, 0, 0] }`
-- `{ type = "point-values", values = [[1, 0, 0], [2, 0, 0]] }`
-- `{ type = "point-projected-to-ray", point = ParametricPoint, ray = ParametricRay, clampToStart? = False }`
-- `{ type = "point-projected-to-line", point = ParametricPoint, line = ParametricLine, clampToStart? = False, clampToEnd? = False }`
-- `{ type = "point-projected-to-plane", point = ParametricPoint, plane = ParametricPlane }`
-- `{ type = "point-on-line-segment", line = ParametricLine, parameter? = 1, fromStart? = 0, fromEnd? = 0 }`
+- **cursor**
+
+  `{ type = "cursor" }`
+- **point**
+
+  `{ type = "point", id = "parameterName" }`
+- **point-value**
+
+  `{ type = "point-value", value = [0, 0, 0] }`
+- **point-values**
+
+  `{ type = "point-values", values = [[1, 0, 0], [2, 0, 0]] }`
+- **point-projected-to-ray**
+
+  `{ type = "point-projected-to-ray", point = ParametricPoint, ray = ParametricRay, clampToStart? = False }`
+- **point-projected-to-line**
+
+  `{ type = "point-projected-to-line", point = ParametricPoint, line = ParametricLine, clampToStart? = False, clampToEnd? = False }`
+- **point-projected-to-plane**
+
+  `{ type = "point-projected-to-plane", point = ParametricPoint, plane = ParametricPlane }`
+- **point-on-line-segment**
+
+  `{ type = "point-on-line-segment", line = ParametricLine, parameter? = 1, fromStart? = 0, fromEnd? = 0 }`
 
 ### `ParametricVector`
 
-- `vector`
-- `vector-value`
-- `vector-values`
-- `parallel-vector`
-- `perpendicular-vector`
-- `camera-direction`
-- `camera-azimuth`
+- **vector**
+- **vector-value**
+- **vector-values**
+- **parallel-vector**
+- **perpendicular-vector**
+- **camera-direction**
+- **camera-azimuth**
 
 ### `ParametricLine`
 `[ParametricPoint, ParametricPoint]`
