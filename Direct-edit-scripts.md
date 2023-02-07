@@ -79,5 +79,16 @@ State machine based direct edit scripting
 ```
 
 ## Visuals
+
+### `dot`
+### `line`
+### `ray`
+### `triangle-fan`
+### `text`
+
 ## Transitions
+
+### `select-point`
+### `enter-point`
+### `enter-text`
 
