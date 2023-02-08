@@ -504,7 +504,7 @@ https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-
 
 https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-8571-65b5908a6482.mp4
 
-```
+```lua
 {
     id = "line-snapping",
     formatVersion = "0.1",
