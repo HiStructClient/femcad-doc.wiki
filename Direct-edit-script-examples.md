@@ -433,55 +433,70 @@ https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-
 
 ```lua
 {
-    id = "polygon-draw",
-    formatVersion = "0.1",
-    stateMachine = {
-        data = {
-            parameters = {
-                pointer = { type = "cursor" },
-            },
-        },
-        states = [
-            {
-                id = "0",
-                visuals = [
-                    { type = "dot", geometry = { type = "point", id = "clickPoints" }, options = { alwaysVisible = false } },
-                ]
-            },
-            {
-                id = "1",
-                visuals = [{ type = "triangle-fan", geometry = [{ type = "point", id = "clickPoints" }], options = { color = "#0000DD" } }]
-            },
-        ],
-        transitions = [
-            {
-                from = "0",
-                to = "0",
-                condition = {
-                    type = "enter-point",
-                    point = { type = "cursor" },
-                    saveAsId = "clickPoints"
-                },
-                visuals = [
-                    { type = "triangle-fan", geometry = [{ type = "point", id = "clickPoints" }, { type = "point", id = "pointer" }], options = { color = "#00FF00", opacity = 0.4 } },
-                ]
-            },
-            {
-                from = "0",
-                to = "1",
-                condition = {
-                    type = "select-point",
-                    point = { type = "point", id = "clickPoints" },
-                    saveAsId = "pointer",
-                },
-                visuals = [
-                    { type = "triangle-fan", geometry = [{ type = "point", id = "clickPoints" }, { type = "point", id = "pointer" }], options = { color = "#FF0000", opacity = 0.4 } },
-                ]
-            },
-        ],
-        initState = "0",
-        finalStates = ["1"]
-    }
+   id = "polygon-draw", 
+   formatVersion = "0.1", 
+   stateMachine = {
+      data = {
+         parameters = {
+            pointer = { type = "cursor" }
+         }
+      }, 
+      states = [
+         {
+            id = "0", 
+            visuals = [
+               { type = "dot", geometry = { type = "point", id = "clickPoints", range = "..^1" } }, 
+               { type = "dot", geometry = { type = "point", id = "clickPoints", range = "^1.." }, options = { color = "yellow" } }
+            ]
+         }, 
+         {
+            id = "1", 
+            visuals = [
+               {
+                  type = "triangle-fan",
+                  geometry = [{ type = "point", id = "clickPoints", range = ".." }],
+                  options = { color = "#0000DD" }
+               }
+            ]
+         }
+      ], 
+      transitions = [
+         {
+            from = "0", 
+            to = "0", 
+            condition = {
+               type = "enter-point",
+               point = { type = "cursor" },
+               saveAsId = "clickPoints"
+            }, 
+            visuals = [
+               {
+                  type = "triangle-fan",
+                  geometry = [{ type = "point", id = "clickPoints", range = ".." }, { type = "point", id = "pointer" }],
+                  options = { color = "#00FF00", opacity = 0.4 }
+               }
+            ]
+         }, 
+         {
+            from = "0", 
+            to = "1", 
+            condition = {
+               type = "select-point", 
+               point = { type = "point", id = "clickPoints", range = "^1.." }, 
+               saveAsId = "pointer"
+            }, 
+            visuals = [
+               {
+                  type = "triangle-fan",
+                  geometry = [{ type = "point", id = "clickPoints", range = ".." }, { type = "point", id = "pointer" }],
+                  options = { color = "#FF0000", opacity = 0.4 }
+               }
+            ]
+         }
+      ], 
+      initState = "0", 
+      finalStates = ["1"]
+   }
 }
 ```
 
