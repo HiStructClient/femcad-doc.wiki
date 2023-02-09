@@ -87,7 +87,7 @@ State machine based direct edit scripting
   `{ type = "cursor" }`
 - **point**
 
-  `{ type = "point", id = "parameterName" }`
+  `{ type = "point", id = "parameterName", range? = "^1.." }`
 - **point-value**
 
   `{ type = "point-value", value = [0, 0, 0] }`
@@ -111,7 +111,7 @@ State machine based direct edit scripting
 
 - **vector**
 
-  `{ type = "vector", id = "parameterName" }`
+  `{ type = "vector", id = "parameterName", range? = "^1.." }`
 - **vector-value**
 
   `{ type = "vector-value", value = [0, 0, 1] }`
