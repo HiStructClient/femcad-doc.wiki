@@ -138,8 +138,8 @@ The min value for the input parameter in scene units.
 ### `max`
 The max value for the input parameter in scene units.
 
-### `useMinMax` __[obsolete]__
-This parameter was used to indicate that the `min` and `max` parameter should be taken into account. But it is now ignored. `min` and `max` are ignored if they are ommited from definition (are undefined or null).
+### `useMinMax`
+This parameter is used to indicate that the `min` and `max` parameter should be taken into account. The default value is `True`. To disable min and max clipping, set the `useMinMax` to `False` or simply omit the `min` and `max` parameters from the definition.
 
 ### `snapingOrdValues`
 The array of values of the input parameter that should be snapped to. The values must be in scene units. `snapingOrdValues` is currently implemented only for `translate`, `translateX`, `translateY` and `translateZ` transforms. It is ignored for scale transforms.
