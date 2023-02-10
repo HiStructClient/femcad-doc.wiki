@@ -347,11 +347,11 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                 to = "1",
                 condition = {
                     type = "select-point",
-                    point = { type = "point", id = "bbox" },
+                    point = { type = "point", id = "bbox", range = ".." },
                     saveAsId = "firstPoint",
                 },
                 visuals = [
-                    { type = "dot", geometry = { type = "point", id = "firstPoint" } }
+                    { type = "dot", geometry = { type = "point", id = "firstPoint" }, options = { alwaysVisible = True } }
                 ],
             },
             {
@@ -367,11 +367,11 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                 to = "2",
                 condition = {
                     type = "select-point",
-                    point = { type = "point", id = "bbox" },
+                    point = { type = "point", id = "bbox", range = ".." },
                     saveAsId = "secondPoint",
                 },
                 visuals = [
-                    { type = "dot", geometry = { type = "point", id = "secondPoint" } }
+                    { type = "dot", geometry = { type = "point", id = "secondPoint" }, options = { alwaysVisible = True } }
                 ],
             },
             {
