@@ -24,7 +24,11 @@ State machine based direct edit scripting
            {
                Variable = "site.construct.geometryVolumes.inputs[0].dimensionToolPoints",
                Condition = False,
-               Init = [ userInput.parameters.firstPoint, userInput.parameters.secondPoint, userInput.parameters.thirdPoint ],
+               Init = [ 
+                   userInput.parameters.firstPoint.values[0], 
+                   userInput.parameters.secondPoint.values[0], 
+                   userInput.parameters.thirdPoint.values[0] 
+               ],
                Explanation = "dimension tool done",
            }
          ]
