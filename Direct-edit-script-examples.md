@@ -429,6 +429,8 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
 
 ## Simple dimension tool
 
+https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-9036-6526cc9323d9.mp4
+
 ```lua
 {
    id = "simple-dimension-tool",
