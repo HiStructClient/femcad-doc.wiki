@@ -275,10 +275,10 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                     type = "point-projected-to-ray", point = { type = "point", id = "pointer" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "dimNormal" }]
                 },
                 dimPoint1Y = {
-                    type = "point-projected-to-ray", point = { type = "point", id = "pointerY" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector-value", value = [0, 0, 1] }], clampToStart = true
+                    type = "point-projected-to-ray", point = { type = "point", id = "pointerY" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector-value", value = [0, 0, 1] }], clampToStart = True
                 },
                 dimPoint2Y = {
-                    type = "point-projected-to-ray", point = { type = "point", id = "pointerY" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector-value", value = [0, 0, 1] }], clampToStart = true
+                    type = "point-projected-to-ray", point = { type = "point", id = "pointerY" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector-value", value = [0, 0, 1] }], clampToStart = True
                 },
                 dimPoint1Plus = {
                     type = "point-on-line-segment", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1" }], fromEnd = 0.2,
