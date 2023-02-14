@@ -724,6 +724,191 @@ https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-
 }
 ```
 
+## Dimension tool with axes projections
+
+https://user-images.githubusercontent.com/11227020/218794045-a5f49c41-8edb-49a4-a4db-44df4f1f2bfa.mp4
+
+```lua
+dimensionToolActionScriptDefinition := {
+   id = "dimension-tool-with-axes-projections",
+   formatVersion = "0.1",
+   stateMachine = {
+      data = {
+            parameters = {
+               bbox = { type = "point-values", values = [] },
+               dimNormal = { type = "perpendicular-vector", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "secondPoint" }] },
+               xAxis = { type = "vector-value", value = [1, 0, 0] },
+               yAxis = { type = "vector-value", value = [0, 1, 0] },
+               thirdPoint = {
+                  type = "point-projected-to-plane", point = { type = "cursor" }, plane = [{ type = "point", id = "secondPoint" }, { type = "vector-value", value = [0, 0, 1] }]
+               },
+               dimPoint1 = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector", id = "dimNormal" }]
+               },
+               dimPoint2 = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "dimNormal" }]
+               },
+               dimPoint1X = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector", id = "xAxis" }]
+               },
+               dimPoint2X = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "xAxis" }]
+               },
+               dimPoint1Y = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "firstPoint" }, { type = "vector", id = "yAxis" }]
+               },
+               dimPoint2Y = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "secondPoint" }, { type = "vector", id = "yAxis" }]
+               },
+               dimPoint1Final = {
+                  type = "point-projected-to-ray", point = { type = "point", id = "thirdPoint" }, ray = [{ type = "point", id = "firstPoint" }, { type = "parallel-vector", line = [{ type = "point", id = "secondPoint" }, { type = "point", id = "thirdPoint" }] }]
+               },
+               dimPoint2Final = { type = "point", id = "thirdPoint" },
+            }
+      },
+      states = [
+            {
+               id = "0",
+            },
+            {
+               id = "1",
+               visuals = [
+                  {
+                        type = "dot",
+                        geometry = { type = "point", id = "firstPoint" },
+                  },
+               ]
+            },
+            {
+               id = "2",
+            },
+            {
+               id = "3",
+               visuals = [
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1Final" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2Final" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1Final" }, { type = "point", id = "dimPoint2Final" }],
+                  },
+               ],
+            }
+      ],
+      transitions = [
+            {
+               from = "0",
+               to = "1",
+               condition = {
+                  type = "select-point",
+                  point = { type = "point", id = "bbox", range = ".." },
+                  saveAsId = "firstPoint",
+               },
+               visuals = [
+                  { type = "dot", geometry = { type = "point", id = "firstPoint" } }
+               ],
+            },
+            {
+               from = "0",
+               to = "2",
+               condition = {
+                  type = "enter-text",
+                  key = "fdf"
+               },
+            },
+            {
+               from = "1",
+               to = "2",
+               condition = {
+                  type = "select-point",
+                  point = { type = "point", id = "bbox", range = ".." },
+                  saveAsId = "secondPoint",
+               },
+               visuals = [
+                  { type = "dot", geometry = { type = "point", id = "secondPoint" } }
+               ],
+            },
+            {
+               from = "2",
+               to = "3",
+               condition = {
+                  type = "enter-point",
+                  point = { type = "point", id = "dimPoint2" },
+                  saveAsId = "thirdPoint",
+               },
+               visuals = [
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1" }, { type = "point", id = "dimPoint2" }],
+                  },
+               ]
+            },
+            {
+               from = "2",
+               to = "3",
+               condition = {
+                  type = "enter-point",
+                  point = { type = "point", id = "dimPoint2X" },
+                  saveAsId = "thirdPoint",
+               },
+               visuals = [
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1X" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2X" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1X" }, { type = "point", id = "dimPoint2X" }],
+                  },
+               ]
+            },
+            {
+               from = "2",
+               to = "3",
+               condition = {
+                  type = "enter-point",
+                  point = { type = "point", id = "dimPoint2Y" },
+                  saveAsId = "thirdPoint",
+               },
+               visuals = [
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "firstPoint" }, { type = "point", id = "dimPoint1Y" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "secondPoint" }, { type = "point", id = "dimPoint2Y" }],
+                  },
+                  {
+                        type = "line",
+                        geometry = [{ type = "point", id = "dimPoint1Y" }, { type = "point", id = "dimPoint2Y" }],
+                  },
+               ]
+            },
+      ],
+      initState = "0",
+      finalStates = ["3"],
+   },
+}
+```
+
 ## Polygon draw example
 
 https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-99b4-a28f0f3e42b7.mp4
