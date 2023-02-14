@@ -522,7 +522,7 @@ https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-
                         },
                         {
                            type = "vector",
-                           id = "dimNormalZ"
+                           id = "dimNormal"
                         }
                   ]
                },
@@ -539,7 +539,7 @@ https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-
                         },
                         {
                            type = "vector",
-                           id = "dimNormalZ"
+                           id = "dimNormal"
                         }
                   ]
                }
