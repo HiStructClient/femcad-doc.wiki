@@ -735,7 +735,7 @@ dimensionToolActionScriptDefinition := {
    stateMachine = {
       data = {
             parameters = {
-               bbox = { type = "point-values", values = [] },
+               bbox = { type = "point-values", values = bboxPoints },
                dimNormal = { type = "perpendicular-vector", line = [{ type = "point", id = "firstPoint" }, { type = "point", id = "secondPoint" }] },
                xAxis = { type = "vector-value", value = [1, 0, 0] },
                yAxis = { type = "vector-value", value = [0, 1, 0] },
