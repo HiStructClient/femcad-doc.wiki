@@ -55,7 +55,9 @@ MakeDinner_Trigger = {
 **Note:**
 * if the trigger is linked to an input item (integer, double, string, ..), the user input is applied before evaluation of constraints
 * constraints can modify only values referenced by any input item. If you need to update any other value you need to create a hidden input item for it
-
+* top level of Constraints array needs to be an actuall array, not a variable represeted by a string
+* Constraints array may contain standard constraint represented by dynamic object, or an array, or variable represeted by a string leading to a constrain object or array of constraints.
+* **only first level of Constraints array rules the individual evaluation**
 
 ## Global trigger with instance indexes
 
