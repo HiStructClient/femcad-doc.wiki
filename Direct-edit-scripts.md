@@ -153,6 +153,16 @@ State machine based direct edit scripting
 ### ParametricTriangleFan
   Array of `ParametricPoint` elements
 
+### ParametricScalar
+
+- **scalar**
+
+  `{ type = "scalar", id = "parameterName", range? = ".." }`
+- **scalar-value**
+
+  `{ type = "scalar-value", value = 0 }`
+
+
 ## Visuals
 * state visuals
 * transition visuals
