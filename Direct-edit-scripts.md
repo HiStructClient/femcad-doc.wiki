@@ -161,7 +161,15 @@ State machine based direct edit scripting
 - **scalar-value**
 
   `{ type = "scalar-value", value = 0 }`
+- **scalar-values**
 
+  `{ type = "scalar-values", values = [3, 5.6, -9, 4] }`
+- **line-length**
+
+  `{ type: "line-length"; line: ParametricLine; }`
+- **product**
+
+  `{ type: "product"; left: ParametricScalar; right: ParametricScalar; }`
 
 ## Visuals
 * state visuals
@@ -174,6 +182,10 @@ State machine based direct edit scripting
 `{ type = "ray", geometry = ParametricRay, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = True } }`
 ### `triangle-fan`
 `{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", opacity? = 1.0 } }`
+### `text`
+`{ type = "text", geometry = { type = "static-text", position = ParametricPoint, text = "abc" } }`
+`{ type = "text", geometry = { type = "scalar-as-text", position = ParametricPoint, scalar = ParametricScalar, format?: "{0}" } }`
+
 
 ## Transitions
 
