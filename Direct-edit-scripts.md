@@ -169,8 +169,14 @@ State machine based direct edit scripting
 
 ### Transition conditions
 #### `select-point`
-`{ type = "select-point", point = ParametricPoint, saveAsId? = "inputParameter" }`
+`{ type = "select-point", point = ParametricPoint, saveAsPointId? = "inputParameter" }`
 #### `enter-point`
-`{ type = "enter-point", point = ParametricPoint, saveAsId? = "inputParameter" }`
-#### `enter-text`
-`{ type = "enter-text", key = "key-name", saveAsId? = "inputParameter" }`
+`{ type = "enter-point", point = ParametricPoint, saveAsPointId? = "inputParameter" }`
+#### `select-vertex`
+`{ type = "select-vertex", saveAsPointId? = "inputParameter" }`
+#### `select-edge`
+`{ type = "select-edge", saveAsPointId? = "pointOnEdgeId", saveAsLineIds? = ["edgeStartId", "edgeEndId"] }`
+#### `select-face`
+`{ type = "select-face", saveAsPointId? = "pointOnFaceId", saveAsPlaneIds? = ["planeOriginPointId", "planeNormalVectorId"] }`
+#### `enter-text-key`
+`{ type = "enter-text-key", key = "key-name", saveAsTextKeyId? = "inputParameter" }`
