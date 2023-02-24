@@ -184,6 +184,7 @@ State machine based direct edit scripting
 `{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", opacity? = 1.0 } }`
 ### `text`
 `{ type = "text", geometry = { type = "static-text", position = ParametricPoint, text = "abc" } }`
+
 `{ type = "text", geometry = { type = "scalar-as-text", position = ParametricPoint, scalar = ParametricScalar, format?: "{0}" } }`
 
 
