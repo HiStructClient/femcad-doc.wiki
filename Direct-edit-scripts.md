@@ -12,7 +12,7 @@ State machine based direct edit scripting
      }
      ```
   1. Add path to validation trigger that reffers to a function that takes one parameter. Put `%userInput` placeholder as an argument. It will be replaced with the object containing input from the user when the state machine reaches its final state (e.g. positions of pointer clicks). The exact format of the user input object is derived from the state machine definition.
-  1. Add the behavior property with the prefix: `direct-edit-script:` following the path to the object representing direct edit script definition.
+  1. Add the behavior property with the prefix: `direct-edit-script:` following the path to the object representing direct edit script definition. For local paths, start the script name with '.'.
   1. Add object containing direct edit script definition (state machine)
   1. Add parametrized validation trigger
      
@@ -91,7 +91,7 @@ State machine based direct edit scripting
   `{ type = "cursor" }`
 - **point**
 
-  `{ type = "point", id = "parameterName", range? = "^1.." }`
+  `{ type = "point", id = "parameterName", range? = ".." }`
 - **point-value**
 
   `{ type = "point-value", value = [0, 0, 0] }`
@@ -109,13 +109,13 @@ State machine based direct edit scripting
   `{ type = "point-projected-to-plane", point = ParametricPoint, plane = ParametricPlane }`
 - **point-on-line-segment**
 
-  `{ type = "point-on-line-segment", line = ParametricLine, parameter? = 1, fromStart? = 0, fromEnd? = 0 }`
+  `{ type = "point-on-line-segment", line = ParametricLine, parameter? = ParametricScalar, fromStart? = ParametricScalar, fromEnd? = ParametricScalar }`
 
 ### ParametricVector
 
 - **vector**
 
-  `{ type = "vector", id = "parameterName", range? = "^1.." }`
+  `{ type = "vector", id = "parameterName", range? = ".." }`
 - **vector-value**
 
   `{ type = "vector-value", value = [0, 0, 1] }`
