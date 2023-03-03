@@ -192,15 +192,15 @@ Available values:
 * `"advanced"`: Turns on advanced translate and scale modes. Click-and-release is allowed. Text input is allowed. All transformations are started using corresponding handles (blue for translate, green for scale). Switching between translate and scale mode is performed by clicking on edit box. Scale handles are located in all bounding box corners, edge centers and face centers, if the corresponding transformations are defined for the direction. Translate handles have the same location unless `customSnapLines` are defined. In that case the end points of snap lines are used as locations for translate handles. Snap is calculated for the center of active edit handle.
 
 ### `disableTranslate`
-Disallows translate transform even if translate transformations are defined. Works in both `simple` and `advanced` edit modes. Default value is `false`.
+Disallows translate transform even if translate transformations are defined. Works in both `"simple"` and `"advanced"` edit modes. Default value is `False`.
 ### `disableScale`
-Same as `disableTranslate` but for disallowing `scale` transforms. Default value is `false`.
+Same as `disableTranslate` but for disallowing scale transforms. Default value is `False`.
 ### `disableRotate`
 Reserved for future use. Currently ignored.
 ### `disableRealTimeScale`
-Disables real-time redrawing of transformed object during the scale transform. Useful for transforms of parameters that does not have visual representation of intermediate values, e.g. integer parameters (number of silos). Default value is `false`.
+Disables real-time redrawing of transformed object during the scale transform. Useful for transforms of parameters that does not have visual representation of intermediate values, e.g. integer parameters (number of silos). Default value is `False`.
 ### `disableRealTimeTranslate`
-Same as `disableRealTimeScale` but for translate transform. Default value is `false`.
+Same as `disableRealTimeScale` but for translate transform. Default value is `False`.
 ### `disableRealTimeRotate`
 Reserved for future use. Currently ignored.
 
