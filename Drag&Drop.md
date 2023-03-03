@@ -78,6 +78,9 @@ interface ITransformationDefinition {
     };
     visualConfig?: {
         editMode?: "disabled" | "simple" | "advanced",
+        disableTranslate?: boolean,
+        disableScale?: boolean,
+        disableRotate?: boolean,
         disableRealTimeTranslate?: boolean,
         disableRealTimeScale?: boolean,
         disableRealTimeRotate?: boolean,
@@ -188,6 +191,12 @@ Available values:
 * `"simple"`: Turns on simple drag&drop capability for the object. Click-and-release is disallowed. Text input is dissallowed. Move is started by dragging edit box. Scale is started by dragging a scale handle. Scale handles are located only in bounding box corners (optimized for editing openings for which the edited object is embedded inside other object). Snap for translate transform is calculated for all corners of bounding box (or end points of `customSnapLines` if present). This is __default__ value.
 * `"advanced"`: Turns on advanced translate and scale modes. Click-and-release is allowed. Text input is allowed. All transformations are started using corresponding handles (blue for translate, green for scale). Switching between translate and scale mode is performed by clicking on edit box. Scale handles are located in all bounding box corners, edge centers and face centers, if the corresponding transformations are defined for the direction. Translate handles have the same location unless `customSnapLines` are defined. In that case the end points of snap lines are used as locations for translate handles. Snap is calculated for the center of active edit handle.
 
+### `disableTranslate`
+Disallows translate transform even if translate transformations are defined. Works in both `simple` and `advanced` edit modes. Default value is `false`.
+### `disableScale`
+Same as `disableTranslate` but for disallowing `scale` transforms. Default value is `false`.
+### `disableRotate`
+Reserved for future use. Currently ignored.
 ### `disableRealTimeScale`
 Disables real-time redrawing of transformed object during the scale transform. Useful for transforms of parameters that does not have visual representation of intermediate values, e.g. integer parameters (number of silos). Default value is `false`.
 ### `disableRealTimeTranslate`
