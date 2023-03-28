@@ -110,7 +110,9 @@ State machine based direct edit scripting
 - **point-on-line-segment**
 
   `{ type = "point-on-line-segment", line = ParametricLine, parameter? = ParametricScalar, fromStart? = ParametricScalar, fromEnd? = ParametricScalar }`
+- **translate-point**
 
+  `{ type = "translate-point", point = ParametricPoint, direction = ParametricVector, distance = ParametricScalar }`
 ### ParametricVector
 
 - **vector**
