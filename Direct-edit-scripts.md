@@ -141,24 +141,6 @@ State machine based direct edit scripting
 
   `{ type = "rotate-vector", vector = ParametricVector, axis = ParametricVector, angle = ParametricScalar }`
 
-### ParametricLine
-  Two element typle consisting of start and end points of the line
-
-  `[ParametricPoint, ParametricPoint]`
-
-### ParametricRay
-  Two element tuple of starting point and direction vector
-
-  `[ParametricPoint, ParametricVector]`
-
-### ParametricPlane
-  Two element tuple of point on plane and normal vector
-
-  `[ParametricPoint, ParametricVector]`
-
-### ParametricTriangleFan
-  Array of `ParametricPoint` elements
-
 ### ParametricScalar
 
 - **scalar**
@@ -180,6 +162,39 @@ State machine based direct edit scripting
 
   `{ type = "angle", v1 = ParametricVector, v2 = ParametricVector, axis = ParametricVector }`
 
+### ParametricText
+
+- **text**
+
+  { type = "text", id = "parameterName", range? = ".." }
+- **text-value**
+
+  { type = "text-value", value = "abc" }
+- **text-values**
+
+  { type = "text-values", values = ["a", "b", "c"] }
+- **text-from-scalar**
+
+  { type = "text-from-scalar", scalar = ParametricScalar, format? = "{0.00} m" }
+
+### ParametricLine
+  Two element typle consisting of start and end points of the line
+
+  `[ParametricPoint, ParametricPoint]`
+
+### ParametricRay
+  Two element tuple of starting point and direction vector
+
+  `[ParametricPoint, ParametricVector]`
+
+### ParametricPlane
+  Two element tuple of point on plane and normal vector
+
+  `[ParametricPoint, ParametricVector]`
+
+### ParametricTriangleFan
+  Array of `ParametricPoint` elements
+
 ## Visuals
 * state visuals
 * transition visuals
@@ -191,10 +206,10 @@ State machine based direct edit scripting
 `{ type = "ray", geometry = ParametricRay, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = True } }`
 ### `triangle-fan`
 `{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", opacity? = 1.0 } }`
-### `text`
-`{ type = "text", geometry = { type = "static-text", position = ParametricPoint, text = "abc" } }`
-
-`{ type = "text", geometry = { type = "scalar-as-text", position = ParametricPoint, scalar = ParametricScalar, format?: "{0}" } }`
+### `text-label`
+`{ type = "text-label", position = ParametricPoint, text = ParametricText }`
+### `text-tooltip`
+`{ type = "text-tooltip", position = ParametricPoint, text = ParametricText }`
 
 
 ## Transitions
