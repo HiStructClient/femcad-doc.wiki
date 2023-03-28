@@ -166,16 +166,16 @@ State machine based direct edit scripting
 
 - **text**
 
-  { type = "text", id = "parameterName", range? = ".." }
+  `{ type = "text", id = "parameterName", range? = ".." }`
 - **text-value**
 
-  { type = "text-value", value = "abc" }
+  `{ type = "text-value", value = "abc" }`
 - **text-values**
 
-  { type = "text-values", values = ["a", "b", "c"] }
+  `{ type = "text-values", values = ["a", "b", "c"] }`
 - **text-from-scalar**
 
-  { type = "text-from-scalar", scalar = ParametricScalar, format? = "{0.00} m" }
+  `{ type = "text-from-scalar", scalar = ParametricScalar, format? = "{0.00} m" }`
 
 ### ParametricLine
   Two element typle consisting of start and end points of the line
