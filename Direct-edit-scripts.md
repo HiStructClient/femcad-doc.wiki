@@ -73,6 +73,7 @@ State machine based direct edit scripting
                condition = {
                   type = "select-point", point = { type = "point", id = "targetPoint" }
                },
+               # or conditions = [{...}, ...],
                visuals = [{ type = "dot", geometry = { type = "point", id = "targetPoint" }, options = { color = "#FF0000" } }]
             }
       ],
