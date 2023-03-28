@@ -154,10 +154,10 @@ State machine based direct edit scripting
   `{ type = "scalar-values", values = [3, 5.6, -9, 4] }`
 - **line-length**
 
-  `{ type: "line-length"; line: ParametricLine; }`
+  `{ type = "line-length", line = ParametricLine }`
 - **product**
 
-  `{ type: "product"; left: ParametricScalar; right: ParametricScalar; }`
+  `{ type = "product", left = ParametricScalar, right = ParametricScalar }`
 - **angle**
 
   `{ type = "angle", v1 = ParametricVector, v2 = ParametricVector, axis = ParametricVector }`
