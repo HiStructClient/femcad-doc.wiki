@@ -215,6 +215,18 @@ State machine based direct edit scripting
 
 ## Transitions
 
+### Transition definition
+```
+{
+    from = StateId,
+    to = StateId,
+    condition? = TransitionCondition,
+    conditions? = TransitionCondition[],
+    visuals? = Visual[],
+    saveAs? = ScriptParameters,
+}
+```
+
 ### Transition conditions
 #### `select-point`
 `{ type = "select-point", point = ParametricPoint, saveAsPointId? = "inputParameter" }`
