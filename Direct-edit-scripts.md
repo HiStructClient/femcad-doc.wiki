@@ -113,6 +113,7 @@ State machine based direct edit scripting
 - **translate-point**
 
   `{ type = "translate-point", point = ParametricPoint, direction = ParametricVector, distance = ParametricScalar }`
+
 ### ParametricVector
 
 - **vector**
@@ -136,6 +137,9 @@ State machine based direct edit scripting
 - **camera-azimuth**
 
   `{ type = "camera-azimuth" }`
+- **rotate-vector**
+
+  `{ type = "rotate-vector", vector = ParametricVector, axis = ParametricVector, angle = ParametricScalar }`
 
 ### ParametricLine
   Two element typle consisting of start and end points of the line
@@ -172,6 +176,9 @@ State machine based direct edit scripting
 - **product**
 
   `{ type: "product"; left: ParametricScalar; right: ParametricScalar; }`
+- **angle**
+
+  `{ type = "angle", v1 = ParametricVector, v2 = ParametricVector, axis = ParametricVector }`
 
 ## Visuals
 * state visuals
@@ -203,5 +210,5 @@ State machine based direct edit scripting
 `{ type = "select-edge", saveAsPointId? = "pointOnEdgeId", saveAsLineIds? = ["edgeStartId", "edgeEndId"] }`
 #### `select-face`
 `{ type = "select-face", saveAsPointId? = "pointOnFaceId", saveAsPlaneIds? = ["planeOriginPointId", "planeNormalVectorId"] }`
-#### `enter-text-key`
-`{ type = "enter-text-key", key = "key-name", saveAsTextKeyId? = "inputParameter" }`
+#### `enter-text`
+`{ type = "enter-text", format? = "text|float|integer", submitKey? = "key-name", saveAsTextId? = "inputParameter", saveAsScalarId? = "inputParameter" }`
