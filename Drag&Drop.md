@@ -55,6 +55,7 @@ draggingInfo = {
    # configuration of edit box behavior and appearance
    visualConfig = {
          editMode = "advanced",
+         disableTranslate = False,
          disableRealTimeTranslate = False,
          disableRealTimeScale = True,
    }   
