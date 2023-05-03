@@ -622,7 +622,7 @@ https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-
                         id = "bbox",
                         range = ".."
                   },
-                  saveAsId = "firstPoint"
+                  saveAsPointId = "firstPoint"
                },
                visuals = [
                   {
@@ -652,7 +652,7 @@ https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-
                         id = "bbox",
                         range = ".."
                   },
-                  saveAsId = "secondPoint"
+                  saveAsPointId = "secondPoint"
                },
                visuals = [
                   {
@@ -673,7 +673,7 @@ https://user-images.githubusercontent.com/11227020/218409324-35baf62e-f261-4a79-
                         type = "point",
                         id = "dimPoint2"
                   },
-                  saveAsId = "thirdPoint"
+                  saveAsPointId = "thirdPoint"
                },
                visuals = [
                   {
@@ -809,7 +809,7 @@ dimensionToolActionScriptDefinition := {
                condition = {
                   type = "select-point",
                   point = { type = "point", id = "bbox", range = ".." },
-                  saveAsId = "firstPoint",
+                  saveAsPointId = "firstPoint",
                },
                visuals = [
                   { type = "dot", geometry = { type = "point", id = "firstPoint" } }
@@ -829,7 +829,7 @@ dimensionToolActionScriptDefinition := {
                condition = {
                   type = "select-point",
                   point = { type = "point", id = "bbox", range = ".." },
-                  saveAsId = "secondPoint",
+                  saveAsPointId = "secondPoint",
                },
                visuals = [
                   { type = "dot", geometry = { type = "point", id = "secondPoint" } }
@@ -841,7 +841,7 @@ dimensionToolActionScriptDefinition := {
                condition = {
                   type = "enter-point",
                   point = { type = "point", id = "dimPoint2" },
-                  saveAsId = "thirdPoint",
+                  saveAsPointId = "thirdPoint",
                },
                visuals = [
                   {
@@ -864,7 +864,7 @@ dimensionToolActionScriptDefinition := {
                condition = {
                   type = "enter-point",
                   point = { type = "point", id = "dimPoint2X" },
-                  saveAsId = "thirdPoint",
+                  saveAsPointId = "thirdPoint",
                },
                visuals = [
                   {
@@ -887,7 +887,7 @@ dimensionToolActionScriptDefinition := {
                condition = {
                   type = "enter-point",
                   point = { type = "point", id = "dimPoint2Y" },
-                  saveAsId = "thirdPoint",
+                  saveAsPointId = "thirdPoint",
                },
                visuals = [
                   {
@@ -951,7 +951,7 @@ https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-
             condition = {
                type = "enter-point",
                point = { type = "cursor" },
-               saveAsId = "clickPoints"
+               saveAsPointId = "clickPoints"
             }, 
             visuals = [
                {
@@ -967,7 +967,7 @@ https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-
             condition = {
                type = "select-point", 
                point = { type = "point", id = "clickPoints", range = "^1.." }, 
-               saveAsId = "pointer"
+               saveAsPointId = "pointer"
             }, 
             visuals = [
                {
@@ -1027,7 +1027,7 @@ https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "startPoint" },
-                    saveAsId = "startPoint"
+                    saveAsPointId = "startPoint"
                 }
             },
             {
@@ -1036,7 +1036,7 @@ https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "projectedPoint" },
-                    saveAsId = "userPoints"
+                    saveAsPointId = "userPoints"
                 },
                 visuals = [
                     {
@@ -1056,7 +1056,7 @@ https://user-images.githubusercontent.com/11227020/217048994-f0afadde-c07e-478f-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "projectedPoint" },
-                    saveAsId = "userPoints"
+                    saveAsPointId = "userPoints"
                 },
                 visuals = [
                     {
@@ -1194,7 +1194,7 @@ https://user-images.githubusercontent.com/11227020/217310600-72cb307d-2bdc-4f25-
                 condition = {
                     type = "select-point",
                     point = { type = "point", id = "snapPoints" },
-                    saveAsId = "startPoint"
+                    saveAsPointId = "startPoint"
                 },
                 visuals = [
                   {
@@ -1210,7 +1210,7 @@ https://user-images.githubusercontent.com/11227020/217310600-72cb307d-2bdc-4f25-
                 condition = {
                     type = "select-point",
                     point = { type = "point", id = "snapPoints" },
-                    saveAsId = "endPoint"
+                    saveAsPointId = "endPoint"
                 },
                 visuals = [
                     {
@@ -1261,7 +1261,7 @@ https://user-images.githubusercontent.com/11227020/217310600-72cb307d-2bdc-4f25-
                 condition = {
                     type = "enter-point",
                     point = { type = "cursor" },
-                    saveAsId = "endPoint"
+                    saveAsPointId = "endPoint"
                 },
                 visuals = [
                     {
