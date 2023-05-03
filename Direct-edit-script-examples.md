@@ -211,7 +211,7 @@ https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-
                 condition = {
                     type = "select-point",
                     point = { type = "point", id = "snapPoints" },
-                    saveAsId = "firstPoint"
+                    saveAsPointId = "firstPoint"
                 },
                 visuals = [{ type = "dot", geometry = { type = "point", id = "firstPoint" }, options = { color = "yellow" } }]
             },
@@ -350,7 +350,7 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                 condition = {
                     type = "select-point",
                     point = { type = "point", id = "bbox", range = ".." },
-                    saveAsId = "firstPoint",
+                    saveAsPointId = "firstPoint",
                 },
                 visuals = [
                     { type = "dot", geometry = { type = "point", id = "firstPoint" }, options = { alwaysVisible = True } }
@@ -370,7 +370,7 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                 condition = {
                     type = "select-point",
                     point = { type = "point", id = "bbox", range = ".." },
-                    saveAsId = "secondPoint",
+                    saveAsPointId = "secondPoint",
                 },
                 visuals = [
                     { type = "dot", geometry = { type = "point", id = "secondPoint" }, options = { alwaysVisible = True } }
@@ -382,7 +382,7 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "dimPoint2" },
-                    saveAsId = "thirdPoint",
+                    saveAsPointId = "thirdPoint",
                 },
                 visuals = [
                     {
@@ -405,7 +405,7 @@ https://user-images.githubusercontent.com/11227020/217048754-1b2fc6d4-7c6b-43ef-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "dimPoint2Y" },
-                    saveAsId = "thirdPoint",
+                    saveAsPointId = "thirdPoint",
                 },
                 visuals = [
                     {
