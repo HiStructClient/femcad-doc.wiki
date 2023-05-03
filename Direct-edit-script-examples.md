@@ -67,7 +67,7 @@ https://user-images.githubusercontent.com/11227020/217048634-6be97df5-f201-433e-
                 condition = {
                     type = "enter-point",
                     point = { type = "cursor" },
-                    saveAsId = "a",
+                    saveAsPointId = "a",
                 },
             },
             {
@@ -76,7 +76,7 @@ https://user-images.githubusercontent.com/11227020/217048634-6be97df5-f201-433e-
                 condition = {
                     type = "enter-point",
                     point = { type = "cursor" },
-                    saveAsId = "c",
+                    saveAsPointId = "c",
                 },
             },
         ],
@@ -201,7 +201,7 @@ https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "firstPoint" },
-                    saveAsId = "firstPoint"
+                    saveAsPointId = "firstPoint"
                 },
                 visuals = [{ type = "dot", geometry = { type = "point", id = "firstPoint" } }]
             },
@@ -221,7 +221,7 @@ https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "secondPoint" },
-                    saveAsId = "secondPoint"
+                    saveAsPointId = "secondPoint"
                 },
                 visuals = [{ type = "dot", geometry = { type = "point", id = "secondPoint" } }]
             },
@@ -231,7 +231,7 @@ https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-
                 condition = {
                     type = "select-point",
                     point = { type = "point", id = "snapPoints" },
-                    saveAsId = "secondPoint"
+                    saveAsPointId = "secondPoint"
                 },
                 visuals = [{ type = "dot", geometry = { type = "point", id = "secondPoint" }, options = { color = "yellow" } }]
             },
@@ -241,7 +241,7 @@ https://user-images.githubusercontent.com/11227020/217048671-68636545-77ca-457e-
                 condition = {
                     type = "enter-point",
                     point = { type = "point", id = "thirdPoint" },
-                    saveAsId = "thirdPoint"
+                    saveAsPointId = "thirdPoint"
                 }
             }
         ],
