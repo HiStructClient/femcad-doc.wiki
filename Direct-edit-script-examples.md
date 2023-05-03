@@ -1,5 +1,3 @@
-# **OUTDATED !!!**
-
 ## Draw rectangle tool
 
 https://user-images.githubusercontent.com/11227020/217048634-6be97df5-f201-433e-afa6-fd96c34e24ab.mp4
@@ -952,7 +950,10 @@ https://user-images.githubusercontent.com/11227020/217048898-f8948b99-2315-4c2a-
                type = "enter-point",
                point = { type = "cursor" },
                saveAsPointId = "clickPoints"
-            }, 
+            },
+            saveAs = {
+               clickPoints = { type = "point", id = "clickPoints", range = ".." },
+            },
             visuals = [
                {
                   type = "triangle-fan",
