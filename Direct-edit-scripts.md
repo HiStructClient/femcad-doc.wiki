@@ -205,8 +205,10 @@ State machine based direct edit scripting
 `{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = False } }`
 ### `ray`
 `{ type = "ray", geometry = ParametricRay, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = True } }`
+### `polyline`
+`{ type = "polyline", geometry = ParametricPoint[], options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = False } }`
 ### `triangle-fan`
-`{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", opacity? = 1.0 } }`
+`{ type = "triangle-fan", geometry = ParametricPoint[], options? = { color? = "#FFFFFF", opacity? = 1.0 } }`
 ### `text-label`
 `{ type = "text-label", position = ParametricPoint, text = ParametricText }`
 ### `text-tooltip`
