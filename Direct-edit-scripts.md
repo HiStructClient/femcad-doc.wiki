@@ -213,6 +213,13 @@ State machine based direct edit scripting
 `{ type = "text-label", position = ParametricPoint, text = ParametricText }`
 ### `text-tooltip`
 `{ type = "text-tooltip", position = ParametricPoint, text = ParametricText }`
+### `scene-model`
+  - Scene model defined using modelPath that references existing model in scene
+    `{ type = "scene-model", source? = "model-path", path = "gbDetailedRoofOpeningModels.dParts[0]", transform = { type = "change-of-basis", new = { origin = { type = "point", id = "endPoint" } } } }`
+  - Scene model defined using static hiscene in external storage
+    `{ type = "scene-model", source = "hiscene-url", path = "https://histructstatic.blob.core.windows.net/models/hiscenes/rotate-roller-01.json", transform = { type = "change-of-basis", new = { origin = { type = "point", id = "rotationPoint" }, xAxis = { type = "vector", id = "x" }, yAxis = { type = "vector", id = "y" }, zAxis = { type = "vector", id = "z" } } }, sizeAttenuationFactor = 50 }`
+  - Scene model created from currently selected model(s) in scene
+    `{ type = "scene-model", source = "selection", transform = { ... } }`
 
 
 ## Transitions
