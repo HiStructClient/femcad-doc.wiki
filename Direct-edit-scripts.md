@@ -211,6 +211,7 @@ State machine based direct edit scripting
   Array of `ParametricPoint` elements
 
 ## Visuals
+`TODO: describe difference between state and transition visuals`
 * state visuals
 * transition visuals
 ### `dot`
@@ -261,6 +262,8 @@ State machine based direct edit scripting
 ```
 
 ### Transition conditions
+`// TODO: describe difference between "select-point" and "enter-point" conditions`
+
 #### `select-point`
 `{ type = "select-point", point = ParametricPoint | ParametricPointGrid, saveAsPointId? = "inputParameter" }`
 #### `enter-point`
