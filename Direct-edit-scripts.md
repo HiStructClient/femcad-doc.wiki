@@ -272,4 +272,4 @@ State machine based direct edit scripting
 #### `select-face`
 `{ type = "select-face", saveAsPointId? = "pointOnFaceId", saveAsPlaneIds? = ["planeOriginPointId", "planeNormalVectorId"] }`
 #### `enter-text`
-`{ type = "enter-text", format? = "text|float|integer", submitKey? = "key-name", saveAsTextId? = "inputParameter", saveAsScalarId? = "inputParameter" }`
+`{ type = "enter-text", format? = "text" | "float" | "integer", submitKey? = "key-name", saveAsTextId? = "inputParameter", saveAsScalarId? = "inputParameter" }`
