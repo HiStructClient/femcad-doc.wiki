@@ -122,10 +122,10 @@ State machine based direct edit scripting
   
   ```
   {
-    direction? = ParametricVector,   # 
-    step = ParametricScalar,         # multiple of distance which is snapped to
-    min? = ParametricScalar,         # distance from origin in direction vector
-    max? = ParametricScalar,         # 
+    direction? = ParametricVector,   # unit vector that defining the grid plane (x or y axis of grid's lcs), if undefined GCS is used
+    step = ParametricScalar,         # distance between individual snap points in a given axis
+    min? = ParametricScalar,         # lower limit of the grid as the distance from the origin in a given axis, can be undefined
+    max? = ParametricScalar,         # upper limit of the grid as the distance from the origin in a given axis, can be undefined
   }
   ```
 
