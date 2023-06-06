@@ -211,7 +211,7 @@ State machine based direct edit scripting
   Array of `ParametricPoint` elements
 
 ## Visuals
-_//TODO: describe difference between state and transition visuals_
+_// TODO: describe difference between state and transition visuals_
 
 * state visuals
 * transition visuals
