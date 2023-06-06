@@ -115,6 +115,20 @@ State machine based direct edit scripting
 
   `{ type = "translate-point", point = ParametricPoint, direction = ParametricVector, distance = ParametricScalar }`
 
+### ParametricPointGrid
+
+  `{ type = "point-grid", origin? = ParametricPoint, xAxis = GridAxis, yAxis = GridAxis }`
+  #### GridAxis
+  
+  ```
+  {
+    direction? = ParametricVector,   # 
+    step = ParametricScalar,         # multiple of distance which is snapped to
+    min? = ParametricScalar,         # distance from origin in direction vector
+    max? = ParametricScalar,         # 
+  }
+  ```
+
 ### ParametricVector
 
 - **vector**
@@ -200,7 +214,7 @@ State machine based direct edit scripting
 * state visuals
 * transition visuals
 ### `dot`
-`{ type = "dot", geometry = ParametricPoint, options? = { color? = "#FFFFFF", size? = 5, alwaysVisible? = False } }`
+`{ type = "dot", geometry = ParametricPoint | ParametricPointGrid, options? = { color? = "#FFFFFF", size? = 5, alwaysVisible? = False } }`
 ### `line`
 `{ type = "line", geometry = ParametricLine, options? = { color? = "#FFFFFF", dashSize? = 2, gapSize? = 2, alwaysVisible? = False } }`
 ### `ray`
@@ -248,9 +262,9 @@ State machine based direct edit scripting
 
 ### Transition conditions
 #### `select-point`
-`{ type = "select-point", point = ParametricPoint, saveAsPointId? = "inputParameter" }`
+`{ type = "select-point", point = ParametricPoint | ParametricPointGrid, saveAsPointId? = "inputParameter" }`
 #### `enter-point`
-`{ type = "enter-point", point = ParametricPoint, saveAsPointId? = "inputParameter" }`
+`{ type = "enter-point", point = ParametricPoint | ParametricPointGrid, saveAsPointId? = "inputParameter" }`
 #### `select-vertex`
 `{ type = "select-vertex", saveAsPointId? = "inputParameter" }`
 #### `select-edge`
