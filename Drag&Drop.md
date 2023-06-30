@@ -86,6 +86,7 @@ interface ITransformationDefinition {
         disableRealTimeScale?: boolean,
         disableRealTimeRotate?: boolean,
     };
+    parentLcsType?: "gcs" | "targetObject";
 }
 
 interface ITransformation {
