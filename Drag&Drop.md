@@ -58,7 +58,10 @@ draggingInfo = {
          disableTranslate = False,
          disableRealTimeTranslate = False,
          disableRealTimeScale = True,
-   }   
+   },
+
+   # setup parent LCS
+   parentLcsType = "gcs",
 }
 ```
 
