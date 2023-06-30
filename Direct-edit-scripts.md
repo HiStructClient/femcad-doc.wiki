@@ -55,7 +55,7 @@ State machine based direct edit scripting
 ```
 {
    id = "script-name",
-   formatVersion = "0.1",
+   formatVersion = "0.2",
    stateMachine = {
       data = {
             parameters = {
@@ -173,9 +173,19 @@ State machine based direct edit scripting
 - **product**
 
   `{ type = "product", left = ParametricScalar, right = ParametricScalar }`
+- **sum**
+
+  `{ type = "sum", left = ParametricScalar, right = ParametricScalar }`
 - **angle**
 
   `{ type = "angle", v1 = ParametricVector, v2 = ParametricVector, axis = ParametricVector }`
+- **point-coordinate**
+
+  `{ type = "point-coordinate", point = ParametricPoint, index = 0 | 1 | 2 }`
+- **vector-component**
+
+  `{ type = "vector-component", point = ParametricVector, index = 0 | 1 | 2 }`
+
 
 ### ParametricText
 
@@ -191,6 +201,9 @@ State machine based direct edit scripting
 - **text-from-scalar**
 
   `{ type = "text-from-scalar", scalar = ParametricScalar, format? = "{0.00} m" }`
+- **text-join**
+
+  `{ type = "text-join", texts = ParametricText[], separator? = "; " }`
 
 ### ParametricLine
   Two element typle consisting of start and end points of the line
