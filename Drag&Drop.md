@@ -209,6 +209,10 @@ Same as `disableRealTimeScale` but for translate transform. Default value is `Fa
 ### `disableRealTimeRotate`
 Reserved for future use. Currently ignored.
 
+## `parentLcsType`
+
+Sets the parent LCS for the coordinate system defined in dragging info. Current options are `"gcs"` and `"targetObject"`. `"gcs"` refers to global coordinate system of the scene and is the default value. `"targetObject"` refers to the LCS of the object in scene for which the dragging info is defined.
+
 # Global snap definition
 
 There is an option to define snapping points and lines for the whole scene, unrelated to any selectable object. It can be defined using the standard dragging info object (only relevant properties are `referencePointArr`, `x`, `y`, `z` for lcs definition and `snap` for custom snap lines definition).
