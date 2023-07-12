@@ -62,6 +62,11 @@ State machine based direct edit scripting
                targetPoint = { type = "point-value", value = [10, 2, 0] }
             }
       },
+      parentLcsType? = "gcs" | "selection" | "custom",
+      lcs? = {
+            origin = [0, 0, 0],
+            axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+      },
       states = [
             { id = "0", visuals = [{ type = "dot", geometry = { type = "cursor" } }] },
             { id = "1" }
