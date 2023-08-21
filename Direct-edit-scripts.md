@@ -296,3 +296,5 @@ _// TODO: describe difference between "select-point" and "enter-point" condition
 `{ type = "select-face", saveAsPointId? = "pointOnFaceId", saveAsPlaneIds? = ["planeOriginPointId", "planeNormalVectorId"] }`
 #### `enter-text`
 `{ type = "enter-text", format? = "{text}" | "{float}" | "{integer}" | "@{float},{float}" | ..., submitKey? = "key-name", saveAsIds? = ["value1", "value2", ...] }`
+#### `open-file`
+`{ type = "open-file", format = "obj" | "dxf", saveAsExternalObjectUrlId? = "importedFileUrl" }`
