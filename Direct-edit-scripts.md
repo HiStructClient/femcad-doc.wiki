@@ -263,6 +263,9 @@ _// TODO: describe difference between state and transition visuals_
   - Scene model created from currently selected model(s) in scene
 
     `{ type = "scene-model", source = "selection", transform = { ... } }`
+  - Scene model created from external model
+
+    `{ type = "scene-model", source = "model-url", path? = "https://cdn.histruct.com/external-objects/user-import/...", pathParamId? = "importedFileUrl" }`
 #### `transform`
 #### `allowInteractions`
 #### `sizeAttenuationFactor`
