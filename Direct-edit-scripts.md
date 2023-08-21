@@ -249,7 +249,7 @@ _// TODO: describe difference between state and transition visuals_
 ### `text-tooltip`
 `{ type = "text-tooltip", position = ParametricPoint, text = ParametricText }`
 ### `scene-model`
-`{ type = "scene-model", source? = "model-path", path? = "...", pathParamId? = "...", transform? = { ... }, allowInteractions?: False, sizeAttenuationFactor?: 1 }`
+`{ type = "scene-model", source? = "model-path" | "hiscene-url" | "selection" | "model-url", path? = "...", pathParamId? = "...", transform? = { ... }, allowInteractions?: False, sizeAttenuationFactor?: 1 }`
 
 #### `source`, `path`
   Parameter `source` together with `path` defines the location of scene model definition.
