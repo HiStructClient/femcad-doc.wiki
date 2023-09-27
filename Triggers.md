@@ -27,14 +27,16 @@ GoClimbing = res.fit.InputItemAction{
 
 GoClimbing_Trigger = {
    Constraints = (
-      [ [
-         TakeRopeConstraint,
-         TakeHelmetConstraint,
-         ForcePartnerToGoConstraint,
-      ] ] +
-      [ [
-         Action.DriveToTheRocks{TakenEquipmentClass}
-      ] ]
+      [ 
+        [ # first run
+           TakeRopeConstraint,
+           TakeHelmetConstraint,
+           ForcePartnerToGoConstraint,
+        ],
+        [ # second run
+           Action.DriveToTheRocks{TakenEquipmentClass}
+        ] 
+      ]
    )
 }
 </pre>
