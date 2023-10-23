@@ -11,7 +11,7 @@
   * [Enumerable Range](https://github.com/HiStructClient/femcad-doc/wiki/Enumerable-range)
   * [Math operations](https://github.com/HiStructClient/femcad-doc/wiki/Math-operations)
   * [Intervals](https://github.com/HiStructClient/femcad-doc/wiki/Intervals)
-  * [IndexPath](https://github.com/HiStructClient/femcad-doc/wiki/IndextPath)
+  * [IndexPath](https://github.com/HiStructClient/femcad-doc/wiki/IndexPath)
   * [Map [ key, value ] ](https://github.com/HiStructClient/femcad-doc/wiki/Map-(-%5Bkey,-value%5D-))
 * [FemCAD workings](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Evaluation of variables](https://github.com/HiStructClient/femcad-doc/wiki/Evaluation-of-variables)
