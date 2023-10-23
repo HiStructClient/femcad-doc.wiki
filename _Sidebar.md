@@ -11,6 +11,7 @@
   * [Enumerable Range](https://github.com/HiStructClient/femcad-doc/wiki/Enumerable-range)
   * [Math operations](https://github.com/HiStructClient/femcad-doc/wiki/Math-operations)
   * [Intervals](https://github.com/HiStructClient/femcad-doc/wiki/Intervals)
+  * [IndexPath](https://github.com/HiStructClient/femcad-doc/wiki/IndextPath)
 * [FemCAD workings](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Evaluation of variables](https://github.com/HiStructClient/femcad-doc/wiki/Evaluation-of-variables)
   * [Not-cashed process of Fli.exe](https://github.com/HiStructClient/femcad-doc/wiki/Not-cashed-process-of-fli.exe)
