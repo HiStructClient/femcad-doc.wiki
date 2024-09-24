@@ -8,3 +8,6 @@ Example:
 `map1 = Fcs.Types.ObjectMap(nameKeys, ageValues)`
 
 `ageJohn = map1["John"]`
+
+`koko = map1.ContainsKey("John")`
+
