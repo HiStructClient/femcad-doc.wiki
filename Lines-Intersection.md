@@ -3,6 +3,7 @@ By calling Fcs.Geometry.Intersection.Lines( AB_1, AB_2 ) with input parameters l
 If the P1 and P2 are the same, the AB lines cross each other.
 
 Parameters t1 and t2 are defined:
+
         P1 = A1 + t1 * (B1-A1)
         t1 is 0 for point A1 and 1 for B1.
 
