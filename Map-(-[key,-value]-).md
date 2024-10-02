@@ -36,3 +36,12 @@ Another example:
         result = objectMap[1]  --> "Stacy"
 
 Take care ! There need to be the brackets " ( ) " between arguments. Otherwise the parser interpretes the  "sourceArray, o" as 2 parameters in lambda. 
+
+
+Pak ještě existuje ObjectLazyMap, kde je jen jediný konstruktor 
+
+        public ObjectLazyMap(IEnumerable sourceArray, ICallableType elementToKeyFn, ICallableType elementToValueFn)
+
+A u té je garantováno, že ta elementToValueFn nepoběží, dokud nikdo na ten odpovídající klíč nešáhne, tzn, zde mohou být naházeny i drahé hodnoty
+
+U normální mapy se naopak vše vyhodnotí hned jak se ta mapa založí
