@@ -42,7 +42,7 @@ Pak ještě existuje ObjectLazyMap, kde je jen jediný konstruktor
 
         public ObjectLazyMap(IEnumerable sourceArray, ICallableType elementToKeyFn, ICallableType elementToValueFn)
 
-
+---
 
 A u té je garantováno, že ta elementToValueFn nepoběží, dokud nikdo na ten odpovídající klíč nešáhne, tzn, zde mohou být naházeny i drahé hodnoty
 
