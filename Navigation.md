@@ -35,6 +35,12 @@
 | `VisibilityPolicy`      | `string`                         | Policy for visibility of the badge.         |
 | `ActionsEnabledPolicy`  | `string`                         | Policy controlling enabled actions for the badge. |
 
+### Behavior
+(zatím alespoň seznam parametrů)
+
+![obrazek](https://github.com/user-attachments/assets/52c18d3c-b5df-462a-b2ff-89a1d763da15)
+
+
 
 
 
