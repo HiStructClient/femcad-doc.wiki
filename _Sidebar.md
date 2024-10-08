@@ -37,6 +37,7 @@
   * [InputItemArray with False EditableCount](https://github.com/HiStructClient/femcad-doc/wiki/InputItemArray-with-False-EditableCount)
   * [Triggers](https://github.com/HiStructClient/femcad-doc/wiki/Triggers)
   * [Assumption parameters](https://github.com/HiStructClient/femcad-doc/wiki/Assumption-parameters)
+  * [Navigation items and badges](https://github.com/HiStructClient/femcad-doc/wiki/Navigation)
 * [Direct edit](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Drag&Drop](https://github.com/HiStructClient/femcad-doc/wiki/Drag&Drop)
   * [Direct edit scripts](https://github.com/HiStructClient/femcad-doc/wiki/Direct-edit-scripts)
