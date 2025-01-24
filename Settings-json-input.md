@@ -8,3 +8,4 @@ res.f.fGetProp( generalSettings.featureTogglesObj, "showHbcSheetingButtons", Tru
 Aby nevznikl zmatek v tom, které parametry (přepínače) už jsou někde použity, zde je evidence:
 
     "showHbcSheetingButtons":false (přidáno TB 6.1.2025 v master)
+    "defaultMaterialLayerPropertyInputType":"gallery" (přidáno TB 24.1.2025 v master pro Venly)
