@@ -24,6 +24,7 @@
   * [User roles](https://github.com/HiStructClient/femcad-doc/wiki/User-roles)
 * [Appcomponents](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Settings json input](https://github.com/HiStructClient/femcad-doc/wiki/Settings-json-input)
+  * [Space settings](https://github.com/HiStructClient/femcad-doc/wiki/App%E2%80%90components-and-galleries)
 * [Geometry](https://github.com/HiStructClient/femcad-doc/wiki)
   * [Native Entities](https://github.com/HiStructClient/femcad-doc/wiki/Native-Entities)
   * [Beams (and cross-section, so far)](https://github.com/HiStructClient/femcad-doc/wiki/Beams-(-and-cross-section,-so-far))
