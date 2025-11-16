@@ -65,7 +65,7 @@
   * [PDF multipage report](https://github.com/HiStructClient/femcad-doc/wiki/Multipage-Pdf-report-based-on-Telerik-template)
   * [VariableSymbol](https://github.com/HiStructClient/femcad-doc/wiki/VariableSymbol)
   * [Exports](https://github.com/HiStructClient/femcad-doc/wiki/Exports)
-* [Stories](https://github.com/HiStructClient/femcad-doc/wiki/Stories-:-How-to-....)
+* [Stories](https://github.com/HiStructClient/femcad-doc/wiki/Stories-‐-How-to)
   * [FAQ](https://github.com/HiStructClient/femcad-doc/wiki/faq)
   * [Stupid user mistakes](https://github.com/HiStructClient/femcad-doc/wiki/Stupid-user-mistakes)
   * [How to discover speed issues in the code](https://github.com/HiStructClient/femcad-doc/wiki/Story-:-How-to-discover-speed-issues-in-the-code)
